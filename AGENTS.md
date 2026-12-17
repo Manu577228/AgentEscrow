@@ -33,13 +33,25 @@
   until the corresponding feature is demonstrated to need them.
 - Verify Testnet protocol, CLI and SDK compatibility using official sources.
 
-## UX
-- Light mode only: white #FFFFFF, black #000000, green #00B84A, blue #0066FF,
-  red #EF233C. Tints can be achieved using opacity; no unrelated colors or gradients.
-- Typography, spacing, clear states and keyboard-accessible controls come first.
-- Green = successful verified state; blue = actions/neutral information;
-  red = failures/disputes. Always pair color with descriptive text.
-- Represent real data only; clearly label any illustrative content as such.
+## UX and visual direction
+- Aim for principal-level product design throughout the landing page, dashboard
+  and demo. Give AgentEscrow a distinctive, ultra-modern visual identity.
+- Use a white #FFFFFF canvas with black #000000 type. Limit accents to green
+  #00B84A, blue #0066FF, red #EF233C and blood red #8A0303. Opacity tints
+  are fine. Avoid unrelated hues and decorative gradients.
+- Pair an expressive display typeface with a highly legible UI face. Use
+  monospace for hashes and tabular figures for balances. Tune spacing, scale
+  and line breaks separately for mobile and desktop.
+- Make the escrow story visible. Show who funds a task, what evidence unlocks
+  payment and where funds go on settlement or refund. Prefer an original
+  interactive composition over a generic grid of dashboard cards.
+- Consider 3D, depth and motion when they clarify a transition or create a
+  memorable focal point. Keep controls responsive and provide a reduced-motion
+  alternative that communicates the same information.
+- Use blue for actions, green for verified success, red for failures and
+  blood red for critical disputes or restrained editorial emphasis. Pair states
+  with labels. Check contrast, keyboard focus, loading, empty and error states.
+- Represent real data accurately and clearly label any illustrative content.
 
 ## Financial security
 - Testnet only until independent review; no production funds or custody.
