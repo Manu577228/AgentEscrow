@@ -10,14 +10,21 @@ on Stellar instead of paying blindly.
 
 ## Current status
 
-Development foundation only. The repository contains a Next.js shell, FastAPI
-liveness endpoint, reproducible dependency lockfiles, optional local PostgreSQL
-configuration, a non-financial Rust/Soroban build-only scaffold, and automated
-checks. **No functional escrow contract, agent execution,
-wallet signing, payment, or Stellar deployment is implemented yet.**
+The Next.js/FastAPI development shell and the first **Testnet-only Soroban
+escrow implementation** are available. The contract has two verification modes:
+deterministic SHA-256 matching of bounded public artifact bytes, and authorized
+attestation of an evidence commitment. It implements atomic funding, expiry
+refunds, rejection, settlement, and protection against duplicate terminal actions.
 
-The health endpoint checks process liveness, not database readiness or an
-on-chain transaction. No fake financial balances or transactions are shown.
+The native-asset prototype was deployed on Testnet and a live demo confirmed its
+fund, proof settlement, and expiry refund paths. See [the public verification
+record](docs/testnet/first-demo.json) and [verification instructions](docs/TESTNET.md).
+The attested path is currently tested locally only.
+
+AI agent orchestration, wallet signing UI, x402, and a production deployment are
+not implemented. The shell still only checks API process liveness. No real
+balances or transactions are fabricated. Native contract tests are not a security
+audit or proof of deployed behavior. See [protocol](docs/CONTRACT_PROTOCOL.md).
 
 ## How to run
 
@@ -44,11 +51,12 @@ Docker Compose; planned Stellar and AI integration entries are currently
 inactive. Never commit actual API keys, wallet seeds or signing material.
 
 ```bash
-make check        # API lint, format and tests; web lint, types and build
+make check        # API, web and SDK syntax checks
 make data-up      # optional local PostgreSQL, bound to loopback only
 make data-down    # stops the database; preserves its volume
 make stellar-check  # checks installed Rust / Stellar CLI prerequisites
-make contract-check # tests and builds the smoke contract, once tools are installed
+make contract-check # tests and builds the escrow contract, once tools are installed
+make testnet-demo   # explicitly requests faucet test assets and runs a live demo
 ```
 
 ## Layout
@@ -57,9 +65,9 @@ make contract-check # tests and builds the smoke contract, once tools are instal
 |---|---|
 | `apps/web` | Next.js / React / TypeScript UI and palette |
 | `apps/api` | FastAPI service and smoke tests |
-| `contracts/escrow` | Soroban/Rust smoke scaffold; no escrow logic |
+| `contracts/escrow` | Soroban/Rust outcome-bound escrow implementation |
 | `agents` | Planned client, worker and verifier adapters |
-| `packages/sdk` | Planned developer integration |
+| `packages/sdk` | Stellar JS SDK and live Testnet demo runner |
 | `infrastructure` | Planned deployment and service configuration |
 | `docs` | Scope, design, verification plan |
 | `scripts` | Local developer automation |
@@ -70,7 +78,7 @@ and [the contract setup notes](contracts/escrow/README.md).
 ## Stellar development prerequisites
 
 See [contract setup](contracts/escrow/README.md) for the pinned Rust and SDK/CLI
-versions. The scaffold has not been deployed and does not move tokens.
+versions. The contract is for Testnet use only; read the documented trust model.
 
 ## License
 

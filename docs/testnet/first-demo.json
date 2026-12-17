@@ -1,0 +1,61 @@
+{
+  "network": "Stellar Testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "wasmSha256": "795867c5be74761ca66150c101b5ba5119efc6d2b3b87fa1855834f439b73cc5",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "payer": "GCOCZYUWONIWSEFU4CTGHITQSAXRPIYKXESZMO3JT37JLWPVQRTKQWOO",
+  "worker": "GCCLOKYYQROXKFYNO7PH6V4RBPXRWZV5XNW2BGBAML7YNSK4DU4NYPV5",
+  "amountStroops": "1000000",
+  "transactions": [
+    {
+      "label": "Upload escrow Wasm",
+      "hash": "87bbf54625b886e4c6a5f0227e3f1a397074ea16e226ea55031738fd3161a5c4",
+      "ledger": 6301147,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Deploy immutable native-asset escrow",
+      "hash": "fa95b56f5e4ec70011bee705b4de0e3c3764b5f88b815a2cef089f2705c4ac24",
+      "ledger": 6301148,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Fund expiry agreement",
+      "hash": "e69be1d221291e2334ab40d2b1aff4a0009515689b5d56829a9ea2ac77cad44d",
+      "ledger": 6301149,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Fund hash-verifiable agreement",
+      "hash": "b8bc682f8a3a1200823e59516ed5fc65476df616391fa7a4ffb72b0ecffc44d2",
+      "ledger": 6301150,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Prove actual bytes and settle worker",
+      "hash": "c716e124002b43fc0f55e85267a227df9a00894c8d2a48145fcad8121585e388",
+      "ledger": 6301151,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Refund expired agreement",
+      "hash": "2178b0e2978269cd75d747a9317e556bb3303ddef4f74497027a5c00654df7b7",
+      "ledger": 6301162,
+      "status": "SUCCESS"
+    }
+  ],
+  "contractId": "CCR3V5A5ATXU5SDURRDNTDV5STZDSE6B7NLC3NHYUYJ4TH6WCCOPTYSZ",
+  "expiryRequestId": "a6df40a309632d02d8a68e923cd2f34a46803c637b021e1234afdef8bd13411e",
+  "expiryDeadline": 1797529459,
+  "proofRequestId": "aeadb40d379ddeeb91a9e492659d7fed710ca5a96c176608e62ff27d9b5377c5",
+  "expectedArtifactSha256": "412398b88bd61a9955f801708077431ed42636fa8444cfa19d55b95b9ac7481e",
+  "artifact": "AgentEscrow: public content-addressed artifact v1",
+  "final": {
+    "proofStatus": "Settled",
+    "expiryStatus": "Expired",
+    "lockedTotalStroops": "0",
+    "proofRecipient": "GCCLOKYYQROXKFYNO7PH6V4RBPXRWZV5XNW2BGBAML7YNSK4DU4NYPV5",
+    "refundRecipient": "GCOCZYUWONIWSEFU4CTGHITQSAXRPIYKXESZMO3JT37JLWPVQRTKQWOO",
+    "completedAt": "2026-12-17T17:44:25.482Z"
+  }
+}

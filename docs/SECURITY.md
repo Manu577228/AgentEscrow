@@ -1,8 +1,8 @@
-# Security boundaries (draft)
+# Security boundaries (Testnet prototype)
 
 AgentEscrow is not yet a financial product. Use Stellar Testnet and test assets only.
 
-## Proposed trust model
+## Trust model
 
 - Client and worker authenticate their own actions. The contract will enforce the
   agreed roles and permitted transitions, regardless of frontend or API behavior.
@@ -13,7 +13,7 @@ AgentEscrow is not yet a financial product. Use Stellar Testnet and test assets 
   fabricate on-chain finality. Transaction status comes from Stellar.
 - Decide up front how timeouts, disputes and recovery work before holding funds.
 
-## Invariants to implement and test
+## Invariants to maintain and test
 
 - Positive bounded amount; no overflows and no floating-point money.
 - Each escrow has an authorized creator, worker, asset and unique ID.
@@ -25,6 +25,9 @@ AgentEscrow is not yet a financial product. Use Stellar Testnet and test assets 
 
 ## Current limitations
 
-The build-only smoke contract has no escrow, payment or authorization path. No audit, wallet integration or deployed
-security controls are claimed. A future external audit is required before real
-funds or production use.
+The initial Soroban escrow implements both hash-match and attested settlement.
+Only byte equality is verified in hash mode; attested settlement trusts the
+selected verifier. See [protocol](CONTRACT_PROTOCOL.md) for deadlines, asset
+assumptions, public artifact size, archival handling and unsupported scenarios.
+No production audit or wallet integration is claimed. Independent security review
+is required before use with real funds.

@@ -3,7 +3,7 @@
 ## Scope and workflow
 - Build an original, verifiable agent task-to-payment protocol on Stellar Testnet
   for Stellar Hacks: Full Orbit. Preserve the existing MIT license.
-- The initial commit is a development foundation, not a finished product.
+- The project is a Testnet prototype, not a finished product.
 - First read README.md, docs/ROADMAP.md, docs/SECURITY.md and the relevant module
   code. Review official Stellar documentation and real competitors before
   committing to the final contract interface.
@@ -18,10 +18,10 @@
 - `make dev`: start both local services.
 - `make check`: web and API foundation checks.
 - `make stellar-check`: Rust/Stellar tooling check.
-- `make contract-check`: format, native smoke test and Stellar CLI Wasm build.
-- The current contract smoke test verifies registration only. Add real contract
-  unit/invariant tests and a Testnet verification command
-  when the contract is implemented. Never weaken tests to hide failures.
+- `make contract-check`: format, native contract tests and Stellar CLI Wasm build.
+- Maintain the authorization, token conservation, deadline, evidence, and replay
+  tests; add independently verifiable Testnet evidence. Never weaken tests to
+  hide failures.
 
 ## Architecture
 - Next.js App Router, React, TypeScript, Tailwind CSS and Biome. Consult the

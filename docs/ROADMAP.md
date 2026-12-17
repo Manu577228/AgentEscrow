@@ -8,16 +8,16 @@
 - Soroban build-only scaffold with an in-memory smoke test; no financial logic.
 - Document scope and safety; do not fake contract or agent features.
 
-## First development session
+## First development session (in progress)
 1. Inspect the hackathon Ideas and Resources and competing projects. Identify a
    concrete user and paid task that can be verified deterministically.
 2. Confirm the current Stellar Testnet protocol, supported Soroban SDK and CLI,
    wallet signing workflow, asset transfer semantics and relevant standards.
 3. Design the escrow state machine with explicit actors, deadlines, verifier trust
-   assumptions, events, errors and accounting invariants.
-4. Implement a minimal secure Rust contract, run unit tests, and deploy on Testnet.
-5. Demonstrate one real create/fund/complete/settle path and a refund path.
-   Record actual contract IDs and successful transaction hashes.
+   assumptions, events, errors and accounting invariants ([implemented design](CONTRACT_PROTOCOL.md)).
+4. Implement a minimal Rust escrow and native tests (implemented), and deploy on Testnet (confirmed).
+5. Demonstrate real create/fund/prove/settle and expiry refund paths (confirmed).
+   [Public contract and transaction evidence](testnet/first-demo.json).
 
 ## Scope after that vertical slice
 - Client and worker agents with bounded authority.

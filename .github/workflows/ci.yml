@@ -1,4 +1,4 @@
-name: Foundation CI
+name: AgentEscrow CI
 on:
   push:
     branches: [main]
@@ -32,6 +32,8 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - run: cd apps/web && npm ci
       - run: make web-check
+      - run: cd packages/sdk && npm ci
+      - run: make sdk-check
   contract:
     runs-on: ubuntu-latest
     steps:

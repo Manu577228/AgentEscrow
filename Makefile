@@ -1,15 +1,16 @@
-.PHONY: setup dev check web-check api-check data-up data-down stellar-check contract-check
+.PHONY: setup dev check web-check api-check data-up data-down stellar-check contract-check testnet-demo sdk-check
 
 setup:
 	test -f .env || cp .env.example .env
 	test -f apps/web/.env.local || cp apps/web/.env.example apps/web/.env.local
 	cd apps/api && uv sync --locked
 	cd apps/web && npm ci
+	cd packages/sdk && npm ci
 
 dev:
 	bash scripts/dev.sh
 
-check: api-check web-check
+check: api-check web-check sdk-check
 
 api-check:
 	cd apps/api && uv run --locked ruff check .
@@ -34,3 +35,11 @@ contract-check: stellar-check
 	cargo fmt --check
 	cargo test --workspace --locked
 	stellar contract build --locked
+
+sdk-check:
+	cd packages/sdk && node --check testnet-demo.mjs && node --check verify-testnet.mjs
+
+testnet-demo: stellar-check
+	stellar contract build --locked
+	cd packages/sdk && npm ci
+	cd packages/sdk && npm run testnet:demo
