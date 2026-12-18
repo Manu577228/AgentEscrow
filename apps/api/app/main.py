@@ -29,6 +29,7 @@ SCV_SYMBOL = 15
 SCV_VEC = 16
 SCV_MAP = 17
 SCV_CONTRACT_INSTANCE = 19
+SCV_ADDRESS = 18
 
 logger = logging.getLogger(__name__)
 
@@ -109,6 +110,22 @@ class XDR:
             if kind == SCV_VEC:
                 return [self.scval() for _ in range(count)]
             return [(self.scval(), self.scval()) for _ in range(count)]
+        if kind == SCV_ADDRESS:
+            address_type = self.int()
+            if address_type == 0:  # AccountId / PublicKeyType ED25519
+                if self.int() != 0:
+                    raise ValueError("Unsupported account public key type")
+                return ("account", self.take(32).hex())
+            if address_type == 1:  # Contract address
+                return ("contract", self.take(32).hex())
+            if address_type == 2:  # Muxed account (ed25519 + uint64 id)
+                self.take(32)
+                self.take(8)
+                return ("muxed-account",)
+            if address_type == 3:  # Claimable balance address
+                self.take(32)
+                return ("claimable-balance",)
+            raise ValueError(f"Unsupported Soroban address type: {address_type}")
         if kind == SCV_CONTRACT_INSTANCE:
             executable = self.int()
             if executable == 0:  # Wasm contract hash
