@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Manu577228/AgentEscrow/blob/main/agents/task.schema.json",
+  "title": "AgentEscrow public artifact task v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "request_id",
+    "client",
+    "worker",
+    "network",
+    "artifact_sha256",
+    "task_sha256",
+    "amount_stroops",
+    "submit_deadline_unix",
+    "review_deadline_unix"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "client": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worker": {
+      "type": "string",
+      "minLength": 1
+    },
+    "network": {
+      "const": "testnet"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "task_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "amount_stroops": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "submit_deadline_unix": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "review_deadline_unix": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifact_media_type": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1024
+    }
+  }
+}
