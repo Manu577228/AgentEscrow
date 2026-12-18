@@ -1,0 +1,30 @@
+{
+  "network": "testnet",
+  "contractId": "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO",
+  "provider": "ollama",
+  "model": "llama3.2:3b",
+  "artifactBytes": 2072,
+  "artifactSha256": "c1fd5d543b226e28f58f283a0f8e92db650dd73b556091d11305c890bf661a43",
+  "taskSha256": "676436a7a0e05464e7fcfca16e6eb18501b9145fe3beb25c2e0cea47a9bec868",
+  "task": "Explain SHA-256 commitments in AI-agent escrow.",
+  "amountStroops": "1000000",
+  "client": "GALC4PAS6LQI4IZSHZJCGOLUHYQYO5NHZZOSRYLKX4XCI37MKWGNK3FN",
+  "worker": "GBJ2VE3QCFS3C4JIQ3TJHZ2CWEVSPOLXQSESCQTDMLAXHAG6Z3W2N3WJ",
+  "requestId": "fd14c8f87f23245fcdaa3bf2651f817d3a6ab476b48439dc57a150fcaf0c8596",
+  "transactions": [
+    {
+      "label": "Fund AI artifact escrow",
+      "hash": "d4aa04aaf70944aa7750d5cc373757dd96f04fbc59d8c5a81dd957a085c02e45",
+      "ledger": 6311470,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Prove AI artifact and settle",
+      "hash": "ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c",
+      "ledger": 6311471,
+      "status": "SUCCESS"
+    }
+  ],
+  "status": "Settled",
+  "evidenceType": "Recorded successful local run; not continuously monitored"
+}
