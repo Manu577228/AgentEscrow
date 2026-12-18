@@ -10,6 +10,7 @@ const explorer = "https://horizon-testnet.stellar.org/transactions/";
 const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
+  const [flowStep, setFlowStep] = useState(0);
   const [activeTab, setActiveTab] = useState<"all" | "settlement" | "refund">("all");
   const [health, setHealth] = useState<Health>("idle");
   const [copied, setCopied] = useState(false);
@@ -66,6 +67,41 @@ export default function Home() {
           <Metric label="Demo transactions" value="6 / 6" detail="Confirmed on Testnet" />
           <Metric label="Outstanding escrow" value={contract ? `${Number(contract.lockedTotalStroops) / 1e7} XLM` : "0 XLM"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
         </div></div>
+      </section>
+      <section className="experience-section" aria-labelledby="experience-heading">
+        <div className="experience-heading"><div><p className="eyebrow">01 / THE TRUST ENGINE</p><h2 id="experience-heading">From intent.<br/><em>To irreversible proof.</em></h2></div><p>One workflow. Four cryptographically accountable moments. Explore the recorded Testnet lifecycle.</p></div>
+        <div className="experience-stage">
+          <div className="experience-visual">
+            <div className="experience-grid" aria-hidden="true"/>
+            <div className="experience-halo halo-outer" aria-hidden="true"/><div className="experience-halo halo-inner" aria-hidden="true"/>
+            <div className="experience-axis axis-horizontal" aria-hidden="true"/><div className="experience-axis axis-vertical" aria-hidden="true"/>
+            <div className="experience-center"><span className="experience-cross">✳</span><span>AGENT / ESCROW</span><strong>{["COMMIT","FUND","PROVE","SETTLE"][flowStep]}</strong></div>
+            <div className={`experience-satellite satellite-client ${flowStep >= 0 ? "lit" : ""}`}><span>01</span>CLIENT</div>
+            <div className={`experience-satellite satellite-worker ${flowStep >= 2 ? "lit" : ""}`}><span>02</span>AI WORKER</div>
+            <div className={`experience-satellite satellite-chain ${flowStep >= 3 ? "lit" : ""}`}><span>03</span>SOROBAN</div>
+            <div className="experience-corner corner-tl">STELLAR / TESTNET</div><div className="experience-corner corner-br">CRYPTOGRAPHIC SETTLEMENT ENGINE</div>
+          </div>
+          <div className="experience-console">
+            <div className="console-top"><span className="console-led"/> INTERACTIVE EXECUTION REPLAY <span className="console-recorded">RECORDED</span></div>
+            <p className="console-overline">PHASE 0{flowStep + 1} / 04</p>
+            <h3>{["Define the commitment.","Lock the funds.","Verify the artifact.","Release on proof."][flowStep]}</h3>
+            <p className="console-description">{[
+              "The public artifact's exact SHA-256 hash is committed before the client funds escrow.",
+              "The client locks 0.1 Testnet XLM in the deployed Soroban contract. The worker cannot withdraw it early.",
+              "The worker submits the artifact. The contract checks that its bytes match the precommitted SHA-256 hash.",
+              "The verified proof settles the agreement and pays the worker. The recorded contract state is Settled."
+            ][flowStep]}</p>
+            <div className="console-readout"><span>{["ARTIFACT SHA-256","ESCROW AMOUNT","PROOF CHECK","FINAL STATE"][flowStep]}</span><strong>{[
+              short(aiEvidence.artifactSha256),
+              "0.1 TESTNET XLM",
+              "HASH MATCH",
+              "SETTLED"
+            ][flowStep]}</strong></div>
+            <div className="console-progress">{[0,1,2,3].map(step => <button key={step} type="button" onClick={() => setFlowStep(step)} className={`console-progress-step ${flowStep === step ? "current" : ""} ${flowStep > step ? "completed" : ""}`} aria-label={`Show phase ${step+1}`} aria-current={flowStep === step ? "step" : undefined}><span>0{step+1}</span></button>)}</div>
+            <div className="console-actions"><button type="button" className="console-prev" disabled={flowStep === 0} onClick={() => setFlowStep(step => Math.max(0,step-1))}>← PREVIOUS</button><button type="button" className="console-next" onClick={() => setFlowStep(step => (step+1)%4)}>{flowStep === 3 ? "REPLAY FLOW ↻" : "NEXT PHASE →"}</button></div>
+            <p className="console-footnote">Illustrative step-through of the completed on-chain AI settlement; no transactions are submitted here.</p>
+          </div>
+        </div>
       </section>
       <div className="section-intro"><p className="eyebrow">BUILT FOR VERIFIABLE AUTONOMY</p><h2>Powering the agents shaping the future of work.</h2><p>From first commitment to final settlement, a transparent infrastructure layer for AI-native commerce.</p></div>\n      <section id="network" className="grid gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
