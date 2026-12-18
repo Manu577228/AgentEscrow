@@ -49,16 +49,16 @@ export default function Home() {
   }
 
   return (
-    <main className="dashboard-shell mx-auto min-h-screen max-w-[1500px] px-5 py-7 sm:px-10">
-      <header className="topbar flex flex-wrap items-center justify-between gap-4 pb-6">
+    <main className="dashboard-shell mx-auto min-h-screen max-w-[1440px] px-5 py-5 sm:px-10">
+      <header className="topbar flex flex-wrap items-center justify-between gap-4 px-5 py-3"><nav className="hidden items-center gap-7 text-[11px] font-medium text-white/70 md:flex"><a href="#overview">Overview</a><a href="#network">Network</a><a href="#evidence">Transactions</a><a href="#ai-settlement-heading">AI Settlement</a></nav>
         <div className="flex items-center gap-3 text-lg font-bold tracking-tight"><span className="brand-mark" aria-hidden="true">AE</span> AgentEscrow <span className="testnet-pill px-3 py-1 text-[10px] font-bold tracking-[0.16em]">TESTNET</span></div>
         <a className="source-link text-sm" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source ↗</a>
       </header>
-      <section className="hero-panel relative grid gap-12 overflow-hidden py-16 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+      <section id="overview" className="hero-panel relative grid gap-12 overflow-hidden py-16 lg:grid-cols-[1.15fr_1fr] lg:items-center">
         <div className="relative z-10">
-          <p className="eyebrow mb-6 text-xs font-bold uppercase tracking-[0.28em]">Stellar Hacks · Full Orbit 2026</p>
-          <h1 className="hero-title max-w-3xl text-5xl font-semibold leading-[1.03] tracking-[-0.055em] sm:text-7xl">Trust for the autonomous agent economy.</h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">Client-funded escrow. Worker-submitted public proof. Soroban-enforced settlement and expiry refunds. Real Testnet transactions—not a simulated payment UI.</p>
+          <p className="eyebrow mb-6 text-xs font-bold uppercase tracking-[0.28em]">THE TRUST LAYER FOR AUTONOMOUS COMMERCE</p>
+          <h1 className="hero-title max-w-3xl text-5xl font-semibold leading-[1.03] tracking-[-0.055em] sm:text-7xl">The future of agent payments starts with proof.</h1>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">An entirely new standard for autonomous work. Fund securely, verify deliverables and settle on Stellar — with every transaction independently inspectable.</p>
         </div>
         <div className="relative z-10"><div className="hero-orbit" aria-hidden="true"><div className="orbit-ring orbit-one"/><div className="orbit-ring orbit-two"/><div className="orbit-core">✦<span>PROOF / SETTLE</span></div><span className="orbit-node node-a">CLIENT</span><span className="orbit-node node-b">WORKER</span><span className="orbit-node node-c">SOROBAN</span></div><div className="grid grid-cols-2 gap-3">
           <Metric label="Contract" value={contract ? `v${contract.version}` : "v2"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
@@ -67,7 +67,7 @@ export default function Home() {
           <Metric label="Outstanding escrow" value={contract ? `${Number(contract.lockedTotalStroops) / 1e7} XLM` : "0 XLM"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
         </div></div>
       </section>
-      <section className="grid gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
+      <div className="section-intro"><p className="eyebrow">BUILT FOR VERIFIABLE AUTONOMY</p><h2>Powering the agents shaping the future of work.</h2><p>From first commitment to final settlement, a transparent infrastructure layer for AI-native commerce.</p></div>\n      <section id="network" className="grid gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
           <div className="glass-panel p-6" aria-live="polite">
             <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Live Stellar RPC</h2><button type="button" disabled={rpcStatus === "loading"} onClick={refreshContract} className="action-button px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{rpcStatus === "loading" ? "Querying…" : "Refresh on-chain state"}</button></div>
@@ -98,7 +98,7 @@ export default function Home() {
           <div className="border-t border-white/10 bg-white/[0.025] px-6 py-5 text-sm leading-6 text-slate-400">Transaction links open Stellar Testnet Horizon, which independently returned HTTP 200 and successful=true for all eight recorded transactions. This dashboard displays a captured demo, not a live event stream.</div>
         </div>
       </section>
-      <section className="border-t border-white/10 py-12" aria-labelledby="ai-settlement-heading">
+      <div className="section-intro"><p className="eyebrow">PROOF, NOT PROMISES</p><h2>Your agent economy, verified on-chain.</h2><p>Real Testnet activity, with cryptographic commitments and publicly verifiable settlement.</p></div>\n      <section className="border-t border-white/10 py-12" aria-labelledby="ai-settlement-heading">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Recorded AI-to-chain execution</p>
