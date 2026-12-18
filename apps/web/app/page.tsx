@@ -1,94 +1,82 @@
 "use client";
 
 import { useState } from "react";
+import evidence from "./testnet-evidence.json";
 
 type Health = "idle" | "checking" | "online" | "offline";
+const explorer = "https://stellar.expert/explorer/testnet/tx/";
+const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
   const [health, setHealth] = useState<Health>("idle");
+  const [copied, setCopied] = useState(false);
 
   async function checkHealth() {
     setHealth("checking");
     try {
-      const response = await fetch("/api/health", {
-        cache: "no-store",
-        signal: AbortSignal.timeout(5000),
-      });
+      const response = await fetch("/api/health", { cache: "no-store", signal: AbortSignal.timeout(5000) });
       if (!response.ok) throw new Error("Health request failed");
       const body = await response.json();
-      setHealth(
-        body.status === "ok" && body.service === "agentescrow-api"
-          ? "online"
-          : "offline",
-      );
+      setHealth(body.status === "ok" && body.service === "agentescrow-api" ? "online" : "offline");
     } catch {
       setHealth("offline");
     }
   }
 
+  async function copyContract() {
+    await navigator.clipboard.writeText(evidence.contractId);
+    setCopied(true);
+  }
+
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-10 sm:px-12">
-      <header className="flex items-center justify-between gap-4 border-b border-black/15 pb-6">
-        <div className="flex items-center gap-3 font-semibold tracking-tight">
-          <span className="brand-mark" aria-hidden="true">
-            AE
-          </span>
-          AgentEscrow
-        </div>
-        <a
-          href="https://github.com/Manu577228/AgentEscrow"
-          className="text-sm underline underline-offset-4"
-        >
-          Source
-        </a>
+    <main className="mx-auto min-h-screen max-w-7xl px-5 py-8 text-neutral-950 sm:px-10">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-black/15 pb-6">
+        <div className="flex items-center gap-3 text-lg font-bold tracking-tight"><span className="brand-mark" aria-hidden="true">AE</span> AgentEscrow <span className="border border-red-900 px-2 py-1 text-xs font-medium text-red-900">TESTNET</span></div>
+        <a className="text-sm underline underline-offset-4" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source ↗</a>
       </header>
-      <section className="flex flex-1 flex-col justify-center gap-8 py-20">
-        <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-semibold text-[var(--blue)]">
-            Development foundation
-          </p>
-          <h1 className="text-5xl font-semibold leading-tight tracking-tight sm:text-7xl">
-            The trust layer for the autonomous agent economy.
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-7 sm:text-lg">
-            AgentEscrow is in development. Escrow, agent execution, and Stellar
-            settlement are not yet implemented.
-          </p>
+      <section className="grid gap-10 border-b border-black/15 py-14 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-red-900">Stellar Hacks · Full Orbit 2026</p>
+          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.07] tracking-tight sm:text-7xl">Trust for the autonomous agent economy.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-600">Client-funded escrow. Worker-submitted public proof. Soroban-enforced settlement and expiry refunds. Real Testnet transactions—not a simulated payment UI.</p>
         </div>
-        <div className="max-w-xl border border-black/20 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="font-semibold">API connectivity</h2>
-              <p
-                role="status"
-                aria-live="polite"
-                className="mt-2 flex items-center gap-2 text-sm"
-              >
-                <span className={`status-dot ${health}`} aria-hidden="true" />
-                {
-                  {
-                    idle: "Not checked",
-                    checking: "Checking…",
-                    online: "API process reachable",
-                    offline: "API unavailable",
-                  }[health]
-                }
-              </p>
-            </div>
-            <button
-              type="button"
-              className="bg-[var(--blue)] px-4 py-3 text-sm font-semibold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black disabled:opacity-60"
-              onClick={checkHealth}
-              disabled={health === "checking"}
-            >
-              Check API
-            </button>
-          </div>
+        <div className="grid grid-cols-2 gap-3">
+          <Metric label="Contract" value="v2" detail="RPC read verified" />
+          <Metric label="Contract tests" value="14 / 14" detail="Rust unit tests passed" />
+          <Metric label="Demo transactions" value="6 / 6" detail="Confirmed on Testnet" />
+          <Metric label="Outstanding escrow" value="0 XLM" detail="Last verified RPC read" />
         </div>
       </section>
-      <footer className="border-t border-black/15 pt-5 text-sm">
-        Stellar Hacks: Full Orbit 2026
-      </footer>
+      <section className="grid gap-8 py-10 lg:grid-cols-[1fr_1.4fr]">
+        <div className="space-y-6">
+          <div className="border border-black/15 p-6">
+            <div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">Deployed contract</h2><span className="text-xs font-semibold text-green-700">RPC VERIFIED</span></div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">Stellar Testnet · Soroban</p>
+            <p className="break-all font-mono text-sm leading-6">{evidence.contractId}</p>
+            <button type="button" onClick={copyContract} className="mt-4 border border-black px-4 py-2 text-sm font-semibold hover:bg-neutral-100">{copied ? "Copied" : "Copy contract ID"}</button>
+            <p className="mt-5 text-sm leading-6 text-neutral-500">Contract version 2 and locked total 0 were independently queried using read-only Stellar CLI simulations. These are recorded observations, not continuous monitoring.</p>
+          </div>
+          <div className="border border-black/15 p-6">
+            <h2 className="mb-5 text-xl font-semibold">Agreement outcomes</h2>
+            <div className="flex items-center justify-between border-b border-black/10 py-4"><div><p className="font-semibold">Worker proof</p><p className="text-sm text-neutral-500">Artifact hash matched · worker paid</p></div><span className="font-bold text-green-700">{evidence.final.proofStatus}</span></div>
+            <div className="flex items-center justify-between py-4"><div><p className="font-semibold">Deadline refund</p><p className="text-sm text-neutral-500">Expired agreement · client refunded</p></div><span className="font-bold text-red-900">{evidence.final.expiryStatus}</span></div>
+            <p className="mt-4 text-xs text-neutral-500">Each agreement funded {Number(evidence.amountStroops) / 1e7} Testnet XLM. Final locked obligations: {evidence.final.lockedTotalStroops} stroops.</p>
+          </div>
+          <div className="border border-black/15 p-6">
+            <h2 className="text-xl font-semibold">API connectivity</h2>
+            <div className="mt-4 flex items-center justify-between gap-4"><span role="status" aria-live="polite" className="text-sm">{health === "idle" ? "Not checked" : health === "checking" ? "Checking…" : health === "online" ? "API process reachable" : "API unavailable"}</span><button type="button" onClick={checkHealth} disabled={health === "checking"} className="bg-black px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Check API</button></div>
+          </div>
+        </div>
+        <div className="border border-black/15">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 px-6 py-5"><h2 className="text-xl font-semibold">On-chain transaction evidence</h2><span className="text-xs text-neutral-500">Recorded Testnet run · {new Date(evidence.final.completedAt).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" })} UTC</span></div>
+          <ol className="divide-y divide-black/10">{evidence.transactions.map((tx, index) => <li key={tx.hash} className="flex items-start gap-4 px-6 py-5"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/20 text-xs font-semibold">{index + 1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{tx.label}</h3><span className="text-xs font-bold text-green-700">{tx.status}</span></div><p className="mt-1 text-sm text-neutral-500">Ledger {tx.ledger}</p><a href={explorer + tx.hash} target="_blank" rel="noreferrer" className="mt-2 inline-block break-all font-mono text-xs text-red-900 underline underline-offset-4" title={tx.hash}>{short(tx.hash)} ↗</a></div></li>)}</ol>
+          <div className="border-t border-black/15 bg-neutral-50 px-6 py-5 text-sm leading-6 text-neutral-600">Transaction links open Stellar Expert. Explorer indexing can lag or fail; the source-of-truth evidence is the confirmed Testnet RPC transaction result. This dashboard displays a captured demo, not a live event stream.</div>
+        </div>
+      </section>
+      <footer className="border-t border-black/15 py-6 text-sm text-neutral-500">AgentEscrow · Testnet-only prototype · Public hash proof verifies exact bytes, not AI output quality or provenance.</footer>
     </main>
   );
+}
+function Metric({label,value,detail}:{label:string;value:string;detail:string}) {
+  return <div className="border border-black/15 p-5"><p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{label}</p><p className="mt-3 text-3xl font-semibold tracking-tight">{value}</p><p className="mt-2 text-xs text-neutral-500">{detail}</p></div>;
 }
