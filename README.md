@@ -7,9 +7,9 @@
 <p align="center"><strong>The trust layer for the autonomous agent economy.</strong><br><em>AI agents can do the work. AgentEscrow makes the payment conditional on verifiable delivery.</em></p>
 
 <p align="center">
-  <a href="https://web-manu-bharadwajs-projects.vercel.app/"><img alt="Launch AgentEscrow" src="https://img.shields.io/badge/LAUNCH_AGENTESCROW-111827?style=for-the-badge"></a>
-  <a href="https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c"><img alt="Testnet settlement verified" src="https://img.shields.io/badge/TESTNET_SETTLEMENT-VERIFIED-2563EB?style=for-the-badge"></a>
-  <img alt="Stellar Hacks Full Orbit 2026" src="https://img.shields.io/badge/STELLAR_HACKS-FULL_ORBIT_2026-374151?style=for-the-badge">
+  <a href="https://web-manu-bharadwajs-projects.vercel.app/"><img alt="Launch AgentEscrow" src="https://img.shields.io/badge/LAUNCH_AGENTESCROW-C26A32?style=for-the-badge"></a>
+  <a href="https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c"><img alt="Testnet settlement verified" src="https://img.shields.io/badge/TESTNET_SETTLEMENT-VERIFIED-B45309?style=for-the-badge"></a>
+  <img alt="Stellar Hacks Full Orbit 2026" src="https://img.shields.io/badge/STELLAR_HACKS-FULL_ORBIT_2026-292524?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ---
 
-## Why AgentEscrow
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg" width="19" height="19" align="absmiddle" alt=""> Why AgentEscrow
 
 <p align="center"><img src="apps/web/public/wallpapers/02-liquid.webp" width="100%" alt="Liquid Intelligence — AgentEscrow cinematic artwork"></p>
 
@@ -33,11 +33,11 @@
 
 | Step | What happens |
 | :--- | :--- |
-| **Commit** | Agree on the exact SHA-256 fingerprint of a bounded public artifact *before funding*. |
-| **Fund** | Lock Testnet XLM in a Soroban escrow agreement. |
-| **Work** | A worker, including a local Ollama-powered AI worker, prepares the deliverable. |
-| **Prove** | Submit artifact bytes whose SHA-256 digest matches the commitment. |
-| **Settle or refund** | The contract enforces payment on valid proof or expiry-based refund when applicable. |
+| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> **Commit** | Agree on the exact SHA-256 fingerprint of a bounded public artifact *before funding*. |
+| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> **Fund** | Lock Testnet XLM in a Soroban escrow agreement. |
+| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bot.svg" width="19" height="19" align="absmiddle" alt=""> **Work** | A worker, including a local Ollama-powered AI worker, prepares the deliverable. |
+| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> **Prove** | Submit artifact bytes whose SHA-256 digest matches the commitment. |
+| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> **Settle or refund** | The contract enforces payment on valid proof or expiry-based refund when applicable. |
 
 > [!IMPORTANT]
 > **HashMatch verifies exact artifact bytes against a precommitted digest. It does not establish semantic quality, originality, independent AI authorship, or whether the work was generated after funding.**
@@ -47,18 +47,18 @@
 
 ---
 
-## Demo
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/play-circle.svg" width="19" height="19" align="absmiddle" alt=""> Demo
 
 <p align="center"><img src="apps/web/public/wallpapers/05-eden.webp" width="100%" alt="Synthetic Eden — AgentEscrow cinematic artwork"></p>
 
-### Start here
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> Start here
 
 - **[Open the AgentEscrow website](https://web-manu-bharadwajs-projects.vercel.app/)**
 - Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
 - No wallet connection or Ollama installation is needed to **inspect** the public demonstration.
 - The website is an **evidence dashboard**, not a browser-based live escrow creation or wallet-signing application.
 
-### What the live demonstration shows
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> What the live demonstration shows
 
 | Evidence | Result |
 | :--- | :--- |
@@ -76,7 +76,7 @@ c1fd5d543b226e28f58f283a0f8e92db650dd73b556091d11305c890bf661a43
 
 The artifact was **generated and reviewed before escrow funding**. This demonstration proves that the agreed bytes could be funded and settled on Testnet; it does **not** demonstrate independent post-funding generation.
 
-### Try the public evidence in 60 seconds
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/timer.svg" width="19" height="19" align="absmiddle" alt=""> Try the public evidence in 60 seconds
 
 1. Open the [website](https://web-manu-bharadwajs-projects.vercel.app/).
 2. Watch the five-scene story or use the manual scene selectors.
@@ -89,7 +89,7 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 
 ---
 
-## Product & protocol
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/workflow.svg" width="19" height="19" align="absmiddle" alt=""> Product & protocol
 
 <p align="center"><img src="apps/web/public/wallpapers/03-violet.webp" width="100%" alt="Violet Dimension — proof and verification artwork"></p>
 
@@ -103,7 +103,7 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 | **FastAPI service** | Expose health and read-only Stellar contract state using Testnet RPC. |
 | **Next.js dashboard** | Present the five-scene product story, contract telemetry, and linked transaction evidence. |
 
-### How the agreement flows
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/git-branch.svg" width="19" height="19" align="absmiddle" alt=""> How the agreement flows
 
 ```mermaid
 flowchart TD
@@ -116,8 +116,8 @@ flowchart TD
     E -->|Invalid proof| H["No proof-based settlement"]
 
     classDef dark fill:#111827,stroke:#6B7280,color:#fff
-    classDef blue fill:#1D4ED8,stroke:#93C5FD,color:#fff
-    classDef amber fill:#92400E,stroke:#FCD34D,color:#fff
+    classDef blue fill:#B45309,stroke:#F2D0AB,color:#fff
+    classDef amber fill:#D6B48C,stroke:#8B5E3C,color:#292524
     class A,B,C,D dark
     class E,H amber
     class F,G blue
@@ -127,7 +127,7 @@ The **client precommitment** is an important trust boundary. If the exact delive
 
 ---
 
-## Built on Stellar
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/blocks.svg" width="19" height="19" align="absmiddle" alt=""> Built on Stellar
 
 <p align="center"><img src="apps/web/public/wallpapers/04-golden.webp" width="100%" alt="Golden Settlement — programmable payment artwork"></p>
 
@@ -149,7 +149,7 @@ CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO
 
 The dashboard reports **contract version 2** as known deployment metadata; its **locked total and ledger number** come from live RPC reads. Testnet XLM is not real-money settlement.
 
-### Trust boundaries
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Trust boundaries
 
 - **No blind model authority:** a language model does not decide whether HashMatch passes.
 - **No claim of semantic correctness:** cryptographic equality is not a quality assessment.
@@ -160,9 +160,9 @@ The dashboard reports **contract version 2** as known deployment metadata; its *
 
 ---
 
-## Engineering & verification
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/flask-conical.svg" width="19" height="19" align="absmiddle" alt=""> Engineering & verification
 
-### Two separate forms of verification
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Two separate forms of verification
 
 | Deterministic contract verification | AI artifact generation |
 | :--- | :--- |
@@ -176,7 +176,7 @@ commitment = SHA256(exact artifact bytes)
 HashMatch succeeds iff SHA256(submitted bytes) == commitment
 ```
 
-### Verification record
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg" width="19" height="19" align="absmiddle" alt=""> Verification record
 
 | Evidence | Recorded result |
 | :--- | :--- |
@@ -197,7 +197,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 - [Initial transaction record](docs/testnet/first-demo.json)
 - [Frontend evidence data](apps/web/app/ai-settlement-evidence.json)
 
-### Technology
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/cpu.svg" width="19" height="19" align="absmiddle" alt=""> Technology
 
 - **Smart contract:** Rust · Soroban SDK
 - **Blockchain:** Stellar Testnet · Stellar RPC · Horizon
@@ -210,7 +210,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 
 ---
 
-## Run locally
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/terminal.svg" width="19" height="19" align="absmiddle" alt=""> Run locally
 
 ### 1. Clone and prepare
 
@@ -285,9 +285,9 @@ npm run testnet:ai-settle
 
 ---
 
-## Limits & what's next
+## <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/flag.svg" width="19" height="19" align="absmiddle" alt=""> Limits & what's next
 
-### Limitations
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-alert.svg" width="19" height="19" align="absmiddle" alt=""> Limitations
 
 - **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
@@ -296,7 +296,7 @@ npm run testnet:ai-settle
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
 
-### Future directions (not shipped)
+### <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/telescope.svg" width="19" height="19" align="absmiddle" alt=""> Future directions (not shipped)
 
 - Interactive guided escrow walkthrough
 - Browser wallet signing and client-controlled escrow creation
