@@ -4,12 +4,30 @@ import { useState } from "react";
 import evidence from "./testnet-evidence.json";
 
 type Health = "idle" | "checking" | "online" | "offline";
+type ContractState = { network: string; contractId: string; version: number; lockedTotalStroops: string; observedAt: string; source: string };
 const explorer = "https://stellar.expert/explorer/testnet/tx/";
 const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
   const [health, setHealth] = useState<Health>("idle");
   const [copied, setCopied] = useState(false);
+  const [contract, setContract] = useState<ContractState | null>(null);
+  const [rpcStatus, setRpcStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+
+  async function refreshContract() {
+    setRpcStatus("loading");
+    try {
+      const response = await fetch("/api/stellar/contract", { cache: "no-store", signal: AbortSignal.timeout(60000) });
+      if (!response.ok) throw new Error("RPC read failed");
+      const state: ContractState = await response.json();
+      if (state.contractId !== evidence.contractId) throw new Error("Contract ID mismatch");
+      setContract(state);
+      setRpcStatus("ready");
+    } catch {
+      setContract(null);
+      setRpcStatus("error");
+    }
+  }
 
   async function checkHealth() {
     setHealth("checking");
@@ -41,14 +59,19 @@ export default function Home() {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-600">Client-funded escrow. Worker-submitted public proof. Soroban-enforced settlement and expiry refunds. Real Testnet transactions—not a simulated payment UI.</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Metric label="Contract" value="v2" detail="RPC read verified" />
+          <Metric label="Contract" value={contract ? `v${contract.version}` : "v2"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
           <Metric label="Contract tests" value="14 / 14" detail="Rust unit tests passed" />
           <Metric label="Demo transactions" value="6 / 6" detail="Confirmed on Testnet" />
-          <Metric label="Outstanding escrow" value="0 XLM" detail="Last verified RPC read" />
+          <Metric label="Outstanding escrow" value={contract ? `${Number(contract.lockedTotalStroops) / 1e7} XLM` : "0 XLM"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
         </div>
       </section>
       <section className="grid gap-8 py-10 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
+          <div className="border border-black/15 p-6" aria-live="polite">
+            <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Live Stellar RPC</h2><button type="button" disabled={rpcStatus === "loading"} onClick={refreshContract} className="bg-black px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{rpcStatus === "loading" ? "Querying…" : "Refresh on-chain state"}</button></div>
+            <p className="mt-4 text-sm text-neutral-600">{rpcStatus === "idle" ? "Not queried yet. Historical values shown elsewhere." : rpcStatus === "loading" ? "Simulating read-only contract calls…" : rpcStatus === "error" ? "Live RPC unavailable. Historical evidence remains unchanged." : `Verified contract v${contract?.version}; locked ${contract?.lockedTotalStroops} stroops.`}</p>
+            {contract && <p className="mt-2 text-xs text-neutral-500">Observed {new Date(contract.observedAt).toLocaleString()} · Read-only Testnet simulation</p>}
+          </div>
           <div className="border border-black/15 p-6">
             <div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">Deployed contract</h2><span className="text-xs font-semibold text-green-700">RPC VERIFIED</span></div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">Stellar Testnet · Soroban</p>
