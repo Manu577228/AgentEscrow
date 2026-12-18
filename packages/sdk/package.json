@@ -11,7 +11,8 @@
     "testnet:demo": "node testnet-demo.mjs",
     "testnet:verify": "node verify-testnet.mjs",
     "test": "node --test *.test.mjs",
-    "worker:prepare": "node prepare-ai-artifact.mjs"
+    "worker:prepare": "node prepare-ai-artifact.mjs",
+    "testnet:ai-settle": "node run-ai-settlement.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"
