@@ -3,6 +3,7 @@
 import base64
 import json
 import logging
+import os
 import struct
 import urllib.error
 import socket
@@ -12,7 +13,11 @@ from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException
 
 CONTRACT_ID = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO"
-RPC_URL = "https://soroban-testnet.stellar.org"
+RPC_URLS = (
+    "https://soroban-testnet.stellar.org",
+    "https://soroban-rpc.testnet.stellar.gateway.fm",
+    "https://rpc.ankr.com/stellar_testnet_soroban",
+)
 # Stellar XDR discriminants: LedgerEntryType.CONTRACT_DATA, SCAddressType.CONTRACT,
 # SCValType.LEDGER_KEY_CONTRACT_INSTANCE, ContractDataDurability.PERSISTENT.
 CONTRACT_DATA = 6
@@ -125,7 +130,7 @@ class XDR:
         return [(self.scval(), self.scval()) for _ in range(count)]
 
 
-def read_instance() -> tuple[int, int]:
+def read_instance() -> tuple[int, int, str]:
     # LedgerKey.contractData = contract address + instance-key SCVal + durability.
     key = (
         u32(CONTRACT_DATA)
@@ -138,26 +143,33 @@ def read_instance() -> tuple[int, int]:
         "jsonrpc": "2.0", "id": 1, "method": "getLedgerEntries",
         "params": {"keys": [base64.b64encode(key).decode("ascii")]},
     }).encode()
-    request = urllib.request.Request(
-        RPC_URL, data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=12) as response:
-            body = json.load(response)
-    except urllib.error.HTTPError as exc:
-        logger.warning("Stellar RPC HTTP error: status=%s reason=%s", exc.code, exc.reason)
-        raise RuntimeError(f"Stellar Testnet RPC HTTP {exc.code}") from exc
-    except (urllib.error.URLError, TimeoutError, socket.timeout) as exc:
-        reason = getattr(exc, "reason", exc)
-        logger.warning("Stellar RPC connection error: %s: %s", type(reason).__name__, reason)
-        raise RuntimeError(f"Stellar Testnet RPC connection failed ({type(reason).__name__})") from exc
-    except (ValueError, UnicodeDecodeError) as exc:
-        logger.warning("Stellar RPC invalid JSON: %s", type(exc).__name__)
-        raise RuntimeError("Stellar Testnet RPC returned invalid JSON") from exc
-    if "error" in body:
-        raise RuntimeError("Stellar Testnet RPC returned an error")
+    endpoints = [os.environ["STELLAR_RPC_URL"]] if os.environ.get("STELLAR_RPC_URL") else list(RPC_URLS)
+    errors = []
+    body = None
+    provider = None
+    for endpoint in endpoints:
+        request = urllib.request.Request(
+            endpoint, data=payload,
+            headers={"Content-Type": "application/json", "Accept": "application/json",
+                     "User-Agent": "AgentEscrow-Testnet-ReadOnly/1.0"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=8) as response:
+                candidate = json.load(response)
+            if "error" in candidate or not isinstance(candidate.get("result"), dict):
+                raise ValueError("RPC returned an error or missing result")
+            body = candidate
+            provider = endpoint
+            break
+        except urllib.error.HTTPError as exc:
+            errors.append(f"{endpoint}: HTTP {exc.code}")
+            logger.warning("Stellar RPC provider HTTP failure: %s HTTP %s", endpoint, exc.code)
+        except (urllib.error.URLError, TimeoutError, socket.timeout, ValueError) as exc:
+            errors.append(f"{endpoint}: {type(exc).__name__}")
+            logger.warning("Stellar RPC provider failed: %s (%s)", endpoint, type(exc).__name__)
+    if body is None:
+        raise RuntimeError("All Stellar Testnet RPC providers failed: " + "; ".join(errors))
     result = body.get("result", {})
     entries = result.get("entries", [])
     if len(entries) != 1:
@@ -183,14 +195,14 @@ def read_instance() -> tuple[int, int]:
     ledger = result.get("latestLedger")
     if not isinstance(ledger, int):
         raise ValueError("Stellar RPC omitted latest ledger")
-    return locked, ledger
+    return locked, ledger, provider
 
 
 @app.get("/stellar/contract", tags=["stellar"])
 def stellar_contract() -> dict[str, str | int]:
     """Read the current contract instance ledger entry over Testnet RPC."""
     try:
-        locked, ledger = read_instance()
+        locked, ledger, provider = read_instance()
     except (RuntimeError, ValueError, KeyError, TypeError, struct.error) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {
@@ -200,5 +212,5 @@ def stellar_contract() -> dict[str, str | int]:
         "lockedTotalStroops": str(locked),
         "observedAt": datetime.now(timezone.utc).isoformat(),
         "source": "stellar-rpc-getLedgerEntries-instance-storage",
-        "ledger": ledger,
+        "ledger": ledger,\n        "rpcProvider": provider,
     }
