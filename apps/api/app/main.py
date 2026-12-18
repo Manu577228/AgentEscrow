@@ -153,7 +153,6 @@ def read_instance() -> tuple[int, int]:
     # LedgerEntryData XDR: discriminant, ContractDataEntry.ext, address,
     # key, durability, value. The instance storage lives inside the value.
     data = XDR(base64.b64decode(entries[0]["xdr"], validate=True))
-    data.uint()  # lastModifiedLedgerSeq
     if data.int() != CONTRACT_DATA or data.int() != 0:
         raise ValueError("Unexpected ledger entry type or extension")
     if data.int() != SC_ADDRESS_CONTRACT or data.take(32) != contract_hash(CONTRACT_ID):
