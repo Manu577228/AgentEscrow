@@ -37,3 +37,19 @@ execution, not proof of production safety.
 
 The attested verification path is covered by local tests, not this script.
 AI orchestration, wallet UI, x402, and a reusable typed SDK remain future work.
+
+
+## Bounded client/worker integration (in progress)
+
+`agent-flow.mjs` exports `prepareTask` and `executePublicArtifactTask`.
+The client commits to exact public task bytes and a known expected public artifact
+before funding. The worker adapter obtains bytes from a caller-supplied source,
+checks both commitments, and requires explicit approval before returning a
+proof-ready artifact. It never handles a private key or broadcasts a transaction.
+The caller must separately authorize and submit `create` and `prove` using the
+existing Testnet contract integration; do not infer payment from a callback.
+
+Run both offline SDK suites from `packages/sdk` with `npm test`. These tests
+exercise the client/worker validation boundary, not a live autonomous agent or
+a newly verified Testnet settlement. Open-ended AI outputs cannot use HashMatch
+without a precommitted expected digest; they require a separate attested flow.
