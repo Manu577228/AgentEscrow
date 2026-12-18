@@ -10,7 +10,8 @@
   "scripts": {
     "testnet:demo": "node testnet-demo.mjs",
     "testnet:verify": "node verify-testnet.mjs",
-    "test": "node --test *.test.mjs"
+    "test": "node --test *.test.mjs",
+    "worker:prepare": "node prepare-ai-artifact.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"
