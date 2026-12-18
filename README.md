@@ -1,85 +1,312 @@
-# AgentEscrow
+<p align="center">
+  <img src="apps/web/public/wallpapers/01-obsidian.webp" width="100%" alt="AgentEscrow — cinematic obsidian monolith. Trustless payments for autonomous AI agents.">
+</p>
 
-**The trust layer for the autonomous agent economy.**
+<h1 align="center">AgentEscrow</h1>
 
-Stellar Hacks: Full Orbit 2026 · Manu Bharadwaj · MIT
+<p align="center"><strong>The trust layer for the autonomous agent economy.</strong><br><em>AI agents can do the work. AgentEscrow makes the payment conditional on verifiable delivery.</em></p>
 
-AgentEscrow aims to let autonomous agents commission work, fund a programmable
-agreement, verify delivery against defined acceptance rules, and settle payment
-on Stellar instead of paying blindly.
+<p align="center">
+  <a href="https://web-manu-bharadwajs-projects.vercel.app/"><img alt="Launch AgentEscrow" src="https://img.shields.io/badge/LAUNCH_AGENTESCROW-111827?style=for-the-badge"></a>
+  <a href="https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c"><img alt="Testnet settlement verified" src="https://img.shields.io/badge/TESTNET_SETTLEMENT-VERIFIED-2563EB?style=for-the-badge"></a>
+  <img alt="Stellar Hacks Full Orbit 2026" src="https://img.shields.io/badge/STELLAR_HACKS-FULL_ORBIT_2026-374151?style=for-the-badge">
+</p>
 
-## Current status
+<p align="center">
+  <a href="#demo">Demo</a> ·
+  <a href="#why-agentescrow">Why</a> ·
+  <a href="#product--protocol">Protocol</a> ·
+  <a href="#built-on-stellar">Stellar</a> ·
+  <a href="#engineering--verification">Engineering</a> ·
+  <a href="#run-locally">Run locally</a>
+</p>
 
-The Next.js/FastAPI development shell and the first **Testnet-only Soroban
-escrow implementation** are available. The contract has two verification modes:
-deterministic SHA-256 matching of bounded public artifact bytes, and authorized
-attestation of an evidence commitment. It implements atomic funding, expiry
-refunds, rejection, settlement, and protection against duplicate terminal actions.
+---
 
-The native-asset prototype was deployed on Testnet and a live demo confirmed its
-fund, proof settlement, and expiry refund paths. See [the public verification
-record](docs/testnet/first-demo.json) and [verification instructions](docs/TESTNET.md).
-The attested path is currently tested locally only.
+## Why AgentEscrow
 
-AI agent orchestration, wallet signing UI, x402, and a production deployment are
-not implemented. The shell still only checks API process liveness. No real
-balances or transactions are fabricated. Native contract tests are not a security
-audit or proof of deployed behavior. See [protocol](docs/CONTRACT_PROTOCOL.md).
+<p align="center"><img src="apps/web/public/wallpapers/02-liquid.webp" width="100%" alt="Liquid Intelligence — AgentEscrow cinematic artwork"></p>
 
-## How to run
+- **The problem:** an autonomous agent can generate a deliverable, but a client still needs a predictable way to condition payment on what was agreed—not simply trust a claim that the work is finished.
+- **The difference:** ordinary transfers move funds immediately. **AgentEscrow locks funds against an explicit commitment and lets a Soroban contract enforce settlement or expiry.**
+- **The principle:** the model produces work; **the contract decides whether the submitted proof satisfies the agreed verification rule**.
 
-Prerequisites: Git, Node.js 22 LTS (use the latest supported patch), npm, Python
-3.12, [uv](https://docs.astral.sh/uv/), Bash and Make. Docker with Compose is
-optional until database integration. Rust and Stellar CLI are not needed for the
-foundation.
+| Step | What happens |
+| :--- | :--- |
+| **Commit** | Agree on the exact SHA-256 fingerprint of a bounded public artifact *before funding*. |
+| **Fund** | Lock Testnet XLM in a Soroban escrow agreement. |
+| **Work** | A worker, including a local Ollama-powered AI worker, prepares the deliverable. |
+| **Prove** | Submit artifact bytes whose SHA-256 digest matches the commitment. |
+| **Settle or refund** | The contract enforces payment on valid proof or expiry-based refund when applicable. |
+
+> [!IMPORTANT]
+> **HashMatch verifies exact artifact bytes against a precommitted digest. It does not establish semantic quality, originality, independent AI authorship, or whether the work was generated after funding.**
+
+**Built for:** Stellar Hacks: **Full Orbit 2026**.  
+**Intended for:** AI-agent commerce · verifiable deliverables · programmable Testnet payments · machine-to-machine coordination.
+
+---
+
+## Demo
+
+<p align="center"><img src="apps/web/public/wallpapers/05-eden.webp" width="100%" alt="Synthetic Eden — AgentEscrow cinematic artwork"></p>
+
+### Start here
+
+- **[Open the AgentEscrow website](https://web-manu-bharadwajs-projects.vercel.app/)**
+- Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
+- No wallet connection or Ollama installation is needed to **inspect** the public demonstration.
+- The website is an **evidence dashboard**, not a browser-based live escrow creation or wallet-signing application.
+
+### What the live demonstration shows
+
+| Evidence | Result |
+| :--- | :--- |
+| Contract | [Soroban Testnet contract `CBRF7KGW…YXQQER5QO`](https://stellar.expert/explorer/testnet/contract/CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO) |
+| AI artifact funding | [Successful Testnet transaction](https://horizon-testnet.stellar.org/transactions/d4aa04aaf70944aa7750d5cc373757dd96f04fbc59d8c5a81dd957a085c02e45) |
+| AI artifact proof + settlement | [Successful Testnet transaction](https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
+| Expiry refund | [Successful Testnet transaction](https://horizon-testnet.stellar.org/transactions/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324) |
+| Live contract state | The backend reads contract instance storage from Stellar Testnet RPC; the dashboard displays the observed ledger and locked amount. |
+
+The AI-worker demonstration used a **local Ollama `llama3.2:3b` model** to prepare a 2,072-byte public text artifact. Its SHA-256 commitment was:
+
+```text
+c1fd5d543b226e28f58f283a0f8e92db650dd73b556091d11305c890bf661a43
+```
+
+The artifact was **generated and reviewed before escrow funding**. This demonstration proves that the agreed bytes could be funded and settled on Testnet; it does **not** demonstrate independent post-funding generation.
+
+### Try the public evidence in 60 seconds
+
+1. Open the [website](https://web-manu-bharadwajs-projects.vercel.app/).
+2. Watch the five-scene story or use the manual scene selectors.
+3. Scroll to the live Stellar RPC contract readout.
+4. Open the funding and settlement transactions in official Testnet Horizon.
+5. Compare the recorded artifact commitment with the on-chain settlement evidence.
+
+> [!NOTE]
+> **Verified development milestone · December 18, 2026.** The developer ran successful Testnet funding, proof settlement, and refund flows. The public frontend and backend were deployed; the production frontend containing the five artwork files was reported working. External RPC availability and deployment health can change.
+
+---
+
+## Product & protocol
+
+<p align="center"><img src="apps/web/public/wallpapers/03-violet.webp" width="100%" alt="Violet Dimension — proof and verification artwork"></p>
+
+| Module | Responsibility |
+| :--- | :--- |
+| **Soroban escrow contract** | Create agreements, hold funds, enforce proof-based settlement, and refund expired agreements. |
+| **HashMatch verification** | Compare bounded artifact bytes against a SHA-256 digest committed in advance. |
+| **Authorized attestation mode** | Support a separate verifier-attested evidence commitment path; locally tested, not part of the demonstrated live AI settlement. |
+| **Stellar JavaScript SDK** | Prepare and verify commitments, manage client approval, and execute Testnet demonstration flows. |
+| **Ollama worker adapter** | Generate a local AI deliverable without requiring a hosted model API key. |
+| **FastAPI service** | Expose health and read-only Stellar contract state using Testnet RPC. |
+| **Next.js dashboard** | Present the five-scene product story, contract telemetry, and linked transaction evidence. |
+
+### How the agreement flows
+
+```mermaid
+flowchart TD
+    A["Client and worker agree on artifact bytes / SHA-256"] --> B["Client approves commitment"]
+    B --> C["Fund Soroban escrow on Stellar Testnet"]
+    C --> D["Worker submits matching artifact bytes"]
+    D --> E{"Contract verification"}
+    E -->|Valid proof| F["Settle to worker"]
+    E -->|Deadline expires, eligible refund| G["Refund client"]
+    E -->|Invalid proof| H["No proof-based settlement"]
+
+    classDef dark fill:#111827,stroke:#6B7280,color:#fff
+    classDef blue fill:#1D4ED8,stroke:#93C5FD,color:#fff
+    classDef amber fill:#92400E,stroke:#FCD34D,color:#fff
+    class A,B,C,D dark
+    class E,H amber
+    class F,G blue
+```
+
+The **client precommitment** is an important trust boundary. If the exact deliverable is already known before funding, matching its hash proves the agreed bytes were submitted—not that new or satisfactory work was subsequently performed.
+
+---
+
+## Built on Stellar
+
+<p align="center"><img src="apps/web/public/wallpapers/04-golden.webp" width="100%" alt="Golden Settlement — programmable payment artwork"></p>
+
+**Stellar and Soroban are the enforcement layer, not decorative blockchain integrations.**
+
+| Primitive | Responsibility | Inspect |
+| :--- | :--- | :--- |
+| **Soroban smart contract** | Enforce agreement states, settlement, and refunds | [Contract source](contracts/escrow/) |
+| **Stellar Testnet** | Execute real test-asset transactions | [First live demonstration](docs/testnet/first-demo.json) |
+| **Stellar SDK** | Build, sign, submit, and inspect contract interactions | [SDK](packages/sdk/) |
+| **Stellar RPC** | Read deployed contract instance storage | [API source](apps/api/app/main.py) |
+| **Horizon** | Independently inspect successful transaction records | [AI settlement](https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
+
+**Deployed Testnet contract**
+
+```text
+CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO
+```
+
+The dashboard reports **contract version 2** as known deployment metadata; its **locked total and ledger number** come from live RPC reads. Testnet XLM is not real-money settlement.
+
+### Trust boundaries
+
+- **No blind model authority:** a language model does not decide whether HashMatch passes.
+- **No claim of semantic correctness:** cryptographic equality is not a quality assessment.
+- **Client approval matters:** the commitment must be reviewed before funds are locked.
+- **Explicit chain state:** transactions and escrow transitions are executed on Testnet, not simulated as real balances.
+- **Read-only public dashboard:** visiting the site does not sign transactions or spend funds.
+- **Local AI execution:** Ollama runs on the developer's machine; it is not a public hosted inference service.
+
+---
+
+## Engineering & verification
+
+### Two separate forms of verification
+
+| Deterministic contract verification | AI artifact generation |
+| :--- | :--- |
+| Verifies exact bytes against the precommitted SHA-256 digest | Produces natural-language or other deliverable content |
+| Reproducible for the same bytes and commitment | Output can vary across model runs |
+| Controls the demonstrated settlement path | Does not independently authorize payment |
+| Executed through Soroban | Demonstrated with local Ollama |
+
+```text
+commitment = SHA256(exact artifact bytes)
+HashMatch succeeds iff SHA256(submitted bytes) == commitment
+```
+
+### Verification record
+
+| Evidence | Recorded result |
+| :--- | :--- |
+| Soroban native tests | **14 / 14 passed** |
+| JavaScript SDK tests | **20 / 20 passed** |
+| Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
+| AI-worker settlement | **2 additional successful Testnet transactions**: funding and proof-based settlement |
+| AI settlement result | **Settled**, with 0.1 Testnet XLM in the demonstrated agreement |
+| Contract locked total | **0 stroops** at the previously observed Testnet ledger |
+| Public backend | FastAPI health endpoint and live contract instance storage read verified |
+| Public frontend | Next.js production deployment with cinematic wallpapers and transaction evidence |
+
+**Primary verification resources**
+
+- [Testnet setup and verification](docs/TESTNET.md)
+- [Contract protocol](docs/CONTRACT_PROTOCOL.md)
+- [Security boundaries](docs/SECURITY.md)
+- [Initial transaction record](docs/testnet/first-demo.json)
+- [Frontend evidence data](apps/web/app/ai-settlement-evidence.json)
+
+### Technology
+
+- **Smart contract:** Rust · Soroban SDK
+- **Blockchain:** Stellar Testnet · Stellar RPC · Horizon
+- **SDK and automation:** Node.js · JavaScript · Stellar SDK
+- **AI worker:** Ollama · `llama3.2:3b`
+- **Frontend:** Next.js · React · TypeScript · CSS
+- **Backend:** Python · FastAPI
+- **Deployment:** Vercel
+- **Testing:** Rust contract tests · Node.js test runner · Python API checks
+
+---
+
+## Run locally
+
+### 1. Clone and prepare
+
+Prerequisites: Git, Node.js 22+, npm, Python 3.12, [uv](https://docs.astral.sh/uv/), Bash, and Make. For on-chain execution, install the Rust and Stellar CLI toolchain described in [contract setup](contracts/escrow/README.md).
 
 ```bash
 git clone https://github.com/Manu577228/AgentEscrow.git
 cd AgentEscrow
 make setup
+```
+
+### 2. Start the web dashboard and API
+
+```bash
 make dev
 ```
 
-- Web: http://127.0.0.1:3000 (the Check API button makes a real HTTP request).
-- API liveness: http://127.0.0.1:8000/health
-- OpenAPI documentation: http://127.0.0.1:8000/docs
-- Stop with Ctrl+C.
+| Local service | Address |
+| :--- | :--- |
+| Web dashboard | http://127.0.0.1:3000 |
+| API health | http://127.0.0.1:8000/health |
+| API docs | http://127.0.0.1:8000/docs |
+| Contract readout | http://127.0.0.1:8000/stellar/contract |
 
-The web server rewrites its liveness request to the API via the server-side
-`API_BASE_URL` setting in `apps/web/.env.local`. The root `.env` file is used by
-Docker Compose; planned Stellar and AI integration entries are currently
-inactive. Never commit actual API keys, wallet seeds or signing material.
+Configure the web server's `API_BASE_URL` to point at the API, as described in the existing project setup. Never commit wallet seeds, private keys, or credentials.
+
+### 3. Run checks
 
 ```bash
-make check        # API, web and SDK syntax checks
-make data-up      # optional local PostgreSQL, bound to loopback only
-make data-down    # stops the database; preserves its volume
-make stellar-check  # checks installed Rust / Stellar CLI prerequisites
-make contract-check # tests and builds the escrow contract, once tools are installed
-make testnet-demo   # explicitly requests faucet test assets and runs a live demo
+make check
+make stellar-check
+make contract-check
+cd packages/sdk && npm test
 ```
 
-## Layout
+The contract check requires the Rust/Stellar toolchain; local AI generation requires Ollama and the model to be installed separately.
+
+### 4. Reproduce the AI-worker flow (advanced, Testnet only)
+
+```bash
+# In a separate terminal, with Ollama installed:
+ollama pull llama3.2:3b
+
+# From the repository's packages/sdk directory:
+npm run worker:prepare
+npm run testnet:ai-settle
+```
+
+> [!WARNING]
+> The settlement runner is **not a read-only test**: it can submit Testnet transactions and requires the documented signer, funding, and artifact setup. Inspect the script and its environment requirements before running. Never use a mainnet seed or real funds.
+
+<details>
+<summary><strong>Repository map and key interfaces</strong></summary>
 
 | Path | Purpose |
-|---|---|
-| `apps/web` | Next.js / React / TypeScript UI and palette |
-| `apps/api` | FastAPI service and smoke tests |
-| `contracts/escrow` | Soroban/Rust outcome-bound escrow implementation |
-| `agents` | Planned client, worker and verifier adapters |
-| `packages/sdk` | Stellar JS SDK and live Testnet demo runner |
-| `infrastructure` | Planned deployment and service configuration |
-| `docs` | Scope, design, verification plan |
-| `scripts` | Local developer automation |
+| :--- | :--- |
+| [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
+| [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
+| [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five homepage wallpapers |
+| [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
+| [contracts/escrow/](contracts/escrow/) | Soroban contract and native tests |
+| [packages/sdk/](packages/sdk/) | SDK, artifact preparation, Testnet runners and tests |
+| [docs/](docs/) | Protocol, roadmap, security, and Testnet documentation |
 
-See [development roadmap](docs/ROADMAP.md), [security boundaries](docs/SECURITY.md)
-and [the contract setup notes](contracts/escrow/README.md).
+| Method and endpoint | Action |
+| :--- | :--- |
+| `GET /health` | API process health |
+| `GET /stellar/contract` | Read deployed Testnet contract state |
+| `GET /docs` | FastAPI OpenAPI documentation |
 
-## Stellar development prerequisites
+</details>
 
-See [contract setup](contracts/escrow/README.md) for the pinned Rust and SDK/CLI
-versions. The contract is for Testnet use only; read the documented trust model.
+---
 
-## License
+## Limits & what's next
 
-MIT; see [LICENSE](LICENSE).
+### Limitations
+
+- **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
+- The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
+- The public site currently **displays evidence and telemetry**; it does not provide wallet-connected escrow creation.
+- The AI worker runs locally and is not available as a hosted public agent service.
+- Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
+- Public RPC endpoints and Vercel deployments can change availability.
+
+### Future directions (not shipped)
+
+- Interactive guided escrow walkthrough
+- Browser wallet signing and client-controlled escrow creation
+- Stronger artifact provenance and independent verification
+- Expanded adversarial tests and external security review
+- Multi-agent workflows and richer acceptance policies
+- Mainnet deployment only after appropriate hardening and audit
+
+---
+
+<p align="center"><strong>Work should be provable. Payment should follow proof.</strong><br>Designed and engineered by <a href="https://github.com/Manu577228">Manu Bharadwaj</a><br><sub>AGENTESCROW · STELLAR HACKS: FULL ORBIT 2026 · TESTNET PROTOTYPE</sub></p>
+
+<p align="center"><a href="https://web-manu-bharadwajs-projects.vercel.app/">Enter AgentEscrow</a> · <a href="LICENSE">MIT License</a></p>
