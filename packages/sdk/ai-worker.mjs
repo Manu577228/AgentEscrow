@@ -33,7 +33,27 @@ export async function generatePublicArtifact({
     }),
     signal: AbortSignal.timeout(45_000),
   });
-  if (!response.ok) throw new Error(`Model generation failed (HTTP ${response.status})`);
+  if (!response.ok) {
+    // Never surface raw provider messages: they may echo request or account data.
+    // Use only allowlisted machine-readable error codes.
+    let code;
+    try {
+      const body = await response.json();
+      if (typeof body?.error?.code === "string") code = body.error.code;
+    } catch {
+      // Non-JSON error bodies must not prevent safe diagnostics.
+    }
+    if (response.status === 429) {
+      if (code === "insufficient_quota") {
+        throw new Error("Model generation failed (HTTP 429: insufficient_quota). Check API billing, credits and project spending limits.");
+      }
+      if (code === "rate_limit_exceeded") {
+        throw new Error("Model generation failed (HTTP 429: rate_limit_exceeded). Reduce request frequency and check project rate limits.");
+      }
+      throw new Error("Model generation failed (HTTP 429: quota or rate limit). Check API billing, usage and rate limits.");
+    }
+    throw new Error(`Model generation failed (HTTP ${response.status})`);
+  }
   const payload = await response.json();
   if (payload.status !== "completed") throw new Error("Model response not completed");
   const text = (payload.output || [])
