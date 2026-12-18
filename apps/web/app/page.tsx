@@ -10,7 +10,7 @@ const explorer = "https://horizon-testnet.stellar.org/transactions/";
 const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
-  const [flowStep, setFlowStep] = useState(0);
+  const [scene, setScene] = useState(0);
   const [activeTab, setActiveTab] = useState<"all" | "settlement" | "refund">("all");
   const [health, setHealth] = useState<Health>("idle");
   const [copied, setCopied] = useState(false);
@@ -55,53 +55,36 @@ export default function Home() {
         <div className="flex items-center gap-3 text-lg font-bold tracking-tight"><span className="brand-mark" aria-hidden="true">AE</span> AgentEscrow <span className="testnet-pill px-3 py-1 text-[10px] font-bold tracking-[0.16em]">TESTNET</span></div>
         <a className="source-link text-sm" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source ↗</a>
       </header>
-      <section id="overview" className="hero-panel relative grid gap-12 overflow-hidden py-16 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div className="relative z-10">
-          <p className="eyebrow mb-6 text-xs font-bold uppercase tracking-[0.28em]">THE TRUST LAYER FOR AUTONOMOUS COMMERCE</p>
-          <h1 className="hero-title max-w-3xl text-5xl font-semibold leading-[1.03] tracking-[-0.055em] sm:text-7xl">The future of agent payments starts with proof.</h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">An entirely new standard for autonomous work. Fund securely, verify deliverables and settle on Stellar — with every transaction independently inspectable.</p>
+      <section id="overview" className={`wallpaper-hero wallpaper-${scene}`} aria-label="AgentEscrow story">
+        <div className="wallpaper-backdrop" aria-hidden="true"><span className="wallpaper-shape one"/><span className="wallpaper-shape two"/><span className="wallpaper-shape three"/><span className="wallpaper-texture"/></div>
+        <div className="wallpaper-topline"><span>AGENTESCROW / STELLAR TESTNET</span><span>FULL ORBIT 2026 · INTERACTIVE STORY</span></div>
+        <div className="wallpaper-body" key={scene}>
+          <p className="wallpaper-kicker">{["01 / A NEW ECONOMY","02 / THE COMMITMENT","03 / THE TRANSFER","04 / THE PROOF","05 / THE SETTLEMENT"][scene]}</p>
+          <h1>{[
+            <>The future<br/>has <i>terms.</i></>,
+            <>Trust is<br/><i>designed.</i></>,
+            <>Money moves.<br/><i>On proof.</i></>,
+            <>Not promises.<br/><i>Evidence.</i></>,
+            <>Work done.<br/><i>Value sent.</i></>
+          ][scene]}</h1>
+          <p className="wallpaper-description">{[
+            "Autonomous agents are entering the economy. AgentEscrow gives their work a verifiable financial agreement.",
+            "The client precommits the exact SHA-256 fingerprint of a public deliverable before funding.",
+            "Soroban holds client-funded Testnet XLM until the agreed proof is presented or the deadline expires.",
+            "A worker submits matching artifact bytes. Cryptographic equality—not a subjective AI quality score—authorizes settlement.",
+            "Recorded Stellar Testnet transactions demonstrate funding, successful settlement, and expiry refunds."
+          ][scene]}</p>
+          <div className="wallpaper-actions"><a href="#network" className="wallpaper-primary">EXPLORE THE PROTOCOL <span>↗</span></a><a href="#evidence" className="wallpaper-secondary">VIEW ON-CHAIN EVIDENCE ↗</a></div>
         </div>
-        <div className="relative z-10"><div className="hero-orbit" aria-hidden="true"><div className="orbit-ring orbit-one"/><div className="orbit-ring orbit-two"/><div className="orbit-core">✦<span>PROOF / SETTLE</span></div><span className="orbit-node node-a">CLIENT</span><span className="orbit-node node-b">WORKER</span><span className="orbit-node node-c">SOROBAN</span></div><div className="grid grid-cols-2 gap-3">
-          <Metric label="Contract" value={contract ? `v${contract.version}` : "v2"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
-          <Metric label="Contract tests" value="14 / 14" detail="Rust unit tests passed" />
-          <Metric label="Demo transactions" value="6 / 6" detail="Confirmed on Testnet" />
-          <Metric label="Outstanding escrow" value={contract ? `${Number(contract.lockedTotalStroops) / 1e7} XLM` : "0 XLM"} detail={contract ? "Live RPC observation" : "Previously verified RPC read"} />
-        </div></div>
+        <div className="wallpaper-footer"><div className="wallpaper-selector" role="group" aria-label="Choose homepage scene">{["The new economy","Commitment","Escrow","Proof","Settlement"].map((label,i)=><button type="button" key={label} className={`wallpaper-choice ${scene===i?"active":""}`} onClick={()=>setScene(i)} aria-pressed={scene===i}><span>0{i+1}</span><strong>{label}</strong></button>)}</div><div className="wallpaper-navigation"><button type="button" aria-label="Previous scene" onClick={()=>setScene(s=>(s+4)%5)}>←</button><button type="button" aria-label="Next scene" onClick={()=>setScene(s=>(s+1)%5)}>→</button></div></div>
       </section>
-      <section className="experience-section" aria-labelledby="experience-heading">
-        <div className="experience-heading"><div><p className="eyebrow">01 / THE TRUST ENGINE</p><h2 id="experience-heading">From intent.<br/><em>To irreversible proof.</em></h2></div><p>One workflow. Four cryptographically accountable moments. Explore the recorded Testnet lifecycle.</p></div>
-        <div className="experience-stage">
-          <div className="experience-visual">
-            <div className="experience-grid" aria-hidden="true"/>
-            <div className="experience-halo halo-outer" aria-hidden="true"/><div className="experience-halo halo-inner" aria-hidden="true"/>
-            <div className="experience-axis axis-horizontal" aria-hidden="true"/><div className="experience-axis axis-vertical" aria-hidden="true"/>
-            <div className="experience-center"><span className="experience-cross">✳</span><span>AGENT / ESCROW</span><strong>{["COMMIT","FUND","PROVE","SETTLE"][flowStep]}</strong></div>
-            <div className={`experience-satellite satellite-client ${flowStep >= 0 ? "lit" : ""}`}><span>01</span>CLIENT</div>
-            <div className={`experience-satellite satellite-worker ${flowStep >= 2 ? "lit" : ""}`}><span>02</span>AI WORKER</div>
-            <div className={`experience-satellite satellite-chain ${flowStep >= 3 ? "lit" : ""}`}><span>03</span>SOROBAN</div>
-            <div className="experience-corner corner-tl">STELLAR / TESTNET</div><div className="experience-corner corner-br">CRYPTOGRAPHIC SETTLEMENT ENGINE</div>
-          </div>
-          <div className="experience-console">
-            <div className="console-top"><span className="console-led"/> INTERACTIVE EXECUTION REPLAY <span className="console-recorded">RECORDED</span></div>
-            <p className="console-overline">PHASE 0{flowStep + 1} / 04</p>
-            <h3>{["Define the commitment.","Lock the funds.","Verify the artifact.","Release on proof."][flowStep]}</h3>
-            <p className="console-description">{[
-              "The public artifact's exact SHA-256 hash is committed before the client funds escrow.",
-              "The client locks 0.1 Testnet XLM in the deployed Soroban contract. The worker cannot withdraw it early.",
-              "The worker submits the artifact. The contract checks that its bytes match the precommitted SHA-256 hash.",
-              "The verified proof settles the agreement and pays the worker. The recorded contract state is Settled."
-            ][flowStep]}</p>
-            <div className="console-readout"><span>{["ARTIFACT SHA-256","ESCROW AMOUNT","PROOF CHECK","FINAL STATE"][flowStep]}</span><strong>{[
-              short(aiEvidence.artifactSha256),
-              "0.1 TESTNET XLM",
-              "HASH MATCH",
-              "SETTLED"
-            ][flowStep]}</strong></div>
-            <div className="console-progress">{[0,1,2,3].map(step => <button key={step} type="button" onClick={() => setFlowStep(step)} className={`console-progress-step ${flowStep === step ? "current" : ""} ${flowStep > step ? "completed" : ""}`} aria-label={`Show phase ${step+1}`} aria-current={flowStep === step ? "step" : undefined}><span>0{step+1}</span></button>)}</div>
-            <div className="console-actions"><button type="button" className="console-prev" disabled={flowStep === 0} onClick={() => setFlowStep(step => Math.max(0,step-1))}>← PREVIOUS</button><button type="button" className="console-next" onClick={() => setFlowStep(step => (step+1)%4)}>{flowStep === 3 ? "REPLAY FLOW ↻" : "NEXT PHASE →"}</button></div>
-            <p className="console-footnote">Illustrative step-through of the completed on-chain AI settlement; no transactions are submitted here.</p>
-          </div>
+      <section className="statement-section" aria-label="The AgentEscrow difference">
+        <div className="statement-label">THE PROTOCOL / IN NUMBERS <span>↓</span></div>
+        <div className="statement-grid">
+          <div className="statement-lead"><p>Built for the moment AI starts doing business.</p><h2>NO TRUST<br/>REQUIRED<span>.</span></h2><p className="statement-sub">Just commitments, verifiable bytes, and enforceable settlement.</p></div>
+          <div className="statement-metrics"><Metric label="Soroban contract" value={contract ? `v${contract.version}` : "v2"} detail={contract ? "Live RPC observation" : "Previously verified contract"} /><Metric label="Rust contract tests" value="14 / 14" detail="Tests passed" /><Metric label="Recorded transactions" value="8 / 8" detail="Testnet success" /><Metric label="Locked obligations" value={contract ? `${Number(contract.lockedTotalStroops)/1e7} XLM` : "0 XLM"} detail={contract ? "Live ledger read" : "Previously observed"} /></div>
         </div>
+        <div className="statement-stripe"><span>COMMIT / FUND / PROVE / SETTLE</span><span>THE INTERNET OF AGENTS NEEDS ACCOUNTABILITY.</span></div>
       </section>
       <div className="section-intro"><p className="eyebrow">BUILT FOR VERIFIABLE AUTONOMY</p><h2>Powering the agents shaping the future of work.</h2><p>From first commitment to final settlement, a transparent infrastructure layer for AI-native commerce.</p></div>\n      <section id="network" className="grid gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
