@@ -2,8 +2,10 @@
 
 import base64
 import json
+import logging
 import struct
 import urllib.error
+import socket
 import urllib.request
 from datetime import datetime, timezone
 
@@ -22,6 +24,8 @@ SCV_SYMBOL = 15
 SCV_VEC = 16
 SCV_MAP = 17
 SCV_CONTRACT_INSTANCE = 19
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="AgentEscrow API",
@@ -142,8 +146,16 @@ def read_instance() -> tuple[int, int]:
     try:
         with urllib.request.urlopen(request, timeout=12) as response:
             body = json.load(response)
-    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-        raise RuntimeError("Stellar Testnet RPC request failed") from exc
+    except urllib.error.HTTPError as exc:
+        logger.warning("Stellar RPC HTTP error: status=%s reason=%s", exc.code, exc.reason)
+        raise RuntimeError(f"Stellar Testnet RPC HTTP {exc.code}") from exc
+    except (urllib.error.URLError, TimeoutError, socket.timeout) as exc:
+        reason = getattr(exc, "reason", exc)
+        logger.warning("Stellar RPC connection error: %s: %s", type(reason).__name__, reason)
+        raise RuntimeError(f"Stellar Testnet RPC connection failed ({type(reason).__name__})") from exc
+    except (ValueError, UnicodeDecodeError) as exc:
+        logger.warning("Stellar RPC invalid JSON: %s", type(exc).__name__)
+        raise RuntimeError("Stellar Testnet RPC returned invalid JSON") from exc
     if "error" in body:
         raise RuntimeError("Stellar Testnet RPC returned an error")
     result = body.get("result", {})
