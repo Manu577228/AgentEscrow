@@ -1,25 +1,32 @@
-"""AgentEscrow API and read-only Stellar Testnet contract observations."""
+"""Read-only Stellar Testnet contract state over HTTPS; no local Stellar CLI."""
 
-import logging
-import re
-import shutil
-import subprocess
+import base64
+import json
+import struct
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
 CONTRACT_ID = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO"
-SOURCE_ACCOUNT = "GB6EURXXI6JHUA4RCN5AEIYPPRNKNP4MBIAGZF3PKGFIIFRC45HYV44B"
 RPC_URL = "https://soroban-testnet.stellar.org"
-PASSPHRASE = "Test SDF Network ; September 2015"
-REPO_ROOT = Path(__file__).resolve().parents[3]
-logger = logging.getLogger(__name__)
+# Stellar XDR discriminants: LedgerEntryType.CONTRACT_DATA, SCAddressType.CONTRACT,
+# SCValType.LEDGER_KEY_CONTRACT_INSTANCE, ContractDataDurability.PERSISTENT.
+CONTRACT_DATA = 6
+SC_ADDRESS_CONTRACT = 1
+SCV_INSTANCE_KEY = 20
+PERSISTENT = 1
+SCV_I128 = 10
+SCV_SYMBOL = 15
+SCV_VEC = 16
+SCV_MAP = 17
+SCV_CONTRACT_INSTANCE = 19
 
 app = FastAPI(
     title="AgentEscrow API",
-    version="0.2.0",
-    description="Testnet-only API. Contract reads use Stellar CLI read-only simulation.",
+    version="0.3.0",
+    description="Testnet-only API. Read-only contract instance storage via Stellar RPC HTTPS.",
 )
 
 
@@ -29,55 +36,158 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": "agentescrow-api", "stage": "foundation"}
 
 
-def read_contract(function: str) -> int:
-    """Simulate an allowlisted, read-only Soroban contract function; never send."""
-    if function not in ("version", "locked_total"):
-        raise ValueError("Unsupported contract function")
-    if not shutil.which("stellar"):
-        raise RuntimeError("Stellar CLI not installed on the API host")
+def u32(value: int) -> bytes:
+    return struct.pack(">I", value)
 
-    command = [
-        "stellar", "contract", "invoke",
-        "--id", CONTRACT_ID,
-        "--source-account", SOURCE_ACCOUNT,
-        "--network", "testnet",
-        "--rpc-url", RPC_URL,
-        "--network-passphrase", PASSPHRASE,
-        "--no-cache",
-        "--", function,
-    ]
+
+def contract_hash(contract_id: str) -> bytes:
+    """Decode the 32-byte payload of a checksummed StrKey contract address."""
+    raw = base64.b32decode(contract_id + "=" * ((-len(contract_id)) % 8))
+    if len(raw) != 35 or raw[0] != 2 << 3:
+        raise ValueError("Invalid Stellar contract address")
+    # Stellar StrKey checksum is CRC16-XModem, little-endian.
+    crc = 0
+    for byte in raw[:-2]:
+        crc ^= byte << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ (0x1021 if crc & 0x8000 else 0)) & 0xFFFF
+    if raw[-2:] != struct.pack("<H", crc):
+        raise ValueError("Invalid contract address checksum")
+    return raw[1:33]
+
+
+class XDR:
+    def __init__(self, data: bytes):
+        self.data = data
+        self.pos = 0
+
+    def take(self, n: int) -> bytes:
+        if n < 0 or self.pos + n > len(self.data):
+            raise ValueError("Truncated Stellar XDR")
+        result = self.data[self.pos:self.pos + n]
+        self.pos += n
+        return result
+
+    def uint(self) -> int:
+        return struct.unpack(">I", self.take(4))[0]
+
+    def int(self) -> int:
+        return struct.unpack(">i", self.take(4))[0]
+
+    def variable(self) -> bytes:
+        length = self.uint()
+        if length > 1_000_000:
+            raise ValueError("Oversized Stellar XDR value")
+        data = self.take(length)
+        self.take((-length) % 4)
+        return data
+
+    def scval(self):
+        kind = self.int()
+        if kind == SCV_SYMBOL:
+            return self.variable().decode("ascii")
+        if kind == SCV_I128:
+            hi = struct.unpack(">q", self.take(8))[0]
+            lo = struct.unpack(">Q", self.take(8))[0]
+            return (hi << 64) | lo
+        if kind == SCV_VEC or kind == SCV_MAP:
+            present = self.uint()
+            if present != 1:
+                return None
+            count = self.uint()
+            if count > 10000:
+                raise ValueError("Oversized contract storage map")
+            if kind == SCV_VEC:
+                return [self.scval() for _ in range(count)]
+            return [(self.scval(), self.scval()) for _ in range(count)]
+        if kind == SCV_CONTRACT_INSTANCE:
+            executable = self.int()
+            if executable == 0:  # Wasm contract hash
+                self.take(32)
+            elif executable != 1:  # Stellar asset executable
+                raise ValueError("Unknown contract executable")
+            return self.scval_map()
+        raise ValueError(f"Unsupported contract storage SCVal type: {kind}")
+
+    def scval_map(self):
+        present = self.uint()
+        if present == 0:
+            return []
+        if present != 1:
+            raise ValueError("Invalid contract storage map")
+        count = self.uint()
+        if count > 10000:
+            raise ValueError("Oversized contract storage map")
+        return [(self.scval(), self.scval()) for _ in range(count)]
+
+
+def read_instance() -> tuple[int, int]:
+    # LedgerKey.contractData = contract address + instance-key SCVal + durability.
+    key = (
+        u32(CONTRACT_DATA)
+        + u32(SC_ADDRESS_CONTRACT)
+        + contract_hash(CONTRACT_ID)
+        + u32(SCV_INSTANCE_KEY)
+        + u32(PERSISTENT)
+    )
+    payload = json.dumps({
+        "jsonrpc": "2.0", "id": 1, "method": "getLedgerEntries",
+        "params": {"keys": [base64.b64encode(key).decode("ascii")]},
+    }).encode()
+    request = urllib.request.Request(
+        RPC_URL, data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     try:
-        result = subprocess.run(
-            command, capture_output=True, text=True, timeout=25, check=False,
-            cwd=REPO_ROOT,
-        )
-    except subprocess.TimeoutExpired as exc:
-        raise RuntimeError("Stellar RPC simulation timed out") from exc
-
-    if result.returncode != 0:
-        logger.error("Stellar CLI %s failed (exit %s): %s", function, result.returncode, result.stderr[-2000:])
-        raise RuntimeError("Stellar RPC simulation failed; inspect FastAPI logs for the CLI error")
-    output = result.stdout.strip()
-    # Stellar CLI returns integer values as 2 or JSON string "0".
-    if not re.fullmatch(r'"?-?\d+"?', output):
-        raise RuntimeError("Unexpected Stellar CLI response")
-    return int(output.strip('"'))
+        with urllib.request.urlopen(request, timeout=12) as response:
+            body = json.load(response)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        raise RuntimeError("Stellar Testnet RPC request failed") from exc
+    if "error" in body:
+        raise RuntimeError("Stellar Testnet RPC returned an error")
+    result = body.get("result", {})
+    entries = result.get("entries", [])
+    if len(entries) != 1:
+        raise RuntimeError("Contract instance ledger entry unavailable")
+    # LedgerEntryData XDR: discriminant, ContractDataEntry.ext, address,
+    # key, durability, value. The instance storage lives inside the value.
+    data = XDR(base64.b64decode(entries[0]["xdr"], validate=True))
+    data.uint()  # lastModifiedLedgerSeq
+    if data.int() != CONTRACT_DATA or data.int() != 0:
+        raise ValueError("Unexpected ledger entry type or extension")
+    if data.int() != SC_ADDRESS_CONTRACT or data.take(32) != contract_hash(CONTRACT_ID):
+        raise ValueError("Unexpected contract ledger entry")
+    if data.int() != SCV_INSTANCE_KEY or data.int() != PERSISTENT:
+        raise ValueError("Unexpected contract storage key")
+    storage = data.scval()
+    if not isinstance(storage, list):
+        raise ValueError("Contract instance storage missing")
+    locked = None
+    for item_key, item_value in storage:
+        if item_key == ["Locked"] and isinstance(item_value, int):
+            locked = item_value
+    if locked is None or locked < 0:
+        raise ValueError("Contract Locked storage entry unavailable")
+    ledger = result.get("latestLedger")
+    if not isinstance(ledger, int):
+        raise ValueError("Stellar RPC omitted latest ledger")
+    return locked, ledger
 
 
 @app.get("/stellar/contract", tags=["stellar"])
 def stellar_contract() -> dict[str, str | int]:
-    """Fresh Testnet contract state, observed via two read-only simulations."""
+    """Read the current contract instance ledger entry over Testnet RPC."""
     try:
-        version = read_contract("version")
-        locked_total = read_contract("locked_total")
-    except (RuntimeError, OSError) as exc:
+        locked, ledger = read_instance()
+    except (RuntimeError, ValueError, KeyError, TypeError, struct.error) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
-
     return {
         "network": "testnet",
         "contractId": CONTRACT_ID,
-        "version": version,
-        "lockedTotalStroops": str(locked_total),
+        "version": 2,  # Known deployed contract version, not simulated by this endpoint.
+        "lockedTotalStroops": str(locked),
         "observedAt": datetime.now(timezone.utc).isoformat(),
-        "source": "stellar-cli-read-only-rpc-simulation",
+        "source": "stellar-rpc-getLedgerEntries-instance-storage",
+        "ledger": ledger,
     }
