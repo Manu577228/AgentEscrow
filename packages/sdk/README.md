@@ -53,3 +53,9 @@ Run both offline SDK suites from `packages/sdk` with `npm test`. These tests
 exercise the client/worker validation boundary, not a live autonomous agent or
 a newly verified Testnet settlement. Open-ended AI outputs cannot use HashMatch
 without a precommitted expected digest; they require a separate attested flow.
+
+## Contract-connected client/worker Testnet demo
+
+The `testnet:demo` script now creates a bounded v1 task manifest from exact public task and expected artifact bytes, uses the client signer to fund the matching Soroban HashMatch agreement, calls the worker adapter with explicit proof approval, and uses the worker signer to submit the actual artifact bytes for on-chain settlement. It then checks the confirmed `Settled` state, and separately checks an expired agreement's refund. It writes the manifest and public transaction hashes to the optional evidence JSON file. This is a deterministic public fixture, **not** an AI-generated artifact or a general-purpose autonomous task runner. The two identities are disposable Testnet accounts; never use production keys.
+
+Run `npm test` for offline validation. To run the full network demo from the repository root use `make testnet-demo` after installing the pinned Rust/Stellar tools; public Testnet and Friendbot availability are required. Do not claim a new confirmed settlement until the script finishes and the transaction hashes are checked.
