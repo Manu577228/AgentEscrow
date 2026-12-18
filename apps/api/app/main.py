@@ -1,10 +1,11 @@
 """AgentEscrow API and read-only Stellar Testnet contract observations."""
 
-import os
+import logging
 import re
 import shutil
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
@@ -12,6 +13,8 @@ CONTRACT_ID = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO"
 SOURCE_ACCOUNT = "GB6EURXXI6JHUA4RCN5AEIYPPRNKNP4MBIAGZF3PKGFIIFRC45HYV44B"
 RPC_URL = "https://soroban-testnet.stellar.org"
 PASSPHRASE = "Test SDF Network ; September 2015"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="AgentEscrow API",
@@ -40,18 +43,20 @@ def read_contract(function: str) -> int:
         "--network", "testnet",
         "--rpc-url", RPC_URL,
         "--network-passphrase", PASSPHRASE,
+        "--no-cache",
         "--", function,
     ]
     try:
         result = subprocess.run(
             command, capture_output=True, text=True, timeout=25, check=False,
-            env={**os.environ, "STELLAR_NO_CACHE": "1"},
+            cwd=REPO_ROOT,
         )
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError("Stellar RPC simulation timed out") from exc
 
     if result.returncode != 0:
-        raise RuntimeError("Stellar RPC simulation failed; check CLI and network connectivity")
+        logger.error("Stellar CLI %s failed (exit %s): %s", function, result.returncode, result.stderr[-2000:])
+        raise RuntimeError("Stellar RPC simulation failed; inspect FastAPI logs for the CLI error")
     output = result.stdout.strip()
     # Stellar CLI returns integer values as 2 or JSON string "0".
     if not re.fullmatch(r'"?-?\d+"?', output):
