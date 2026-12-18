@@ -6,7 +6,7 @@ import aiEvidence from "./ai-settlement-evidence.json";
 
 type Health = "idle" | "checking" | "online" | "offline";
 type ContractState = { network: string; contractId: string; version: number; lockedTotalStroops: string; observedAt: string; source: string };
-const explorer = "https://stellar.expert/explorer/testnet/tx/";
+const explorer = "https://horizon-testnet.stellar.org/transactions/";
 const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
@@ -94,7 +94,7 @@ export default function Home() {
         <div className="border border-black/15">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 px-6 py-5"><h2 className="text-xl font-semibold">On-chain transaction evidence</h2><span className="text-xs text-neutral-500">Recorded Testnet run · {new Date(evidence.final.completedAt).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" })} UTC</span></div>
           <ol className="divide-y divide-black/10">{evidence.transactions.map((tx, index) => <li key={tx.hash} className="flex items-start gap-4 px-6 py-5"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/20 text-xs font-semibold">{index + 1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{tx.label}</h3><span className="text-xs font-bold text-green-700">{tx.status}</span></div><p className="mt-1 text-sm text-neutral-500">Ledger {tx.ledger}</p><a href={explorer + tx.hash} target="_blank" rel="noreferrer" className="mt-2 inline-block break-all font-mono text-xs text-red-900 underline underline-offset-4" title={tx.hash}>{short(tx.hash)} ↗</a></div></li>)}</ol>
-          <div className="border-t border-black/15 bg-neutral-50 px-6 py-5 text-sm leading-6 text-neutral-600">Transaction links open Stellar Expert. Explorer indexing can lag or fail; the source-of-truth evidence is the confirmed Testnet RPC transaction result. This dashboard displays a captured demo, not a live event stream.</div>
+          <div className="border-t border-black/15 bg-neutral-50 px-6 py-5 text-sm leading-6 text-neutral-600">Transaction links open Stellar Testnet Horizon, which independently returned HTTP 200 and successful=true for all eight recorded transactions. This dashboard displays a captured demo, not a live event stream.</div>
         </div>
       </section>
       <section className="border-t border-black/15 py-12" aria-labelledby="ai-settlement-heading">
@@ -137,7 +137,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <p className="border-t border-black/15 bg-neutral-50 px-6 py-4 text-xs leading-5 text-neutral-600">Recorded transaction results from the completed local run. Explorer indexing may lag; this panel does not continuously poll the ledger.</p>
+            <p className="border-t border-black/15 bg-neutral-50 px-6 py-4 text-xs leading-5 text-neutral-600">Recorded transaction results from the completed local run. Links open Stellar Testnet Horizon. All eight recorded transaction hashes were independently verified there; this panel does not continuously poll the ledger.</p>
           </div>
         </div>
       </section>
