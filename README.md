@@ -49,6 +49,15 @@
 
 ## <img src="docs/assets/readme-icons/play-circle.svg" width="19" height="19" align="absmiddle" alt=""> Demo
 
+<p align="center">
+  <a href="https://drive.google.com/file/d/1gd9dA7kL7oeFCidwTFkdAdH_PvmJVe-g/view?usp=drive_link" title="Watch the complete AgentEscrow demo on Google Drive">
+    <img src="docs/assets/agentescrow-demo-preview.svg" width="100%" alt="Watch the complete AgentEscrow cinematic demo — click to open Google Drive video">
+  </a>
+</p>
+
+<p align="center"><strong><a href="https://drive.google.com/file/d/1gd9dA7kL7oeFCidwTFkdAdH_PvmJVe-g/view?usp=drive_link">▶ Watch the complete AgentEscrow demo video</a></strong> · Narrated product walkthrough · Stellar Testnet evidence</p>
+
+
 <p align="center"><img src="apps/web/public/wallpapers/05-eden.webp" width="100%" alt="Synthetic Eden — AgentEscrow cinematic artwork"></p>
 
 ### <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> Start here
