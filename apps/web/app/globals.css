@@ -150,3 +150,43 @@ button{cursor:pointer}button:disabled{cursor:wait}
 @media(max-width:900px){.wallpaper-hero{min-height:690px}.wallpaper-body h1{font-size:clamp(60px,11vw,110px)}.statement-grid{grid-template-columns:1fr;gap:20px}.statement-section{padding-top:70px}}
 @media(max-width:600px){.wallpaper-hero{min-height:730px}.wallpaper-topline{padding:20px;font-size:8px}.wallpaper-topline span:last-child{display:none}.wallpaper-body{padding:50px 22px}.wallpaper-body h1{font-size:clamp(53px,13vw,80px)}.wallpaper-footer{padding:0 12px}.wallpaper-selector{width:calc(100% - 70px)}.wallpaper-choice{padding:15px 5px}.wallpaper-choice strong{display:none}.wallpaper-choice span{font-size:11px}.wallpaper-navigation button{width:31px;height:31px}.statement-metrics{gap:8px}.statement-lead h2{font-size:clamp(54px,13vw,82px)}}
 @media(prefers-reduced-motion:reduce){.wallpaper-body{animation:none!important}}
+
+/* Art-directed living wallpapers: architectural, not orbital. */
+.wallpaper-hero{transition:background 1.1s cubic-bezier(.2,.8,.2,1);min-height:min(860px,95vh)}
+.wallpaper-backdrop{transform:translateZ(0)}
+.wallpaper-grain{position:absolute;inset:0;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:screen}
+.wallpaper-shape{will-change:transform;animation:wallpaper-drift 12s ease-in-out infinite alternate}
+.wallpaper-shape.two{animation-duration:17s;animation-direction:alternate-reverse}
+.wallpaper-shape.three{animation-duration:21s}
+.wallpaper-shape.four{animation-duration:24s;animation-direction:alternate-reverse}
+.wallpaper-0{background:linear-gradient(115deg,#110d17 0%,#39233e 48%,#c35c46 100%)}
+.wallpaper-0 .one{width:80%;height:120%;right:-22%;top:-33%;border-radius:0;background:repeating-linear-gradient(115deg,transparent 0 27px,#ffad8b1c 28px 29px,transparent 30px 62px);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);transform:skew(-18deg)}
+.wallpaper-0 .two{width:48%;height:85%;right:-4%;bottom:-15%;border:0;border-radius:0;background:linear-gradient(140deg,#ff9a7588,#ffb98e09 70%);clip-path:polygon(18% 0,100% 25%,75% 100%,0 70%);transform:rotate(-10deg)}
+.wallpaper-0 .three{width:32%;height:80%;right:22%;top:8%;border:1px solid #ffd7c490;transform:skew(-17deg)}
+.wallpaper-0 .four{width:35%;height:22%;right:0;bottom:0;background:linear-gradient(90deg,transparent,#ffcf9b60);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.wallpaper-1{background:linear-gradient(120deg,#071d27,#086c79 56%,#77d7c0)}
+.wallpaper-1 .one{width:72%;height:150%;right:-12%;top:-25%;background:repeating-linear-gradient(90deg,#d4fff128 0 1px,transparent 1px 22px),linear-gradient(145deg,#c7ffea42,transparent);border-radius:0;clip-path:polygon(15% 0,100% 0,85% 100%,0 100%);transform:skew(-17deg)}
+.wallpaper-1 .two{width:42%;height:75%;right:2%;top:8%;border:1px solid #c4fff3b0;border-radius:0 0 60% 0;transform:skew(-20deg)}
+.wallpaper-1 .three{width:35%;height:40%;right:15%;top:27%;border:0;background:linear-gradient(45deg,#b9fff46b,transparent);clip-path:polygon(0 0,100% 0,55% 100%);transform:rotate(0)}
+.wallpaper-1 .four{width:45%;height:30%;right:0;bottom:0;background:repeating-linear-gradient(0deg,#baffea45 0 1px,transparent 1px 12px);clip-path:polygon(25% 0,100% 0,100% 100%,0 100%)}
+.wallpaper-2{background:linear-gradient(125deg,#201630,#59468f 56%,#c0aaf0)}
+.wallpaper-2 .one{width:70%;height:120%;right:-13%;top:-20%;background:repeating-linear-gradient(135deg,#e4d6ff28 0 2px,transparent 2px 38px);clip-path:polygon(40% 0,100% 0,100% 100%,0 100%);transform:skew(-8deg)}
+.wallpaper-2 .two{width:40%;height:70%;right:4%;top:12%;border:1px solid #f2e5ffb0;background:linear-gradient(135deg,#d4baff55,transparent);transform:skew(-18deg);border-radius:0}
+.wallpaper-2 .three{width:26%;height:80%;right:25%;top:-20%;border:0;background:#ffffff20;clip-path:polygon(0 0,100% 0,65% 100%,0 70%);transform:rotate(0)}
+.wallpaper-2 .four{width:40%;height:30%;right:0;bottom:0;background:repeating-linear-gradient(90deg,#ffffff3d 0 1px,transparent 1px 16px);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.wallpaper-3{background:linear-gradient(120deg,#101d1a,#415f40 54%,#b4cc7a)}
+.wallpaper-3 .one{width:68%;height:130%;right:-12%;top:-15%;background:repeating-linear-gradient(0deg,#eaffb73b 0 2px,transparent 2px 18px);clip-path:polygon(35% 0,100% 0,70% 100%,0 100%);transform:skew(-15deg)}
+.wallpaper-3 .two{width:45%;height:90%;right:2%;top:10%;border:2px solid #f1ffcaa1;border-radius:0;transform:skew(-25deg)}
+.wallpaper-3 .three{width:25%;height:70%;right:27%;top:5%;border:0;background:linear-gradient(140deg,#f1ffab68,transparent);clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(0)}
+.wallpaper-3 .four{width:42%;height:18%;right:0;bottom:5%;background:linear-gradient(90deg,transparent,#edffa65c);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.wallpaper-4{background:linear-gradient(115deg,#25120f,#9c3522 55%,#fca653)}
+.wallpaper-4 .one{width:72%;height:130%;right:-15%;top:-20%;background:repeating-linear-gradient(145deg,#ffe1a536 0 2px,transparent 2px 30px);clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);transform:skew(-15deg)}
+.wallpaper-4 .two{width:43%;height:85%;right:0;top:6%;border:1px solid #ffe8bcaa;border-radius:0;background:linear-gradient(130deg,#ffbf7455,transparent);transform:skew(-24deg)}
+.wallpaper-4 .three{width:30%;height:65%;right:25%;top:10%;border:0;background:linear-gradient(0deg,#ffe8b849,transparent);clip-path:polygon(0 0,100% 30%,70% 100%,0 75%);transform:rotate(0)}
+.wallpaper-4 .four{width:55%;height:22%;right:-5%;bottom:0;background:repeating-linear-gradient(90deg,#ffe5ba42 0 2px,transparent 2px 19px);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.wallpaper-choice{position:relative;overflow:hidden}
+.wallpaper-choice.autoplay-active.active:after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:100%;transform-origin:left;animation:wallpaper-timer 7s linear forwards}
+.wallpaper-play{font-size:13px!important}
+@keyframes wallpaper-drift{from{translate:0 0}to{translate:-24px 18px}}
+@keyframes wallpaper-timer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.wallpaper-shape,.wallpaper-choice:after{animation:none!important}.wallpaper-hero{transition:none!important}}
