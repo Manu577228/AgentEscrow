@@ -8,7 +8,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   async rewrites() {
-    return [{ source: "/api/health", destination: `${apiBaseUrl}/health` }];
+    return [
+      { source: "/api/health", destination: `${apiBaseUrl}/health` },
+      { source: "/api/stellar/contract", destination: `${apiBaseUrl}/stellar/contract` },
+    ];
   },
 };
 
