@@ -46,3 +46,48 @@ button{cursor:pointer}button:disabled{cursor:wait}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @media(max-width:768px){.hero-panel{min-height:auto;padding-top:70px;padding-bottom:70px}.section-intro{margin:70px auto 30px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* The trust engine: a bespoke editorial-meets-instrument-panel experience. */
+.experience-section{padding:90px 0 30px}
+.experience-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}
+.experience-heading h2{font-size:clamp(45px,6vw,90px);line-height:.98;letter-spacing:-.075em;font-weight:600;margin:15px 0 0}
+.experience-heading h2 em{font-style:normal;color:#ff5b20}
+.experience-heading>p{max-width:260px;font-size:13px;line-height:1.8;color:#777}
+.experience-stage{display:grid;grid-template-columns:1.15fr 1fr;min-height:560px;background:#111;border-radius:8px;overflow:hidden}
+.experience-visual{position:relative;display:grid;place-items:center;min-height:560px;background:radial-gradient(circle at center,#27201b 0%,#151515 43%,#101010 78%);overflow:hidden}
+.experience-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(circle,#000,transparent 73%)}
+.experience-halo{position:absolute;border:1px solid #ff7a3a45;border-radius:50%;animation:experience-spin 42s linear infinite}
+.halo-outer{width:410px;height:410px;border-style:dashed}
+.halo-inner{width:300px;height:300px;animation-direction:reverse;border-color:#ff793c28}
+.experience-halo:after{content:"";position:absolute;top:14%;left:14%;width:9px;height:9px;background:#ff672d;border-radius:50%;box-shadow:0 0 25px #ff672d}
+.experience-axis{position:absolute;background:#ffffff0d}.axis-horizontal{width:100%;height:1px}.axis-vertical{height:100%;width:1px}
+.experience-center{position:relative;z-index:1;width:188px;height:188px;border:1px solid #ff834d77;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 25%,#3b281d,#171717 70%);box-shadow:0 0 90px #ff5b202a,0 0 0 18px #ff5b200a;color:white}
+.experience-cross{font-size:58px;line-height:1;color:#ff753f;animation:experience-pulse 4s ease-in-out infinite}
+.experience-center>span:nth-child(2){font-size:9px;letter-spacing:.23em;color:#b3a59c;margin-top:9px}
+.experience-center strong{font-size:12px;letter-spacing:.22em;margin-top:7px}
+.experience-satellite{position:absolute;z-index:2;display:flex;gap:9px;align-items:center;padding:12px 15px;border:1px solid #ffffff2b;background:#191919;color:#a6a6a6;font-size:10px;font-weight:800;letter-spacing:.13em;border-radius:4px;transition:color .35s,border-color .35s,box-shadow .35s}
+.experience-satellite span{color:#ff7b47}
+.experience-satellite.lit{border-color:#ff753f8a;color:#fff;box-shadow:0 0 25px #ff5b201c}
+.satellite-client{left:7%;top:23%}.satellite-worker{right:5%;top:30%}.satellite-chain{left:37%;bottom:12%}
+.experience-corner{position:absolute;color:#ffffff52;font-size:9px;letter-spacing:.15em}.corner-tl{top:22px;left:24px}.corner-br{bottom:20px;right:24px}
+.experience-console{padding:43px clamp(25px,4vw,65px);background:#171717;color:#fff;display:flex;flex-direction:column}
+.console-top{font-size:10px;letter-spacing:.12em;color:#a7a7a7;display:flex;align-items:center;gap:10px}
+.console-led{width:7px;height:7px;border-radius:50%;background:#ff5b20;box-shadow:0 0 13px #ff5b20}
+.console-recorded{margin-left:auto;border:1px solid #ffffff33;padding:6px 8px;border-radius:3px;font-size:9px;color:#c1c1c1}
+.console-overline{font-size:10px;letter-spacing:.19em;color:#ff8755;margin-top:65px}
+.experience-console h3{font-size:clamp(30px,3.1vw,49px);line-height:1.05;letter-spacing:-.055em;margin:14px 0 18px;font-weight:600}
+.console-description{font-size:13px;line-height:1.85;color:#aaa;min-height:76px;max-width:410px}
+.console-readout{margin-top:22px;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;padding:18px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.console-readout span{font-size:10px;letter-spacing:.13em;color:#929292}.console-readout strong{font-size:12px;letter-spacing:.06em;color:#ff8b56;font-family:monospace;overflow-wrap:anywhere}
+.console-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:27px}
+.console-progress-step{border-top:2px solid #ffffff38;text-align:left;padding-top:9px;color:#8d8d8d;font-size:11px;transition:all .2s}
+.console-progress-step.current,.console-progress-step.completed{border-color:#ff5b20;color:#fff}
+.console-actions{display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:15px}
+.console-prev{font-size:11px;font-weight:700;color:#a7a7a7;letter-spacing:.07em}.console-prev:disabled{opacity:.3}
+.console-next{font-size:11px;font-weight:800;letter-spacing:.06em;color:#171717;background:#ff6b30;border-radius:4px;padding:15px 19px;transition:background .2s,transform .2s}.console-next:hover{background:#ff8a59;transform:translateY(-2px)}
+.console-footnote{font-size:10px;line-height:1.7;color:#777;margin-top:22px}
+@keyframes experience-spin{to{transform:rotate(360deg)}}
+@keyframes experience-pulse{50%{filter:drop-shadow(0 0 20px #ff753f);transform:scale(1.07)}}
+@media(max-width:950px){.experience-stage{grid-template-columns:1fr}.experience-visual{min-height:460px}.experience-console{padding:35px}.console-overline{margin-top:32px}}
+@media(max-width:600px){.experience-heading{display:block}.experience-heading>p{margin-top:20px}.experience-visual{min-height:370px}.halo-outer{width:310px;height:310px}.halo-inner{width:230px;height:230px}.experience-center{width:140px;height:140px}.satellite-client{left:3%;top:20%}.satellite-worker{right:2%;top:25%}.satellite-chain{left:30%;bottom:9%}.experience-satellite{font-size:8px;padding:8px}.experience-section{padding-top:50px}}
+@media(prefers-reduced-motion:reduce){.experience-halo,.experience-cross{animation:none!important}}
