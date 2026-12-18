@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import evidence from "./testnet-evidence.json";
+import aiEvidence from "./ai-settlement-evidence.json";
 
 type Health = "idle" | "checking" | "online" | "offline";
 type ContractState = { network: string; contractId: string; version: number; lockedTotalStroops: string; observedAt: string; source: string };
@@ -94,6 +95,50 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 px-6 py-5"><h2 className="text-xl font-semibold">On-chain transaction evidence</h2><span className="text-xs text-neutral-500">Recorded Testnet run · {new Date(evidence.final.completedAt).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" })} UTC</span></div>
           <ol className="divide-y divide-black/10">{evidence.transactions.map((tx, index) => <li key={tx.hash} className="flex items-start gap-4 px-6 py-5"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/20 text-xs font-semibold">{index + 1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{tx.label}</h3><span className="text-xs font-bold text-green-700">{tx.status}</span></div><p className="mt-1 text-sm text-neutral-500">Ledger {tx.ledger}</p><a href={explorer + tx.hash} target="_blank" rel="noreferrer" className="mt-2 inline-block break-all font-mono text-xs text-red-900 underline underline-offset-4" title={tx.hash}>{short(tx.hash)} ↗</a></div></li>)}</ol>
           <div className="border-t border-black/15 bg-neutral-50 px-6 py-5 text-sm leading-6 text-neutral-600">Transaction links open Stellar Expert. Explorer indexing can lag or fail; the source-of-truth evidence is the confirmed Testnet RPC transaction result. This dashboard displays a captured demo, not a live event stream.</div>
+        </div>
+      </section>
+      <section className="border-t border-black/15 py-12" aria-labelledby="ai-settlement-heading">
+        <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-red-900">Recorded AI-to-chain execution</p>
+            <h2 id="ai-settlement-heading" className="text-3xl font-semibold tracking-tight">Ollama artifact → Soroban settlement</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-neutral-600">A locally generated public artifact was reviewed and hash-committed before funding. The worker then submitted matching bytes and the escrow reached Settled. This is recorded evidence, not a live agent execution feed.</p>
+          </div>
+          <span className="border border-green-700 px-3 py-2 text-sm font-bold text-green-700">{aiEvidence.status.toUpperCase()}</span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Metric label="AI provider" value="Ollama" detail={aiEvidence.model} />
+          <Metric label="Artifact" value={aiEvidence.artifactBytes.toLocaleString() + " B"} detail="Public UTF-8 deliverable" />
+          <Metric label="Escrow payment" value={(Number(aiEvidence.amountStroops) / 1e7) + " XLM"} detail="Testnet only" />
+          <Metric label="On-chain steps" value={aiEvidence.transactions.length + " / 2"} detail="Confirmed Testnet transactions" />
+        </div>
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <div className="border border-black/15 p-6">
+            <h3 className="text-lg font-semibold">Committed deliverable</h3>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-neutral-500">Public task</p>
+            <p className="mt-2 text-sm">{aiEvidence.task}</p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-neutral-500">Artifact SHA-256</p>
+            <p className="mt-2 break-all font-mono text-xs leading-6">{aiEvidence.artifactSha256}</p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-neutral-500">Request ID</p>
+            <p className="mt-2 break-all font-mono text-xs leading-6">{aiEvidence.requestId}</p>
+            <p className="mt-5 text-xs text-neutral-500">Hash matching proves byte equality, not AI output correctness, originality or provenance.</p>
+          </div>
+          <div className="border border-black/15">
+            <h3 className="border-b border-black/15 px-6 py-5 text-lg font-semibold">AI settlement transactions</h3>
+            <ol className="divide-y divide-black/10">
+              {aiEvidence.transactions.map((tx, index) => (
+                <li key={tx.hash} className="flex gap-4 px-6 py-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/20 text-xs font-semibold">{index + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{tx.label}</p><span className="text-xs font-bold text-green-700">{tx.status}</span></div>
+                    <p className="mt-1 text-sm text-neutral-500">Ledger {tx.ledger.toLocaleString()}</p>
+                    <a href={explorer + tx.hash} target="_blank" rel="noreferrer" title={tx.hash} className="mt-2 inline-block break-all font-mono text-xs text-red-900 underline underline-offset-4">{short(tx.hash)} ↗</a>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="border-t border-black/15 bg-neutral-50 px-6 py-4 text-xs leading-5 text-neutral-600">Recorded transaction results from the completed local run. Explorer indexing may lag; this panel does not continuously poll the ledger.</p>
+          </div>
         </div>
       </section>
       <footer className="border-t border-black/15 py-6 text-sm text-neutral-500">AgentEscrow · Testnet-only prototype · Public hash proof verifies exact bytes, not AI output quality or provenance.</footer>
