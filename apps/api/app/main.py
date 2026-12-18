@@ -212,5 +212,6 @@ def stellar_contract() -> dict[str, str | int]:
         "lockedTotalStroops": str(locked),
         "observedAt": datetime.now(timezone.utc).isoformat(),
         "source": "stellar-rpc-getLedgerEntries-instance-storage",
-        "ledger": ledger,\n        "rpcProvider": provider,
+        "ledger": ledger,
+        "rpcProvider": provider,
     }
