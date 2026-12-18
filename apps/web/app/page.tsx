@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import evidence from "./testnet-evidence.json";
 import aiEvidence from "./ai-settlement-evidence.json";
 
@@ -11,6 +11,23 @@ const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
   const [scene, setScene] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setMotionAllowed(!preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => { preference.removeEventListener("change", updatePreference); document.removeEventListener("visibilitychange", updateVisibility); };
+  }, []);
+  useEffect(() => {
+    if (!autoplay || !motionAllowed || !pageVisible) return;
+    const timer = window.setTimeout(() => setScene(s => (s + 1) % 5), 7000);
+    return () => window.clearTimeout(timer);
+  }, [scene, autoplay, motionAllowed, pageVisible]);
   const [activeTab, setActiveTab] = useState<"all" | "settlement" | "refund">("all");
   const [health, setHealth] = useState<Health>("idle");
   const [copied, setCopied] = useState(false);
@@ -56,8 +73,8 @@ export default function Home() {
         <a className="source-link text-sm" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source ↗</a>
       </header>
       <section id="overview" className={`wallpaper-hero wallpaper-${scene}`} aria-label="AgentEscrow story">
-        <div className="wallpaper-backdrop" aria-hidden="true"><span className="wallpaper-shape one"/><span className="wallpaper-shape two"/><span className="wallpaper-shape three"/><span className="wallpaper-texture"/></div>
-        <div className="wallpaper-topline"><span>AGENTESCROW / STELLAR TESTNET</span><span>FULL ORBIT 2026 · INTERACTIVE STORY</span></div>
+        <div className="wallpaper-backdrop" aria-hidden="true"><span className="wallpaper-shape one"/><span className="wallpaper-shape two"/><span className="wallpaper-shape three"/><span className="wallpaper-shape four"/><span className="wallpaper-texture"/><span className="wallpaper-grain"/></div>
+        <div className="wallpaper-topline"><span>AGENTESCROW / STELLAR TESTNET</span><span>FULL ORBIT 2026 · AUTOMATIC VISUAL STORY</span></div>
         <div className="wallpaper-body" key={scene}>
           <p className="wallpaper-kicker">{["01 / A NEW ECONOMY","02 / THE COMMITMENT","03 / THE TRANSFER","04 / THE PROOF","05 / THE SETTLEMENT"][scene]}</p>
           <h1>{[
@@ -76,7 +93,7 @@ export default function Home() {
           ][scene]}</p>
           <div className="wallpaper-actions"><a href="#network" className="wallpaper-primary">EXPLORE THE PROTOCOL <span>↗</span></a><a href="#evidence" className="wallpaper-secondary">VIEW ON-CHAIN EVIDENCE ↗</a></div>
         </div>
-        <div className="wallpaper-footer"><div className="wallpaper-selector" role="group" aria-label="Choose homepage scene">{["The new economy","Commitment","Escrow","Proof","Settlement"].map((label,i)=><button type="button" key={label} className={`wallpaper-choice ${scene===i?"active":""}`} onClick={()=>setScene(i)} aria-pressed={scene===i}><span>0{i+1}</span><strong>{label}</strong></button>)}</div><div className="wallpaper-navigation"><button type="button" aria-label="Previous scene" onClick={()=>setScene(s=>(s+4)%5)}>←</button><button type="button" aria-label="Next scene" onClick={()=>setScene(s=>(s+1)%5)}>→</button></div></div>
+        <div className="wallpaper-footer"><div className="wallpaper-selector" role="group" aria-label="Choose homepage scene">{["The new economy","Commitment","Escrow","Proof","Settlement"].map((label,i)=><button type="button" key={label} className={`wallpaper-choice ${scene===i?"active":""} ${autoplay && motionAllowed && pageVisible ? "autoplay-active" : ""}`} onClick={()=>{setScene(i);setAutoplay(false);}} aria-pressed={scene===i}><span>0{i+1}</span><strong>{label}</strong></button>)}</div><div className="wallpaper-navigation"><button type="button" className="wallpaper-play" aria-label={autoplay ? "Pause automatic wallpaper changes" : "Resume automatic wallpaper changes"} aria-pressed={autoplay} onClick={()=>setAutoplay(a=>!a)}>{autoplay ? "Ⅱ" : "▶"}</button><button type="button" aria-label="Previous scene" onClick={()=>{setScene(s=>(s+4)%5);setAutoplay(false);}}>←</button><button type="button" aria-label="Next scene" onClick={()=>{setScene(s=>(s+1)%5);setAutoplay(false);}}>→</button></div></div>
       </section>
       <section className="statement-section" aria-label="The AgentEscrow difference">
         <div className="statement-label">THE PROTOCOL / IN NUMBERS <span>↓</span></div>
@@ -86,7 +103,8 @@ export default function Home() {
         </div>
         <div className="statement-stripe"><span>COMMIT / FUND / PROVE / SETTLE</span><span>THE INTERNET OF AGENTS NEEDS ACCOUNTABILITY.</span></div>
       </section>
-      <div className="section-intro"><p className="eyebrow">BUILT FOR VERIFIABLE AUTONOMY</p><h2>Powering the agents shaping the future of work.</h2><p>From first commitment to final settlement, a transparent infrastructure layer for AI-native commerce.</p></div>\n      <section id="network" className="grid gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
+      <div className="section-intro"><p className="eyebrow">BUILT FOR VERIFIABLE AUTONOMY</p><h2>Powering the agents shaping the future of work.</h2><p>From first commitment to final settlement, a transparent infrastructure layer for AI-native commerce.</p></div>
+      <section id="network" className="grid gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
           <div className="glass-panel p-6" aria-live="polite">
             <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Live Stellar RPC</h2><button type="button" disabled={rpcStatus === "loading"} onClick={refreshContract} className="action-button px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{rpcStatus === "loading" ? "Querying…" : "Refresh on-chain state"}</button></div>
