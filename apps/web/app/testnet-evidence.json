@@ -1,0 +1,48 @@
+{
+  "contractId": "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO",
+  "amountStroops": "1000000",
+  "transactions": [
+    {
+      "label": "Upload escrow Wasm",
+      "hash": "e175f959079576d01b244e82f1c7e550a8cb09176a8663ef784a9e36926c0228",
+      "ledger": 6311126,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Deploy immutable native-asset escrow",
+      "hash": "336231ae1675cf2c313600d2fbccd1956782cb89939169369147ac06697aed21",
+      "ledger": 6311127,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Fund expiry agreement",
+      "hash": "9e18b5c88227497176d0386d391bafa1abd4960021f31872b108fb531f549fa6",
+      "ledger": 6311128,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Client agent funds committed task",
+      "hash": "a173619ae601a7a1945d43f08fe48beae8649c1c08a049396172cf1742552f2e",
+      "ledger": 6311129,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Worker agent proves artifact and settles",
+      "hash": "d2e41b1dd393a6d686483cbc18182d0c027f75e960998ddedfc080c314a66b09",
+      "ledger": 6311130,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Refund expired agreement",
+      "hash": "1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324",
+      "ledger": 6311141,
+      "status": "SUCCESS"
+    }
+  ],
+  "final": {
+    "proofStatus": "Settled",
+    "expiryStatus": "Expired",
+    "lockedTotalStroops": "0",
+    "completedAt": "2026-12-18T07:36:02.433Z"
+  }
+}
