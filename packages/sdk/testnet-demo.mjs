@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { prepareTask, executePublicArtifactTask } from "./agent-flow.mjs";
 import { createHash, randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -125,6 +126,7 @@ export async function runDemo({ signers, outputPath } = {}) {
   assert.equal(await view(contract, "version", []), 2);
 
   const artifact = Buffer.from("AgentEscrow: public content-addressed artifact v1", "utf8");
+  const taskBytes = Buffer.from("Deliver the public artifact matching the specified SHA-256", "utf8");
   const hash = digest(artifact);
   const payerArg = address(payer.publicKey());
   const workerArg = address(worker.publicKey());
@@ -133,7 +135,7 @@ export async function runDemo({ signers, outputPath } = {}) {
       amount: i128(AMOUNT),
       review_deadline: u64(deadline),
       submit_deadline: u64(deadline),
-      task_hash: bytes(digest(Buffer.from("Deliver the public artifact matching the specified SHA-256"))),
+      task_hash: bytes(digest(taskBytes)),
       verification: xdr.ScVal.scvVec([symbol("HashMatch"), bytes(hash)]),
       worker: workerArg,
     });
@@ -153,9 +155,22 @@ export async function runDemo({ signers, outputPath } = {}) {
   evidence.expectedArtifactSha256 = hash.toString("hex");
   evidence.artifact = artifact.toString("utf8");
   const deadline = (await ledgerTime()) + 600;
-  await send("Fund hash-verifiable agreement", payer, contract.call("create", payerArg, bytes(proofId), terms(deadline)));
+  const manifest = prepareTask({
+    client: payer.publicKey(), worker: worker.publicKey(), taskBytes,
+    expectedArtifact: artifact, amountStroops: AMOUNT.toString(),
+    deadlineUnix: deadline, nowUnix: await ledgerTime(), requestId: proofId,
+  });
+  evidence.taskManifest = manifest;
+  assert.equal(manifest.task_sha256, digest(taskBytes).toString("hex"));
+  assert.equal(manifest.artifact_sha256, hash.toString("hex"));
+  await send("Client agent funds committed task", payer, contract.call("create", payerArg, bytes(proofId), terms(deadline)));
   assert.equal(await view(contract, "locked_total", []), 2n * AMOUNT);
-  await send("Prove actual bytes and settle worker", worker, contract.call("prove", payerArg, bytes(proofId), bytes(artifact)));
+  const workerResult = await executePublicArtifactTask({
+    manifest, taskBytes,
+    fetchArtifact: async () => artifact, // Replace with a real public retrieval adapter.
+    approveProof: async ({ manifest: offer }) => offer.worker === worker.publicKey(),
+  });
+  await send("Worker agent proves artifact and settles", worker, contract.call("prove", payerArg, bytes(proofId), bytes(workerResult.artifact)));
   const settled = await view(contract, "get", [payerArg, bytes(proofId)]);
   assert.equal(settled.status[0], "Settled");
   assert.equal(await view(contract, "locked_total", []), AMOUNT);
