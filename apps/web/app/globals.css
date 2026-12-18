@@ -91,3 +91,62 @@ button{cursor:pointer}button:disabled{cursor:wait}
 @media(max-width:950px){.experience-stage{grid-template-columns:1fr}.experience-visual{min-height:460px}.experience-console{padding:35px}.console-overline{margin-top:32px}}
 @media(max-width:600px){.experience-heading{display:block}.experience-heading>p{margin-top:20px}.experience-visual{min-height:370px}.halo-outer{width:310px;height:310px}.halo-inner{width:230px;height:230px}.experience-center{width:140px;height:140px}.satellite-client{left:3%;top:20%}.satellite-worker{right:2%;top:25%}.satellite-chain{left:30%;bottom:9%}.experience-satellite{font-size:8px;padding:8px}.experience-section{padding-top:50px}}
 @media(prefers-reduced-motion:reduce){.experience-halo,.experience-cross{animation:none!important}}
+
+/* Five-scene wallpaper system: no rotating or orbiting graphics. */
+.wallpaper-hero{--ink:#fff;--accent:#ffad6b;position:relative;isolation:isolate;min-height:min(810px,92vh);overflow:hidden;background:#181d27;color:var(--ink);border-radius:5px;transition:background .65s ease;display:flex;flex-direction:column;justify-content:space-between;margin-top:14px}
+.wallpaper-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.wallpaper-hero.wallpaper-0{background:linear-gradient(118deg,#14131a 7%,#342334 52%,#b04b3c 100%);--accent:#ffae81}
+.wallpaper-hero.wallpaper-1{background:linear-gradient(135deg,#071e25 0%,#0c5261 52%,#7de1c5 130%);--accent:#92f6e0}
+.wallpaper-hero.wallpaper-2{background:linear-gradient(125deg,#221b35 0%,#513d87 57%,#b7a5ff 130%);--accent:#d3c2ff}
+.wallpaper-hero.wallpaper-3{background:linear-gradient(125deg,#161d20 0%,#4c5c38 54%,#c9d877 135%);--accent:#e4ff9d}
+.wallpaper-hero.wallpaper-4{background:linear-gradient(125deg,#251511 0%,#a43e23 52%,#ffb05e 125%);--accent:#ffdcad}
+.wallpaper-texture{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(90deg,transparent 5%,#000 100%);opacity:.55}
+.wallpaper-shape{position:absolute;display:block;transition:all .7s ease}
+.wallpaper-0 .one{width:55vw;height:55vw;right:-8%;top:-35%;border-radius:45% 55% 60% 40%;background:linear-gradient(125deg,#f7775990,#eeb1a40a);filter:blur(2px);transform:rotate(-24deg)}
+.wallpaper-0 .two{width:36vw;height:36vw;right:9%;bottom:-48%;border-radius:45%;border:90px solid #ffc7a51c;transform:rotate(20deg)}
+.wallpaper-0 .three{width:22vw;height:22vw;right:18%;top:32%;border:1px solid #ffffff65;transform:skew(-20deg)}
+.wallpaper-1 .one{width:62%;height:95%;right:-10%;top:-20%;border-radius:40% 0 0 55%;background:repeating-linear-gradient(120deg,#d6fff11c 0 1px,transparent 1px 24px);transform:skew(-16deg)}
+.wallpaper-1 .two{width:32vw;height:32vw;right:12%;top:14%;border:2px solid #b5fff375;border-radius:0 55% 0 55%;transform:rotate(35deg)}
+.wallpaper-1 .three{width:16vw;height:16vw;right:3%;bottom:-4%;background:#baffc52b;transform:rotate(45deg)}
+.wallpaper-2 .one{width:60vw;height:60vw;right:-12%;top:-45%;background:linear-gradient(45deg,#a38cfa75,#ffffff04);clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(22deg)}
+.wallpaper-2 .two{width:32vw;height:32vw;right:15%;top:20%;border:1px solid #eee1ff9e;transform:rotate(45deg)}
+.wallpaper-2 .three{width:22vw;height:22vw;right:-5%;bottom:-20%;background:#c7b1ff29;clip-path:polygon(0 0,100% 30%,60% 100%)}
+.wallpaper-3 .one{width:62%;height:110%;right:-9%;top:-20%;background:repeating-linear-gradient(0deg,#e7ff9a24 0 2px,transparent 2px 26px);clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
+.wallpaper-3 .two{width:35vw;height:35vw;right:7%;top:10%;border:2px solid #e3f9b88c;border-radius:10%;transform:rotate(-20deg)}
+.wallpaper-3 .three{width:20vw;height:20vw;right:22%;bottom:-12%;background:#e2ffa927;transform:rotate(30deg)}
+.wallpaper-4 .one{width:62vw;height:62vw;right:-22%;top:-48%;background:#ffcc9b45;clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(20deg)}
+.wallpaper-4 .two{width:35vw;height:35vw;right:15%;top:15%;border:2px solid #ffe3bf9c;transform:skew(-24deg)}
+.wallpaper-4 .three{width:23vw;height:23vw;right:-5%;bottom:-16%;background:#ffce9a4d;border-radius:0 60% 0 0}
+.wallpaper-topline{display:flex;justify-content:space-between;gap:15px;padding:28px 36px;color:#ffffffa8;font-size:10px;letter-spacing:.17em;font-weight:700}
+.wallpaper-body{position:relative;padding:40px clamp(28px,6.2vw,95px) 60px;animation:wallpaper-enter .5s ease both;max-width:1020px}
+.wallpaper-kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.22em;margin-bottom:22px}
+.wallpaper-body h1{font-size:clamp(62px,9vw,143px);line-height:.9;letter-spacing:-.09em;font-weight:600;margin:0;max-width:1000px}
+.wallpaper-body h1 i{font-style:normal;color:var(--accent)}
+.wallpaper-description{font-size:clamp(14px,1.35vw,18px);line-height:1.8;color:#ffffffe0;max-width:550px;margin-top:32px}
+.wallpaper-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:30px}
+.wallpaper-primary{display:flex;gap:24px;align-items:center;background:#fff;color:#151515;padding:17px 21px;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.07em;text-decoration:none}
+.wallpaper-primary:hover{background:var(--accent);color:#151515}
+.wallpaper-secondary{color:#fff;font-size:10px;font-weight:800;letter-spacing:.07em;text-decoration:none;border-bottom:1px solid #ffffff80;padding-bottom:7px}
+.wallpaper-secondary:hover{color:var(--accent)}
+.wallpaper-footer{display:flex;justify-content:space-between;align-items:stretch;border-top:1px solid #ffffff42;gap:15px;padding:0 30px}
+.wallpaper-selector{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(850px,85%)}
+.wallpaper-choice{text-align:left;padding:22px 14px;color:#ffffffa0;border-top:3px solid transparent;margin-top:-2px;transition:color .2s,border-color .2s}
+.wallpaper-choice.active{color:#fff;border-color:var(--accent)}
+.wallpaper-choice span{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:6px}
+.wallpaper-choice strong{font-size:12px;font-weight:600}
+.wallpaper-navigation{display:flex;gap:6px;align-items:center}
+.wallpaper-navigation button{width:38px;height:38px;border:1px solid #ffffff80;color:#fff;border-radius:50%;font-size:18px}
+.wallpaper-navigation button:hover{background:#fff;color:#161616}
+.statement-section{padding:100px 0 50px}
+.statement-label{font-size:10px;letter-spacing:.18em;color:#ef5929;font-weight:800;display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:16px}
+.statement-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;padding:55px 0}
+.statement-lead>p:first-child{font-size:14px;color:#777}
+.statement-lead h2{font-size:clamp(55px,7vw,110px);letter-spacing:-.09em;line-height:.92;font-weight:800;margin:20px 0}
+.statement-lead h2 span{color:#ff5b20}
+.statement-sub{font-size:14px;color:#888;max-width:350px;line-height:1.8}
+.statement-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.statement-stripe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;background:#ff5b20;color:white;padding:20px 25px;font-size:11px;letter-spacing:.13em;font-weight:800}
+@keyframes wallpaper-enter{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.wallpaper-hero{min-height:690px}.wallpaper-body h1{font-size:clamp(60px,11vw,110px)}.statement-grid{grid-template-columns:1fr;gap:20px}.statement-section{padding-top:70px}}
+@media(max-width:600px){.wallpaper-hero{min-height:730px}.wallpaper-topline{padding:20px;font-size:8px}.wallpaper-topline span:last-child{display:none}.wallpaper-body{padding:50px 22px}.wallpaper-body h1{font-size:clamp(53px,13vw,80px)}.wallpaper-footer{padding:0 12px}.wallpaper-selector{width:calc(100% - 70px)}.wallpaper-choice{padding:15px 5px}.wallpaper-choice strong{display:none}.wallpaper-choice span{font-size:11px}.wallpaper-navigation button{width:31px;height:31px}.statement-metrics{gap:8px}.statement-lead h2{font-size:clamp(54px,13vw,82px)}}
+@media(prefers-reduced-motion:reduce){.wallpaper-body{animation:none!important}}
