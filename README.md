@@ -33,7 +33,9 @@ The redesigned interface uses AgentEscrow's orange, charcoal and off-white ident
 1. Paste the exact public artifact text into the input.
 2. Select **Generate commitment** to compute SHA-256 using the browser's Web Crypto API.
 3. Copy the 64-character hexadecimal fingerprint.
-4. Inspect the recorded funding, settlement and refund transactions in StellarExpert.
+4. Switch to **VERIFY**, paste the expected fingerprint and the original artifact, then select **Verify exact bytes**. The result is MATCH or MISMATCH.
+5. Change one character and verify again to observe a mismatch.
+6. Inspect the recorded funding, settlement and refund transactions in StellarExpert.
 
 ### <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> Example artifact
 
@@ -49,13 +51,15 @@ Acceptance: SHA-256 exact-byte verification
 Network: Stellar Testnet
 ```
 
+**COMMIT** generates a digest; **VERIFY** compares a freshly computed digest against an explicitly supplied 64-character hexadecimal commitment. A match proves byte equality relative to that commitment, not provenance or on-chain acceptance. The orange geometric verdict panel distinguishes MATCH from MISMATCH without relying on color alone.
+
 The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the displayed commitment. No artifact bytes are uploaded by this lab, and no funds move when generating a hash.
 
 ### <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Implementation status
 
 | Capability | Current state |
 | :--- | :--- |
-| <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> Browser-side SHA-256 and copyable commitment | Implemented |
+| <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> Dual-mode SHA-256 generation, copyable commitment and exact-byte verification | Implemented |
 | <img src="docs/assets/readme-icons/play-circle.svg" width="19" height="19" align="absmiddle" alt=""> Cinematic homepage with manual scene selection and SVG playback controls | Implemented |
 | <img src="docs/assets/readme-icons/workflow.svg" width="19" height="19" align="absmiddle" alt=""> Editorial Proof-to-Pay interface | Implemented |
 | <img src="docs/assets/readme-icons/blocks.svg" width="19" height="19" align="absmiddle" alt=""> Live on-demand Stellar RPC read | Implemented |
@@ -324,7 +328,7 @@ npm run testnet:ai-settle
 | Path | Purpose |
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
-| [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment engine |
+| [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |
 | [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
 | [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five homepage wallpapers |
