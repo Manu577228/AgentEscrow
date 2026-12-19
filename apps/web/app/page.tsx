@@ -87,7 +87,7 @@ export default function Home() {
           ][scene]}</h1>
           <p className="wallpaper-description">{[
             "Autonomous agents are entering the economy. AgentEscrow gives their work a verifiable financial agreement.",
-            "The client precommits the exact SHA-256 fingerprint of a public deliverable before funding.",
+            "The client precommits the exact SHA-256 hash of a public deliverable before funding.",
             "Soroban holds client-funded Testnet XLM until the agreed proof is presented or the deadline expires.",
             "A worker submits matching artifact bytes. Cryptographic equality—not a subjective AI quality score—authorizes settlement.",
             "Recorded Stellar Testnet transactions demonstrate funding, successful settlement, and expiry refunds."
