@@ -10,8 +10,8 @@ export default function ProofToPayStudio() {
   const [artifact, setArtifact] = useState("");
   const [mode, setMode] = useState<"generate" | "verify">("generate");
   const [expected, setExpected] = useState("");
-  const match = !!digest && digest === expected.trim().toLowerCase();
   const [digest, setDigest] = useState("");
+  const match = !!digest && digest === expected.trim().toLowerCase();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
