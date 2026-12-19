@@ -70,7 +70,7 @@ export default function Home() {
     <main className="dashboard-shell mx-auto min-h-screen max-w-[1440px] px-5 py-5 sm:px-10">
       <header className="topbar flex flex-wrap items-center justify-between gap-4 px-5 py-3"><nav className="hidden items-center gap-7 text-[11px] font-medium text-white/70 md:flex"><a href="#overview">Overview</a><a href="#network">Network</a><a href="#evidence">Transactions</a><a href="#ai-settlement-heading">AI Settlement</a></nav>
         <div className="flex items-center gap-3 text-lg font-bold tracking-tight"><span className="brand-mark" aria-hidden="true">AE</span> AgentEscrow <span className="testnet-pill px-3 py-1 text-[10px] font-bold tracking-[0.16em]">TESTNET</span></div>
-        <a className="source-link text-sm" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source ↗</a>
+        <a className="source-link text-sm" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </header>
       <section id="overview" className={`wallpaper-hero wallpaper-${scene}`} aria-label="AgentEscrow story">
         <div className="wallpaper-backdrop" aria-hidden="true"><span className="wallpaper-shape one"/><span className="wallpaper-shape two"/><span className="wallpaper-shape three"/><span className="wallpaper-shape four"/><span className="wallpaper-texture"/><span className="wallpaper-grain"/></div>
@@ -170,7 +170,7 @@ export default function Home() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{tx.label}</p><span className="text-xs font-bold text-emerald-300">{tx.status}</span></div>
                     <p className="mt-1 text-sm text-slate-500">Ledger {tx.ledger.toLocaleString()}</p>
-                    <a href={explorer + tx.hash} target="_blank" rel="noreferrer" title={tx.hash} className="mt-2 inline-block break-all font-mono text-xs text-cyan-300 underline underline-offset-4">{short(tx.hash)} ↗</a>
+                    <a href={explorer + tx.hash} target="_blank" rel="noreferrer" title={tx.hash} className="mt-2 inline-block break-all font-mono text-xs text-cyan-300 underline underline-offset-4">{short(tx.hash)} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   </div>
                 </li>
               ))}
