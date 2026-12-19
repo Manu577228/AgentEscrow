@@ -30,27 +30,14 @@ export default function ProofToPayStudio() {
     } finally { setBusy(false); }
   }
 
-  async function connect() {
-    setBusy(true);
-    setMessage("");
-    try {
-      const wallet = await import("@stellar/freighter-api");
-      const available = await wallet.isConnected();
-      if (!available.isConnected) throw new Error("Freighter not detected. Install or unlock Freighter, then try again.");
-      const result = await wallet.requestAccess();
-      if (result.error || !result.address) throw new Error(result.error || "Wallet connection was declined.");
-      const network = await wallet.getNetworkDetails();
-      if (network.error || network.network !== "TESTNET") throw new Error("Switch Freighter to Stellar Testnet. Mainnet signing is disabled here.");
-      setAddress(result.address);
-      setMessage("Freighter connected on Stellar Testnet. Signing is not enabled in this preview.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Wallet connection failed.");
-    } finally { setBusy(false); }
+  function connect() {
+    setMessage("Wallet signing is not yet enabled in this build. Install Freighter and switch to Testnet for the upcoming transaction flow.");
+    window.open("https://www.freighter.app/", "_blank", "noopener,noreferrer");
   }
 
   return <section id="proof-to-pay" className="proof-studio" aria-labelledby="proof-title">
     <div className="proof-studio-head">
-      <div><p className="proof-overline">THE INTERACTIVE PROTOCOL / 001</p><h2 id="proof-title">Proof becomes <em>payment.</em></h2><p>Prepare a verifiable artifact commitment in your browser. Connect a Testnet wallet to explore the next generation of agent-native commerce.</p></div>
+      <div><p className="proof-overline">THE INTERACTIVE PROTOCOL / 001</p><h2 id="proof-title">Proof becomes <em>payment.</em></h2><p>Prepare a verifiable artifact commitment in your browser. Explore the next generation of agent-native commerce, with an independently verifiable SHA-256 commitment.</p></div>
       <div className="proof-status"><span className="proof-status-dot" /> STELLAR TESTNET <small>LOCAL PREPARATION · NO FUNDS MOVED</small></div>
     </div>
     <div className="proof-workspace">
@@ -63,9 +50,9 @@ export default function ProofToPayStudio() {
         <p className="proof-hint">SHA-256 runs locally via Web Crypto. Never paste private keys, credentials or confidential deliverables.</p>
         <button className="proof-main-button" type="button" disabled={busy || !artifact.trim()} onClick={prepare}>{busy ? "WORKING…" : "GENERATE CRYPTOGRAPHIC PROOF ↗"}</button>
         <div className="proof-output"><span>COMMITMENT / SHA-256</span><code>{digest || "Awaiting artifact input — 64 hexadecimal characters"}</code>{digest && <button type="button" onClick={() => navigator.clipboard.writeText(digest)}>COPY HASH ↗</button>}</div>
-        <div className="proof-wallet"><div><strong>{address ? `${address.slice(0,6)}…${address.slice(-6)}` : "Connect your wallet"}</strong><p>{address ? "Freighter · Stellar Testnet" : "Freighter wallet · Testnet only"}</p></div><button type="button" onClick={connect} disabled={busy}>{address ? "RECONNECT ↗" : "CONNECT ↗"}</button></div>
+        <div className="proof-wallet"><div><strong>{address ? `${address.slice(0,6)}…${address.slice(-6)}` : "Wallet setup"}</strong><p>{address ? "Freighter · Stellar Testnet" : "Freighter · Stellar Testnet setup"}</p></div><button type="button" onClick={connect} disabled={busy}>{address ? "REGET FREIGHTER ↗" : "CONNECT ↗"}</button></div>
         {message && <p role="status" className="proof-message">{message}</p>}
-        <p className="proof-disclaimer">This lab prepares a real SHA-256 commitment and can connect Freighter. It does not yet construct, sign, fund, or settle escrow transactions. The verified on-chain transactions below are separate recorded evidence.</p>
+        <p className="proof-disclaimer">This lab prepares a real SHA-256 commitment and links to Freighter setup. It does not yet construct, sign, fund, or settle escrow transactions. The verified on-chain transactions below are separate recorded evidence.</p>
       </div>
     </div>
     <div className="proof-bottom"><span>DETERMINISTIC PROOF</span><span>CLIENT-APPROVED COMMITMENTS</span><a href={`https://stellar.expert/explorer/testnet/contract/${CONTRACT}`} target="_blank" rel="noreferrer">INSPECT SOROBAN CONTRACT ↗</a></div>
