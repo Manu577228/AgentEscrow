@@ -1,3 +1,4 @@
+import "./proof-studio.css";
 import type { Metadata } from "next";
 import "./globals.css";
 
