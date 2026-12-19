@@ -16,8 +16,8 @@
   <a href="#release-status">Release status</a> ·
   <a href="#proof-to-pay--try-it-now">Proof-to-Pay</a> ·
   <a href="#live-testnet-execution">Live Execution</a> ·
-  <a href="#demo">Demo</a> ·
   <a href="#why-agentescrow">Why</a> ·
+  <a href="#live-evidence">Evidence</a> ·
   <a href="#product--protocol">Protocol</a> ·
   <a href="#built-on-stellar">Stellar</a> ·
   <a href="#engineering--verification">Engineering</a> ·
@@ -44,7 +44,7 @@
 > [!NOTE]
 > **Release snapshot · December 20, 2026 (IST).** The public frontend was last verified on [`f6fa854`](https://github.com/Manu577228/AgentEscrow/commit/f6fa854eba8b6732a2942edb2e2fc004b7cfc364). The same-device mobile improvement is merged in [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4); Vercel has not yet published it because of its daily deployment quota. Until the new button appears, use the live QR/copy pairing path or the read-only lab. The production WalletConnect project ID is configured; no new project ID is required for visitors.
 
-The browser funding flow is experimental and Testnet-only. Successful CLI transactions and verified pairing-request generation do **not** establish a new wallet-signed on-chain transaction. The original demo video covers the earlier milestone; it has not yet been replaced.
+The browser funding flow is experimental and Testnet-only. Successful CLI transactions and verified pairing-request generation do **not** establish a new wallet-signed on-chain transaction.
 
 ---
 
@@ -96,8 +96,6 @@ For a quick reproducible check, enter `abc` (exactly three bytes, no newline). S
 | <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Same-device native wallet handoff | Merged; production release pending; QR/copy fallback retained |
 | <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected escrow funding | Implemented; live wallet confirmation pending |
 | <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Browser proof settlement / expiry refund | Not implemented; contract and CLI evidence available |
-
-> The original demo video documents the earlier on-chain milestone. A refreshed recording of the current interface is planned; the existing video remains available until its replacement is ready.
 
 ---
 
@@ -165,16 +163,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 
 ---
 
-## <img src="docs/assets/readme-icons/play-circle.svg" width="19" height="19" align="absmiddle" alt=""> Demo
-
-<p align="center">
-  <a href="https://drive.google.com/file/d/1gd9dA7kL7oeFCidwTFkdAdH_PvmJVe-g/view?usp=drive_link" title="Watch the complete AgentEscrow demo on Google Drive">
-    <img src="docs/assets/agentescrow-demo-preview.svg" width="100%" alt="Watch the complete AgentEscrow cinematic demo — click to open Google Drive video">
-  </a>
-</p>
-
-<p align="center"><strong><a href="https://drive.google.com/file/d/1gd9dA7kL7oeFCidwTFkdAdH_PvmJVe-g/view?usp=drive_link">▶ Watch the complete AgentEscrow demo video</a></strong> · Original narrated walkthrough · recorded Stellar Testnet evidence · updated UI not shown</p>
-
+## Live evidence
 
 <p align="center"><img src="apps/web/public/wallpapers/05-eden.webp" width="100%" alt="Synthetic Eden — AgentEscrow cinematic artwork"></p>
 
@@ -182,10 +171,10 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 
 - **[Open the AgentEscrow website](https://web-two-drab-24.vercel.app/)**
 - Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
-- No wallet connection or Ollama installation is needed to **inspect** the public demonstration.
+- No wallet connection or Ollama installation is needed to **inspect** the public evidence.
 - The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Optional wallet-connected escrow funding is available experimentally; mobile pairing requires the configured WalletConnect project ID.
 
-### <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> What the live demonstration shows
+### <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> On-chain verification record
 
 | Evidence | Result |
 | :--- | :--- |
