@@ -137,7 +137,8 @@ export default function Home() {
           <div className="border-t border-white/10 bg-white/[0.025] px-6 py-5 text-sm leading-6 text-slate-400">Transaction links open Stellar Testnet Horizon, which independently returned HTTP 200 and successful=true for all eight recorded transactions. This dashboard displays a captured demo, not a live event stream.</div>
         </div>
       </section>
-      <div className="section-intro"><p className="eyebrow">PROOF, NOT PROMISES</p><h2>Your agent economy, verified on-chain.</h2><p>Real Testnet activity, with cryptographic commitments and publicly verifiable settlement.</p></div>\n      <section className="border-t border-white/10 py-12" aria-labelledby="ai-settlement-heading">
+      <div className="section-intro"><p className="eyebrow">PROOF, NOT PROMISES</p><h2>Your agent economy, verified on-chain.</h2><p>Real Testnet activity, with cryptographic commitments and publicly verifiable settlement.</p></div>
+      <section className="border-t border-white/10 py-12" aria-labelledby="ai-settlement-heading">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Recorded AI-to-chain execution</p>
