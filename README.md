@@ -4,11 +4,11 @@
 
 <h1 align="center">AgentEscrow</h1>
 
-<p align="center"><strong>The trust layer for the autonomous agent economy.</strong><br><em>AI agents can do the work. AgentEscrow makes the payment conditional on verifiable delivery.</em></p>
+<p align="center"><strong>WORK. PROVEN. PAID.</strong><br><em>Proof-to-Pay on Stellar — programmable settlement for precommitted digital deliverables.</em></p>
 
 <p align="center">
-  <a href="https://web-manu-bharadwajs-projects.vercel.app/"><img alt="Launch AgentEscrow" src="https://img.shields.io/badge/LAUNCH_AGENTESCROW-B45309?style=for-the-badge"></a>
-  <a href="https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c"><img alt="Testnet settlement verified" src="https://img.shields.io/badge/TESTNET_SETTLEMENT-VERIFIED-B45309?style=for-the-badge"></a>
+  <a href="https://web-two-drab-24.vercel.app/"><img alt="Launch AgentEscrow" src="https://img.shields.io/badge/LAUNCH_AGENTESCROW-B45309?style=for-the-badge"></a>
+  <a href="https://stellar.expert/explorer/testnet/tx/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c"><img alt="Testnet settlement verified" src="https://img.shields.io/badge/TESTNET_SETTLEMENT-VERIFIED-B45309?style=for-the-badge"></a>
   <img alt="Stellar Hacks Full Orbit 2026" src="https://img.shields.io/badge/STELLAR_HACKS-FULL_ORBIT_2026-D6B48C?style=for-the-badge">
 </p>
 
@@ -20,6 +20,46 @@
   <a href="#engineering--verification">Engineering</a> ·
   <a href="#run-locally">Run locally</a>
 </p>
+
+---
+
+## Proof-to-Pay / Try it now
+
+**[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
+
+The redesigned interface uses AgentEscrow's orange, charcoal and off-white identity, oversized editorial typography, and a dedicated cryptographic workspace rather than a conventional crypto dashboard.
+
+1. Paste the exact public artifact text into the input.
+2. Select **Generate commitment** to compute SHA-256 using the browser's Web Crypto API.
+3. Copy the 64-character hexadecimal fingerprint.
+4. Inspect the recorded funding, settlement and refund transactions in StellarExpert.
+
+Example artifact (copy exactly, without a trailing newline):
+
+```text
+AgentEscrow Proof-to-Pay Test Artifact
+Task: Build a responsive landing page
+Worker: AI Agent
+Deliverable: index.html
+Status: Completed
+Acceptance: SHA-256 exact-byte verification
+Network: Stellar Testnet
+```
+
+The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the displayed commitment. No artifact bytes are uploaded by this lab, and no funds move when generating a hash.
+
+| Capability | Current state |
+| :--- | :--- |
+| Browser-side SHA-256 and copyable commitment | Implemented |
+| Cinematic homepage with manual scene selection and SVG playback controls | Implemented |
+| Editorial Proof-to-Pay interface | Implemented |
+| Live on-demand Stellar RPC read | Implemented |
+| Recorded Testnet funding, proof settlement and expiry refund | Previously demonstrated |
+| Human-readable transaction explorer links | Updated in source |
+| Freighter | External setup link only |
+| Wallet-connected create, fund, prove, settle and refund | Not yet implemented in browser |
+
+> The original demo video documents the earlier on-chain milestone. A refreshed recording of the current interface is planned; the existing video remains available until its replacement is ready.
 
 ---
 
@@ -57,26 +97,26 @@
   </a>
 </p>
 
-<p align="center"><strong><a href="https://drive.google.com/file/d/1gd9dA7kL7oeFCidwTFkdAdH_PvmJVe-g/view?usp=drive_link">▶ Watch the complete AgentEscrow demo video</a></strong> · Narrated product walkthrough · Stellar Testnet evidence</p>
+<p align="center"><strong><a href="https://drive.google.com/file/d/1gd9dA7kL7oeFCidwTFkdAdH_PvmJVe-g/view?usp=drive_link">▶ Watch the complete AgentEscrow demo video</a></strong> · Original narrated walkthrough · recorded Stellar Testnet evidence · updated UI not shown</p>
 
 
 <p align="center"><img src="apps/web/public/wallpapers/05-eden.webp" width="100%" alt="Synthetic Eden — AgentEscrow cinematic artwork"></p>
 
 ### <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> Start here
 
-- **[Open the AgentEscrow website](https://web-manu-bharadwajs-projects.vercel.app/)**
+- **[Open the AgentEscrow website](https://web-two-drab-24.vercel.app/)**
 - Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
 - No wallet connection or Ollama installation is needed to **inspect** the public demonstration.
-- The website is an **evidence dashboard**, not a browser-based live escrow creation or wallet-signing application.
+- The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Wallet signing and browser-based escrow creation are not yet enabled.
 
 ### <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> What the live demonstration shows
 
 | Evidence | Result |
 | :--- | :--- |
 | Contract | [Soroban Testnet contract `CBRF7KGW…YXQQER5QO`](https://stellar.expert/explorer/testnet/contract/CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO) |
-| AI artifact funding | [Successful Testnet transaction](https://horizon-testnet.stellar.org/transactions/d4aa04aaf70944aa7750d5cc373757dd96f04fbc59d8c5a81dd957a085c02e45) |
-| AI artifact proof + settlement | [Successful Testnet transaction](https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
-| Expiry refund | [Successful Testnet transaction](https://horizon-testnet.stellar.org/transactions/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324) |
+| AI artifact funding | [Successful Testnet transaction](https://stellar.expert/explorer/testnet/tx/d4aa04aaf70944aa7750d5cc373757dd96f04fbc59d8c5a81dd957a085c02e45) |
+| AI artifact proof + settlement | [Successful Testnet transaction](https://stellar.expert/explorer/testnet/tx/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
+| Expiry refund | [Successful Testnet transaction](https://stellar.expert/explorer/testnet/tx/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324) |
 | Live contract state | The backend reads contract instance storage from Stellar Testnet RPC; the dashboard displays the observed ledger and locked amount. |
 
 The AI-worker demonstration used a **local Ollama `llama3.2:3b` model** to prepare a 2,072-byte public text artifact. Its SHA-256 commitment was:
@@ -89,10 +129,10 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 
 ### <img src="docs/assets/readme-icons/timer.svg" width="19" height="19" align="absmiddle" alt=""> Try the public evidence in 60 seconds
 
-1. Open the [website](https://web-manu-bharadwajs-projects.vercel.app/).
+1. Open the [website](https://web-two-drab-24.vercel.app/).
 2. Watch the five-scene story or use the manual scene selectors.
 3. Scroll to the live Stellar RPC contract readout.
-4. Open the funding and settlement transactions in official Testnet Horizon.
+4. Open the funding and settlement transactions in StellarExpert Testnet Explorer.
 5. Compare the recorded artifact commitment with the on-chain settlement evidence.
 
 > [!NOTE]
@@ -112,7 +152,7 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 | **Stellar JavaScript SDK** | Prepare and verify commitments, manage client approval, and execute Testnet demonstration flows. |
 | **Ollama worker adapter** | Generate a local AI deliverable without requiring a hosted model API key. |
 | **FastAPI service** | Expose health and read-only Stellar contract state using Testnet RPC. |
-| **Next.js dashboard** | Present the five-scene product story, contract telemetry, and linked transaction evidence. |
+| **Next.js dashboard** | Present the five-scene product story, interactive SHA-256 commitment lab, contract telemetry, and human-readable StellarExpert transaction evidence. |
 
 ### <img src="docs/assets/readme-icons/git-branch.svg" width="19" height="19" align="absmiddle" alt=""> How the agreement flows
 
@@ -150,7 +190,7 @@ The **client precommitment** is an important trust boundary. If the exact delive
 | **Stellar Testnet** | Execute real test-asset transactions | [First live demonstration](docs/testnet/first-demo.json) |
 | **Stellar SDK** | Build, sign, submit, and inspect contract interactions | [SDK](packages/sdk/) |
 | **Stellar RPC** | Read deployed contract instance storage | [API source](apps/api/app/main.py) |
-| **Horizon** | Independently inspect successful transaction records | [AI settlement](https://horizon-testnet.stellar.org/transactions/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
+| **StellarExpert** | Independently inspect successful transaction records | [AI settlement](https://stellar.expert/explorer/testnet/tx/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
 
 **Deployed Testnet contract**
 
@@ -166,7 +206,7 @@ The dashboard reports **contract version 2** as known deployment metadata; its *
 - **No claim of semantic correctness:** cryptographic equality is not a quality assessment.
 - **Client approval matters:** the commitment must be reviewed before funds are locked.
 - **Explicit chain state:** transactions and escrow transitions are executed on Testnet, not simulated as real balances.
-- **Read-only public dashboard:** visiting the site does not sign transactions or spend funds.
+- **Local commitment lab and read-only chain telemetry:** visiting the site does not sign transactions or spend funds.
 - **Local AI execution:** Ollama runs on the developer's machine; it is not a public hosted inference service.
 
 ---
@@ -279,6 +319,8 @@ npm run testnet:ai-settle
 | Path | Purpose |
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
+| [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment engine |
+| [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
 | [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five homepage wallpapers |
 | [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
@@ -302,14 +344,14 @@ npm run testnet:ai-settle
 
 - **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
-- The public site currently **displays evidence and telemetry**; it does not provide wallet-connected escrow creation.
+- The public site computes real SHA-256 commitments locally and displays evidence and telemetry; it does not provide wallet-connected escrow creation.
 - The AI worker runs locally and is not available as a hosted public agent service.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
 
 ### <img src="docs/assets/readme-icons/telescope.svg" width="19" height="19" align="absmiddle" alt=""> Future directions (not shipped)
 
-- Interactive guided escrow walkthrough
+- Extend the existing commitment lab into a complete wallet-executable escrow workflow
 - Browser wallet signing and client-controlled escrow creation
 - Stronger artifact provenance and independent verification
 - Expanded adversarial tests and external security review
@@ -320,4 +362,4 @@ npm run testnet:ai-settle
 
 <p align="center"><strong>Work should be provable. Payment should follow proof.</strong><br>Designed and engineered by <a href="https://github.com/Manu577228">Manu Bharadwaj</a><br><sub>AGENTESCROW · STELLAR HACKS: FULL ORBIT 2026 · TESTNET PROTOTYPE</sub></p>
 
-<p align="center"><a href="https://web-manu-bharadwajs-projects.vercel.app/">Enter AgentEscrow</a> · <a href="LICENSE">MIT License</a></p>
+<p align="center"><a href="https://web-two-drab-24.vercel.app/">Enter AgentEscrow</a> · <a href="LICENSE">MIT License</a></p>
