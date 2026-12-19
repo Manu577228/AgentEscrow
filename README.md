@@ -72,6 +72,16 @@ The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the dis
 
 ---
 
+## <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> HumanSeal — Human in control
+
+An experimental WebAuthn platform credential ceremony, available after a successful local artifact verification. The cinematic interface features animated orbital rings, a vector fingerprint and a scanning beam, with reduced-motion support.
+
+The browser derives a challenge from the matching SHA-256 commitment, a domain-separation label and a random 32-byte nonce. It requests platform credential creation with required user verification. Supported devices may use biometrics or a device PIN. The website does not collect raw biometric data.
+
+**Security boundary:** this is a local credential creation experiment, not server-verified authentication, a reusable approval signature, wallet authorization or an on-chain payment condition. It may create a device credential. Server-side challenge and signature validation, credential lifecycle management and Stellar enforcement remain future work.
+
+---
+
 ## <img src="docs/assets/readme-icons/shield-check.svg" width="19" height="19" align="absmiddle" alt=""> Why AgentEscrow
 
 <p align="center"><img src="apps/web/public/wallpapers/02-liquid.webp" width="100%" alt="Liquid Intelligence — AgentEscrow cinematic artwork"></p>
@@ -329,6 +339,7 @@ npm run testnet:ai-settle
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |
+| [apps/web/app/HumanSeal.tsx](apps/web/app/HumanSeal.tsx) | Experimental WebAuthn platform credential ceremony |
 | [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
 | [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five homepage wallpapers |
