@@ -204,3 +204,27 @@ button{cursor:pointer}button:disabled{cursor:wait}
 .wallpaper-body h1{text-shadow:0 3px 40px #0000003d}
 .wallpaper-description{text-shadow:0 2px 18px #000000a8}
 @media(max-width:700px){.wallpaper-hero{background-position:62% center}.wallpaper-body{background:linear-gradient(90deg,#080b0b65,transparent)}}
+
+
+/* Render cinematic artwork on its own layer so scene changes cannot be
+   obscured by earlier hero background shorthand declarations. */
+.wallpaper-hero {
+  background-image: none !important;
+  background-color: #101319;
+}
+.wallpaper-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-position: 62% center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.wallpaper-hero.wallpaper-0::before { background-image: linear-gradient(90deg,#090b0db8 0%,#090b0d55 43%,transparent 72%),url('/wallpapers/01-obsidian.webp'); }
+.wallpaper-hero.wallpaper-1::before { background-image: linear-gradient(90deg,#07171cbd 0%,#07171c50 43%,transparent 72%),url('/wallpapers/05-eden.webp'); }
+.wallpaper-hero.wallpaper-2::before { background-image: linear-gradient(90deg,#140e1dbd 0%,#140e1d55 43%,transparent 72%),url('/wallpapers/02-liquid.webp'); }
+.wallpaper-hero.wallpaper-3::before { background-image: linear-gradient(90deg,#06150fbd 0%,#06150f55 43%,transparent 72%),url('/wallpapers/03-violet.webp'); }
+.wallpaper-hero.wallpaper-4::before { background-image: linear-gradient(90deg,#06150fbd 0%,#06150f55 43%,transparent 72%),url('/wallpapers/04-golden.webp'); }
+.wallpaper-topline,.wallpaper-body,.wallpaper-footer { position: relative; z-index: 1; }
