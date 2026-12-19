@@ -39,7 +39,7 @@ body{margin:0;background:#fff;color:#161616;font-family:Arial,Helvetica,sans-ser
 .orbit-core span{font-size:9px;letter-spacing:.2em;font-weight:800;color:#222}
 .orbit-node{position:absolute;padding:8px 11px;border:1px solid #eee;background:#fff;border-radius:4px;color:#444;font-size:9px;font-weight:800;letter-spacing:.14em;box-shadow:0 8px 25px #0000000b}
 .node-a{top:13%;left:1%}.node-b{top:17%;right:-2%}.node-c{bottom:7%;left:39%}
-.text-slate-500{color:#898989!important}.text-slate-400{color:#737373!important}.text-cyan-300{color:#e95720!important}.text-emerald-300{color:#20834b!important}
+.text-slate-500{color:#898989!important}.text-slate-400{color:#737373!important}.text-cyan-300{color:#e95720!important}.text-emerald-300{color:#ff5b20!important}
 .border-white\/10{border-color:#e7e7e7!important}.border-white\/20{border-color:#ddd!important}.bg-white\/\[0\.025\]{background:#f1f1f1!important}
 a{transition:color .2s}a:hover{color:#f05a25}
 button{cursor:pointer}button:disabled{cursor:wait}
@@ -96,9 +96,9 @@ button{cursor:pointer}button:disabled{cursor:wait}
 .wallpaper-hero{--ink:#fff;--accent:#ffad6b;position:relative;isolation:isolate;min-height:min(810px,92vh);overflow:hidden;background:#181d27;color:var(--ink);border-radius:5px;transition:background .65s ease;display:flex;flex-direction:column;justify-content:space-between;margin-top:14px}
 .wallpaper-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .wallpaper-hero.wallpaper-0{background:linear-gradient(118deg,#14131a 7%,#342334 52%,#b04b3c 100%);--accent:#ffae81}
-.wallpaper-hero.wallpaper-1{background:linear-gradient(135deg,#071e25 0%,#0c5261 52%,#7de1c5 130%);--accent:#92f6e0}
+.wallpaper-hero.wallpaper-1{background:linear-gradient(135deg,#171515 0%,#493027 52%,#e06c3c 130%);--accent:#ffae81}
 .wallpaper-hero.wallpaper-2{background:linear-gradient(125deg,#221b35 0%,#513d87 57%,#b7a5ff 130%);--accent:#d3c2ff}
-.wallpaper-hero.wallpaper-3{background:linear-gradient(125deg,#161d20 0%,#4c5c38 54%,#c9d877 135%);--accent:#e4ff9d}
+.wallpaper-hero.wallpaper-3{background:linear-gradient(125deg,#19171c 0%,#56362e 54%,#db7b4c 135%);--accent:#ffc19c}
 .wallpaper-hero.wallpaper-4{background:linear-gradient(125deg,#251511 0%,#a43e23 52%,#ffb05e 125%);--accent:#ffdcad}
 .wallpaper-texture{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(90deg,transparent 5%,#000 100%);opacity:.55}
 .wallpaper-shape{position:absolute;display:block;transition:all .7s ease}
