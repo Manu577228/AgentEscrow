@@ -12,14 +12,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check . --error-on-warnings",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:wallet": "node --test tests/execution-wallet.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@stellar/stellar-sdk": "17.5.0",
-    "@stellar/freighter-api": "^4.0.0"
+    "@stellar/freighter-api": "^4.0.0",
+    "@walletconnect/sign-client": "2.26.1",
+    "qrcode.react": "4.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

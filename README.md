@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#proof-to-pay--try-it-now">Proof-to-Pay</a> ·
+  <a href="#live-testnet-execution">Live Execution</a> ·
   <a href="#demo">Demo</a> ·
   <a href="#why-agentescrow">Why</a> ·
   <a href="#product--protocol">Protocol</a> ·
@@ -64,19 +65,47 @@ The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the dis
 | <img src="docs/assets/readme-icons/workflow.svg" width="19" height="19" align="absmiddle" alt=""> Editorial Proof-to-Pay interface | Implemented |
 | <img src="docs/assets/readme-icons/blocks.svg" width="19" height="19" align="absmiddle" alt=""> Live on-demand Stellar RPC read | Implemented |
 | <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> Recorded Testnet funding, proof settlement and expiry refund | Previously demonstrated |
-| <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Human-readable transaction explorer links | Updated in source |
-| <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Freighter | External setup link only |
-| <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected create, fund, prove, settle and refund | Not yet implemented in browser |
+| <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Human-readable transaction explorer links | Implemented |
+| <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Desktop wallet signing | Implemented; end-to-end signing test pending |
+| <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Mobile WalletConnect gateway | Implemented; requires configured project ID and compatible Testnet wallet |
+| <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected escrow funding | Implemented; live wallet confirmation pending |
+| <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Browser proof settlement / expiry refund | Not implemented; contract and CLI evidence available |
 
 > The original demo video documents the earlier on-chain milestone. A refreshed recording of the current interface is planned; the existing video remains available until its replacement is ready.
 
 ---
 
-## Optional live Testnet execution (preview)
+## Live Testnet execution
 
-Enable the Testnet toggle below the public proof lab, connect Freighter on a supported desktop browser, generate a commitment for 1–4096 public bytes, and enter a distinct worker G-address. The preview builds and simulates the deployed contract's create call, requests wallet signing, submits 0.1 Testnet XLM plus fees, and polls for confirmation. Save the transaction and escrow ID receipt. The 10-minute expiry permits a separate refund_expired call; refund is not automatic and the preview does not implement refund or settlement buttons. No Mainnet support. No wallet is required for the existing lab or recorded evidence.
+<img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> **[Open Live Execution](https://web-two-drab-24.vercel.app/#live-execution)** · optional · Testnet only
 
-Preview implementation pending dependency lockfile regeneration, build verification and a real wallet-signed end-to-end test. Do not treat this as a verified funding milestone.
+The wallet gateway keeps the original public commitment lab and recorded evidence available without an account. Desktop and mobile signing use the same Soroban funding path, with the user approving the actual transaction in their own wallet.
+
+| Platform | Wallet | How to connect |
+| :--- | :--- | :--- |
+| Desktop | Freighter / Varial extension | Open the site in a supported browser; select **Desktop wallet**, switch the wallet to Testnet, and approve access. |
+| iOS / Android | Varial Mobile via WalletConnect | Select **Mobile wallet**; open the QR scanner in Varial in Testnet mode and paste the copied pairing URI, or scan the QR from a second device. Approve the session and keep the website open. |
+| No wallet | Read-only mode | Keep execution disabled and use Proof-to-Pay, Proof Fracture, contract telemetry, and recorded receipts. |
+
+**Mobile deployment requirement:** configure a [Reown WalletConnect project](https://dashboard.reown.com/) with the site's origin in its allowlist, then set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` for the frontend build. Without a valid ID, mobile pairing is disabled with an explanatory status, while the desktop and read-only paths remain available. Install [Varial Mobile](https://varialwallet.com/) separately. WalletConnect pairing and signing are restricted to `stellar:testnet`; secret keys are never requested by AgentEscrow.
+
+### <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> Fund a Testnet agreement
+
+1. Generate a commitment for a public artifact (1–4096 UTF-8 bytes) in the proof lab and enable optional Testnet execution.
+2. Connect a funded Testnet wallet using the appropriate desktop or mobile method above.
+3. Enter the worker's distinct public G-address. For a test you control, use a second Testnet account.
+4. Select **Simulate & Fund Escrow**. The app validates the commitment and native asset, simulates the contract `create` invocation, and presents a wallet signing request for **0.1 Testnet XLM plus network fees**.
+5. Approve the exact transaction in your wallet. On mobile, switch back to the site after signing.
+6. The app checks that the signed transaction matches the simulated transaction, submits it to the Testnet RPC, and polls for confirmation.
+
+| Output | Meaning |
+| :--- | :--- |
+| Transaction hash + StellarExpert link | Inspect the submission independently. A hash alone does not establish success. |
+| Escrow ID + commitment + parties | Identify the funded agreement and exact expected artifact. |
+| Ledger confirmation + JSON receipt | Save confirmed funding evidence; pending receipts must be checked in the explorer. |
+
+> **Scope:** funding only in the browser. The 10-minute expiry permits a separate contract `refund_expired` invocation; refund is not automatic. Proof settlement and refund are demonstrated in the CLI evidence but aren't browser buttons. The wallet integration is experimental: actual desktop/mobile wallet-signed funding must still be verified end to end. No Mainnet support or real-money transactions.
+
 
 ## Proof Fracture — SHA-256 avalanche experiment
 
@@ -128,7 +157,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 - **[Open the AgentEscrow website](https://web-two-drab-24.vercel.app/)**
 - Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
 - No wallet connection or Ollama installation is needed to **inspect** the public demonstration.
-- The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Wallet signing and browser-based escrow creation are not yet enabled.
+- The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Optional wallet-connected escrow funding is available experimentally; mobile pairing requires the configured WalletConnect project ID.
 
 ### <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> What the live demonstration shows
 
@@ -173,7 +202,7 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 | **Stellar JavaScript SDK** | Prepare and verify commitments, manage client approval, and execute Testnet demonstration flows. |
 | **Ollama worker adapter** | Generate a local AI deliverable without requiring a hosted model API key. |
 | **FastAPI service** | Expose health and read-only Stellar contract state using Testnet RPC. |
-| **Next.js dashboard** | Present the five-scene product story, interactive SHA-256 commitment lab, contract telemetry, and human-readable StellarExpert transaction evidence. |
+| **Next.js dashboard** | Present the five-scene product story, interactive SHA-256 commitment lab, contract telemetry, and human-readable StellarExpert transaction evidence, and optional desktop/mobile Testnet funding. |
 
 ### <img src="docs/assets/readme-icons/git-branch.svg" width="19" height="19" align="absmiddle" alt=""> How the agreement flows
 
@@ -253,7 +282,8 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | Evidence | Recorded result |
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
-| JavaScript SDK tests | **20 / 20 passed** |
+| JavaScript SDK tests | **20 / 20 passed** (recorded) |
+| Wallet gateway policy tests | **5 / 5 passed** (local Testnet namespace, permission, expiry and account-format checks) |
 | Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
 | AI-worker settlement | **2 additional successful Testnet transactions**: funding and proof-based settlement |
 | AI settlement result | **Settled**, with 0.1 Testnet XLM in the demonstrated agreement |
@@ -276,6 +306,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 - **SDK and automation:** Node.js · JavaScript · Stellar SDK
 - **AI worker:** Ollama · `llama3.2:3b`
 - **Frontend:** Next.js · React · TypeScript · CSS
+- **Wallets:** Freighter / Varial extension · WalletConnect Sign Client · local QR pairing
 - **Backend:** Python · FastAPI
 - **Deployment:** Vercel
 - **Testing:** Rust contract tests · Node.js test runner · Python API checks
@@ -307,7 +338,7 @@ make dev
 | API docs | http://127.0.0.1:8000/docs |
 | Contract readout | http://127.0.0.1:8000/stellar/contract |
 
-Configure the web server's `API_BASE_URL` to point at the API, as described in the existing project setup. Never commit wallet seeds, private keys, or credentials.
+Configure the web server's `API_BASE_URL` to point at the API, as described in the existing project setup. To enable mobile pairing, add `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=<your Reown project ID>` to `apps/web/.env.local` and the matching Vercel environment, then rebuild. The project ID is a public client identifier; set its origin allowlist in Reown. Never commit wallet seeds, private keys, or credentials.
 
 ### 3. Run checks
 
@@ -315,7 +346,8 @@ Configure the web server's `API_BASE_URL` to point at the API, as described in t
 make check
 make stellar-check
 make contract-check
-cd packages/sdk && npm test
+(cd apps/web && npm run test:wallet)
+(cd packages/sdk && npm test)
 ```
 
 The contract check requires the Rust/Stellar toolchain; local AI generation requires Ollama and the model to be installed separately.
@@ -341,6 +373,8 @@ npm run testnet:ai-settle
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |
+| [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Optional Testnet funding gateway and transaction receipts |
+| [apps/web/app/execution-wallet.ts](apps/web/app/execution-wallet.ts) | Testnet-only desktop and WalletConnect signer adapters |
 | [apps/web/app/HumanSeal.tsx](apps/web/app/HumanSeal.tsx) | Interactive SHA-256 avalanche visualization |
 | [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
@@ -366,15 +400,15 @@ npm run testnet:ai-settle
 
 - **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
-- The public site computes real SHA-256 commitments locally and displays evidence and telemetry; it does not provide wallet-connected escrow creation.
+- Browser wallet funding is experimental; the mobile integration needs WalletConnect configuration, and real wallet-signed end-to-end funding remains unverified. Browser settlement/refund actions are not implemented.
 - The AI worker runs locally and is not available as a hosted public agent service.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
 
 ### <img src="docs/assets/readme-icons/telescope.svg" width="19" height="19" align="absmiddle" alt=""> Future directions (not shipped)
 
-- Extend the existing commitment lab into a complete wallet-executable escrow workflow
-- Browser wallet signing and client-controlled escrow creation
+- Extend the existing wallet-connected funding action into a complete browser proof settlement and expiry-refund workflow
+- Verify desktop and mobile wallet signing end to end against Stellar Testnet
 - Stronger artifact provenance and independent verification
 - Expanded adversarial tests and external security review
 - Multi-agent workflows and richer acceptance policies
