@@ -228,3 +228,7 @@ button{cursor:pointer}button:disabled{cursor:wait}
 .wallpaper-hero.wallpaper-3::before { background-image: linear-gradient(90deg,#06150fbd 0%,#06150f55 43%,transparent 72%),url('/wallpapers/03-violet.webp'); }
 .wallpaper-hero.wallpaper-4::before { background-image: linear-gradient(90deg,#06150fbd 0%,#06150f55 43%,transparent 72%),url('/wallpapers/04-golden.webp'); }
 .wallpaper-topline,.wallpaper-body,.wallpaper-footer { position: relative; z-index: 1; }
+
+/* Keep the source-link arrow visible and aligned on mobile Safari. */
+.source-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.source-link svg{display:block!important;width:16px!important;height:16px!important;min-width:16px;flex:none;stroke:currentColor;opacity:1;visibility:visible}
