@@ -3,58 +3,50 @@
 import { useState } from "react";
 
 const CONTRACT = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
-const steps = ["Define", "Commit", "Fund", "Deliver", "Settle"];
-const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer)).map(v => v.toString(16).padStart(2, "0")).join("");
+const stages = ["AGREE", "LOCK", "PROVE", "RELEASE"];
+const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), n => n.toString(16).padStart(2, "0")).join("");
 
 export default function ProofToPayStudio() {
   const [artifact, setArtifact] = useState("");
   const [digest, setDigest] = useState("");
   const [busy, setBusy] = useState(false);
-  const [address, setAddress] = useState("");
   const [message, setMessage] = useState("");
-  const [step, setStep] = useState(0);
 
   async function prepare() {
     setBusy(true);
     setMessage("");
     try {
-      if (!artifact.trim()) throw new Error("Enter the exact deliverable bytes before generating a commitment.");
       const bytes = new TextEncoder().encode(artifact);
-      if (bytes.byteLength > 65536) throw new Error("Keep the artifact under 64 KiB for this browser preview.");
-      const value = hex(await crypto.subtle.digest("SHA-256", bytes));
-      setDigest(value);
-      setStep(1);
-      setMessage("SHA-256 commitment prepared locally. No transaction was sent.");
+      if (!bytes.length) throw new Error("Enter your public deliverable first.");
+      if (bytes.length > 65536) throw new Error("Maximum artifact size is 64 KiB.");
+      setDigest(hex(await crypto.subtle.digest("SHA-256", bytes)));
+      setMessage("Commitment generated locally. No wallet transaction has been submitted.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not prepare commitment.");
+      setMessage(error instanceof Error ? error.message : "Unable to generate commitment.");
     } finally { setBusy(false); }
   }
 
-  function connect() {
-    setMessage("Wallet signing is not yet enabled in this build. Install Freighter and switch to Testnet for the upcoming transaction flow.");
-    window.open("https://www.freighter.app/", "_blank", "noopener,noreferrer");
-  }
-
   return <section id="proof-to-pay" className="proof-studio" aria-labelledby="proof-title">
-    <div className="proof-studio-head">
-      <div><p className="proof-overline">THE INTERACTIVE PROTOCOL / 001</p><h2 id="proof-title">Proof becomes <em>payment.</em></h2><p>Prepare a verifiable artifact commitment in your browser. Explore the next generation of agent-native commerce, with an independently verifiable SHA-256 commitment.</p></div>
-      <div className="proof-status"><span className="proof-status-dot" /> STELLAR TESTNET <small>LOCAL PREPARATION · NO FUNDS MOVED</small></div>
+    <div className="proof-masthead"><span>AGENTESCROW® / PROTOCOL EXPERIMENT 001</span><span>STELLAR TESTNET <b>●</b> EXPERIMENTAL</span></div>
+    <div className="proof-headline">
+      <div className="proof-index">[ THE NEW PAYMENT PRIMITIVE ]<span>01—04</span></div>
+      <h2 id="proof-title">WORK.<br/><span>PROVEN.</span><br/><em>PAID.</em></h2>
+      <div className="proof-intro"><span className="proof-asterisk">✳</span><p>Payment should follow evidence.<br/>Not reputation. Not promises.<br/><strong>Proof-to-Pay turns exact-byte commitments into enforceable conditions.</strong></p><a href={`https://stellar.expert/explorer/testnet/contract/${CONTRACT}`} target="_blank" rel="noreferrer">VIEW DEPLOYED CONTRACT <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div className="proof-workspace">
-      <div className="proof-visual" aria-hidden="true"><div className="proof-grid" /><div className="proof-ring proof-ring-a" /><div className="proof-ring proof-ring-b" /><div className="proof-core"><span>✳</span><strong>PROOF<br/>TO PAY</strong></div><div className="proof-node proof-node-a">01 / COMMIT</div><div className="proof-node proof-node-b">02 / VERIFY</div><div className="proof-node proof-node-c">03 / SETTLE</div><div className="proof-visual-foot">TRUST IS A PROTOCOL. NOT A PROMISE.</div></div>
-      <div className="proof-controls">
-        <div className="proof-control-top"><span>INTERACTIVE LAB</span><span>TESTNET ONLY</span></div>
-        <div className="proof-stepper">{steps.map((name, i) => <span key={name} className={i <= step ? "is-active" : ""}>{String(i + 1).padStart(2,"0")} {name}</span>)}</div>
-        <label htmlFor="proof-artifact">01 / ARTIFACT CONTENT</label>
-        <textarea id="proof-artifact" value={artifact} onChange={e => {setArtifact(e.target.value);setDigest("");setStep(0);}} placeholder="Paste the exact public artifact bytes you want to commit to…" rows={5} />
-        <p className="proof-hint">SHA-256 runs locally via Web Crypto. Never paste private keys, credentials or confidential deliverables.</p>
-        <button className="proof-main-button" type="button" disabled={busy || !artifact.trim()} onClick={prepare}>{busy ? "WORKING…" : "GENERATE CRYPTOGRAPHIC PROOF ↗"}</button>
-        <div className="proof-output"><span>COMMITMENT / SHA-256</span><code>{digest || "Awaiting artifact input — 64 hexadecimal characters"}</code>{digest && <button type="button" onClick={() => navigator.clipboard.writeText(digest)}>COPY HASH ↗</button>}</div>
-        <div className="proof-wallet"><div><strong>{address ? `${address.slice(0,6)}…${address.slice(-6)}` : "Wallet setup"}</strong><p>{address ? "Freighter · Stellar Testnet" : "Freighter · Stellar Testnet setup"}</p></div><button type="button" onClick={connect} disabled={busy}>{address ? "REGET FREIGHTER ↗" : "CONNECT ↗"}</button></div>
-        {message && <p role="status" className="proof-message">{message}</p>}
-        <p className="proof-disclaimer">This lab prepares a real SHA-256 commitment and links to Freighter setup. It does not yet construct, sign, fund, or settle escrow transactions. The verified on-chain transactions below are separate recorded evidence.</p>
+    <div className="proof-track" aria-label="Escrow protocol stages">{stages.map((stage,i)=><div className="proof-track-item" key={stage}><span>0{i+1} /</span><strong>{stage}</strong><span aria-hidden="true">{i===3?"■":"↗"}</span></div>)}</div>
+    <div className="proof-lab">
+      <div className="proof-lab-intro"><span className="proof-section-number">/ 01</span><h3>Make it<br/><i>verifiable.</i></h3><p>Every agreement begins with a precise commitment. Type the exact public deliverable and create its cryptographic fingerprint. The bytes never leave your browser.</p><div className="proof-bracket">SHA—256<br/>LOCAL COMPUTATION<br/>NO CUSTODY / NO TRANSFER</div></div>
+      <div className="proof-terminal">
+        <div className="proof-terminal-top"><span><i /> PROOF ENGINE</span><span>CLIENT SIDE / ACTIVE</span></div>
+        <label htmlFor="proof-artifact">01 / PUBLIC DELIVERABLE INPUT</label>
+        <textarea id="proof-artifact" rows={6} value={artifact} onChange={e=>{setArtifact(e.target.value);setDigest("");setMessage("");}} placeholder="Enter the exact artifact text to commit…" spellCheck={false}/>
+        <div className="proof-input-foot"><span>UTF-8 · MAX 64 KiB</span><span>{new TextEncoder().encode(artifact).length.toLocaleString()} BYTES</span></div>
+        <button className="proof-generate" type="button" disabled={busy || !artifact.length} onClick={prepare}><span>{busy?"COMPUTING…":"GENERATE COMMITMENT"}</span><span aria-hidden="true">↗</span></button>
+        <div className="proof-result"><div className="proof-result-label"><span>02 / CRYPTOGRAPHIC FINGERPRINT</span><span>{digest?"VERIFIED LOCALLY":"AWAITING INPUT"}</span></div><code>{digest || "————————————————————————————————————————————————————————————————"}</code>{digest && <button type="button" onClick={()=>navigator.clipboard.writeText(digest)}>COPY HASH ↗</button>}</div>
+        {message && <p className="proof-message" role="status">{message}</p>}
       </div>
     </div>
-    <div className="proof-bottom"><span>DETERMINISTIC PROOF</span><span>CLIENT-APPROVED COMMITMENTS</span><a href={`https://stellar.expert/explorer/testnet/contract/${CONTRACT}`} target="_blank" rel="noreferrer">INSPECT SOROBAN CONTRACT ↗</a></div>
+    <div className="proof-end"><div><span>THE NEXT STEP / WALLET EXECUTION</span><p>Freighter signing, escrow funding, and settlement are not yet enabled in this lab. Explore the real recorded transactions below.</p></div><a href="https://www.freighter.app/" target="_blank" rel="noreferrer">GET FREIGHTER <span>↗</span></a></div>
+    <div className="proof-colophon"><span>DESIGNED FOR AUTONOMOUS COMMERCE.</span><span>NOT A SIMULATED PAYMENT. REAL LOCAL CRYPTOGRAPHY.</span><span>© AGENTESCROW</span></div>
   </section>;
 }
