@@ -39,6 +39,8 @@
 | <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> **Prove** | Submit artifact bytes whose SHA-256 digest matches the commitment. |
 | <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> **Settle or refund** | The contract enforces payment on valid proof or expiry-based refund when applicable. |
 
+> **Why escrow if the buyer already knows the hash?** Knowing the expected digest is not the same as possessing the deliverable. HashMatch makes **payment conditional on submitting the precommitted artifact bytes**—a useful primitive for gated delivery of paid artifacts, not a guarantee of semantic correctness or quality.
+
 > [!IMPORTANT]
 > **HashMatch verifies exact artifact bytes against a precommitted digest. It does not establish semantic quality, originality, independent AI authorship, or whether the work was generated after funding.**
 
