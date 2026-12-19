@@ -8,6 +8,9 @@ const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), n => n.t
 
 export default function ProofToPayStudio() {
   const [artifact, setArtifact] = useState("");
+  const [mode, setMode] = useState<"generate" | "verify">("generate");
+  const [expected, setExpected] = useState("");
+  const match = !!digest && digest === expected.trim().toLowerCase();
   const [digest, setDigest] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -19,8 +22,9 @@ export default function ProofToPayStudio() {
       const bytes = new TextEncoder().encode(artifact);
       if (!bytes.length) throw new Error("Enter your public deliverable first.");
       if (bytes.length > 65536) throw new Error("Maximum artifact size is 64 KiB.");
+      if (mode === "verify" && !/^[a-fA-F0-9]{64}$/.test(expected.trim())) throw new Error("Enter a valid 64-character SHA-256 commitment.");
       setDigest(hex(await crypto.subtle.digest("SHA-256", bytes)));
-      setMessage("Commitment generated locally. No wallet transaction has been submitted.");
+      setMessage(mode === "verify" ? "Comparison performed locally. No on-chain proof has been submitted." : "Commitment generated locally. No wallet transaction has been submitted.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to generate commitment.");
     } finally { setBusy(false); }
@@ -38,11 +42,14 @@ export default function ProofToPayStudio() {
       <div className="proof-lab-intro"><span className="proof-section-number">/ 01</span><h3>Make it<br/><i>verifiable.</i></h3><p>Every agreement begins with a precise commitment. Type the exact public deliverable and create its cryptographic fingerprint. The bytes never leave your browser.</p><div className="proof-bracket">SHA—256<br/>LOCAL COMPUTATION<br/>NO CUSTODY / NO TRANSFER</div></div>
       <div className="proof-terminal">
         <div className="proof-terminal-top"><span><i /> PROOF ENGINE</span><span>CLIENT SIDE / ACTIVE</span></div>
+        <div className="proof-mode" role="group" aria-label="Proof engine mode">{(["generate","verify"] as const).map((m,i)=><button key={m} type="button" disabled={busy} aria-pressed={mode===m} onClick={()=>{setMode(m);setDigest("");setMessage("");}}><small>0{i+1} /</small><strong>{m==="generate"?"COMMIT":"VERIFY"}</strong><span>{m==="generate"?"Create fingerprint":"Compare evidence"}</span></button>)}</div>
+        {mode==="verify" && <div className="proof-expected"><label htmlFor="proof-expected">00 / EXPECTED SHA-256 COMMITMENT</label><input id="proof-expected" value={expected} disabled={busy} onChange={e=>{setExpected(e.target.value);setDigest("");setMessage("");}} placeholder="Paste the 64-character commitment" spellCheck={false} autoComplete="off" /><small>{expected.trim().length} / 64 CHARACTERS</small></div>}
         <label htmlFor="proof-artifact">01 / PUBLIC DELIVERABLE INPUT</label>
-        <textarea id="proof-artifact" rows={6} value={artifact} onChange={e=>{setArtifact(e.target.value);setDigest("");setMessage("");}} placeholder="Enter the exact artifact text to commit…" spellCheck={false}/>
+        <textarea id="proof-artifact" rows={6} disabled={busy} value={artifact} onChange={e=>{setArtifact(e.target.value);setDigest("");setMessage("");}} placeholder="Enter the exact artifact text to commit…" spellCheck={false}/>
         <div className="proof-input-foot"><span>UTF-8 · MAX 64 KiB</span><span>{new TextEncoder().encode(artifact).length.toLocaleString()} BYTES</span></div>
-        <button className="proof-generate" type="button" disabled={busy || !artifact.length} onClick={prepare}><span>{busy?"COMPUTING…":"GENERATE COMMITMENT"}</span><span aria-hidden="true">↗</span></button>
-        <div className="proof-result"><div className="proof-result-label"><span>02 / CRYPTOGRAPHIC FINGERPRINT</span><span>{digest?"VERIFIED LOCALLY":"AWAITING INPUT"}</span></div><code>{digest || "————————————————————————————————————————————————————————————————"}</code>{digest && <button type="button" onClick={()=>navigator.clipboard.writeText(digest)}>COPY HASH ↗</button>}</div>
+        <button className="proof-generate" type="button" disabled={busy || !artifact.length || (mode==="verify" && !/^[a-fA-F0-9]{64}$/.test(expected.trim()))} onClick={prepare}><span>{busy?"COMPUTING…":mode==="verify"?"VERIFY EXACT BYTES":"GENERATE COMMITMENT"}</span><span aria-hidden="true">↗</span></button>
+        <div className="proof-result"><div className="proof-result-label"><span>02 / CRYPTOGRAPHIC FINGERPRINT</span><span>{digest?(mode==="verify"?"COMPARISON COMPLETE":"COMMITMENT GENERATED"):"AWAITING INPUT"}</span></div><code>{digest || "————————————————————————————————————————————————————————————————"}</code>{digest && <button type="button" onClick={()=>navigator.clipboard.writeText(digest)}>COPY HASH ↗</button>}</div>
+        {mode==="verify" && digest && <div className={`proof-verdict ${match?"is-match":"is-mismatch"}`} role="status"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 2 42 13v18L22 42 2 31V13Z" stroke="currentColor" strokeWidth="1.5"/>{match?<path d="m12 22 7 7 13-14" stroke="currentColor" strokeWidth="3"/>:<path d="m15 15 14 14m0-14L15 29" stroke="currentColor" strokeWidth="3"/>}</svg><div><small>LOCAL / EXACT-BYTE COMPARISON</small><strong>{match?"MATCH.":"MISMATCH."}</strong><p>{match?"The artifact matches the supplied commitment.":"The artifact does not match the supplied commitment."}</p></div></div>}
         {message && <p className="proof-message" role="status">{message}</p>}
       </div>
     </div>
