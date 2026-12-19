@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import evidence from "./testnet-evidence.json";
+import ProofToPayStudio from "./ProofToPayStudio";
 import aiEvidence from "./ai-settlement-evidence.json";
 
 type Health = "idle" | "checking" | "online" | "offline";
@@ -68,7 +69,7 @@ export default function Home() {
 
   return (
     <main className="dashboard-shell mx-auto min-h-screen max-w-[1440px] px-5 py-5 sm:px-10">
-      <header className="topbar flex flex-wrap items-center justify-between gap-4 px-5 py-3"><nav className="hidden items-center gap-7 text-[11px] font-medium text-white/70 md:flex"><a href="#overview">Overview</a><a href="#network">Network</a><a href="#evidence">Transactions</a><a href="#ai-settlement-heading">AI Settlement</a></nav>
+      <header className="topbar flex flex-wrap items-center justify-between gap-4 px-5 py-3"><nav className="hidden items-center gap-7 text-[11px] font-medium text-white/70 md:flex"><a href="#overview">Overview</a><a href="#proof-to-pay">Proof-to-Pay</a><a href="#network">Network</a><a href="#evidence">Transactions</a><a href="#ai-settlement-heading">AI Settlement</a></nav>
         <div className="flex items-center gap-3 text-lg font-bold tracking-tight"><span className="brand-mark" aria-hidden="true">AE</span> AgentEscrow <span className="testnet-pill px-3 py-1 text-[10px] font-bold tracking-[0.16em]">TESTNET</span></div>
         <a className="source-link text-sm" href="https://github.com/Manu577228/AgentEscrow" target="_blank" rel="noreferrer">View source <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </header>
@@ -91,10 +92,11 @@ export default function Home() {
             "A worker submits matching artifact bytes. Cryptographic equality—not a subjective AI quality score—authorizes settlement.",
             "Recorded Stellar Testnet transactions demonstrate funding, successful settlement, and expiry refunds."
           ][scene]}</p>
-          <div className="wallpaper-actions"><a href="#network" className="wallpaper-primary">EXPLORE THE PROTOCOL <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="#evidence" className="wallpaper-secondary">VIEW ON-CHAIN EVIDENCE <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          <div className="wallpaper-actions"><a href="#proof-to-pay" className="wallpaper-primary">EXPLORE THE PROTOCOL <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="#evidence" className="wallpaper-secondary">VIEW ON-CHAIN EVIDENCE <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-2px",marginLeft:"4px"}}><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
         </div>
         <div className="wallpaper-footer"><div className="wallpaper-selector" role="group" aria-label="Choose homepage scene">{["The new economy","Commitment","Escrow","Proof","Settlement"].map((label,i)=><button type="button" key={label} className={`wallpaper-choice ${scene===i?"active":""} ${autoplay && motionAllowed && pageVisible ? "autoplay-active" : ""}`} onClick={()=>{setScene(i);setAutoplay(false);}} aria-pressed={scene===i}><span>0{i+1}</span><strong>{label}</strong></button>)}</div><div className="wallpaper-navigation"><button type="button" className="wallpaper-play" aria-label={autoplay && motionAllowed ? "Pause automatic wallpaper changes" : "Resume automatic wallpaper changes"} aria-pressed={autoplay && motionAllowed} onClick={()=>{if(autoplay && motionAllowed){setAutoplay(false);}else{setMotionAllowed(true);setAutoplay(true);}}}>{autoplay && motionAllowed ? "Ⅱ" : "▶"}</button><button type="button" aria-label="Previous scene" onClick={()=>{setScene(s=>(s+4)%5);setAutoplay(false);}}>←</button><button type="button" aria-label="Next scene" onClick={()=>{setScene(s=>(s+1)%5);setAutoplay(false);}}>→</button></div></div>
       </section>
+      <ProofToPayStudio />
       <section className="statement-section" aria-label="The AgentEscrow difference">
         <div className="statement-label">THE PROTOCOL / IN NUMBERS <span>↓</span></div>
         <div className="statement-grid">
