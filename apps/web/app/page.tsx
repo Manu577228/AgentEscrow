@@ -7,7 +7,7 @@ import aiEvidence from "./ai-settlement-evidence.json";
 
 type Health = "idle" | "checking" | "online" | "offline";
 type ContractState = { network: string; contractId: string; version: number; lockedTotalStroops: string; observedAt: string; source: string; ledger?: number; rpcProvider?: string };
-const explorer = "https://horizon-testnet.stellar.org/transactions/";
+const explorer = "https://stellar.expert/explorer/testnet/tx/";
 const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
 
 export default function Home() {
