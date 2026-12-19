@@ -5,6 +5,12 @@ const CHAIN="stellar:testnet";
 const SIGN_METHOD="stellar_signXDR";
 const PROJECT_ID=process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim()||"";
 export const mobileConfigured=/^[0-9a-f]{32}$/i.test(PROJECT_ID);
+// The production iOS/Android Varial app retains its registered Freighter URL scheme.
+export const VARIAL_APP_LINK="freighterwallet://";
+export function varialPairingLink(uri:string):string{
+  if(!/^wc:[0-9a-f]{64}@2\?/i.test(uri))throw Error("Invalid WalletConnect pairing URI.");
+  return VARIAL_APP_LINK+"wc?uri="+encodeURIComponent(uri);
+}
 const cancelled=()=>new Error("Connection cancelled.");
 
 export type ExecutionWallet={

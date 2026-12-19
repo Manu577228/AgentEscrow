@@ -2,7 +2,7 @@
 
 import {useState,useRef,useEffect} from "react";
 import { QRCodeSVG } from "qrcode.react";
-import {connectDesktop,connectMobile,mobileConfigured,type ExecutionWallet} from "./execution-wallet";
+import {connectDesktop,connectMobile,mobileConfigured,varialPairingLink,VARIAL_APP_LINK,type ExecutionWallet} from "./execution-wallet";
 const ID="CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
 const RPC="https://soroban-testnet.stellar.org";
 const hex=(a:Uint8Array)=>Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");
@@ -13,6 +13,7 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
  const [kind,setKind]=useState<ExecutionWallet["kind"]|null>(null);
  const [pairing,setPairing]=useState("");
  const [connectingMobile,setConnectingMobile]=useState(false);
+ const [signingMobile,setSigningMobile]=useState(false);
  const wallet=useRef<ExecutionWallet|null>(null);
  const lock=useRef(false);
  const connection=useRef<AbortController|null>(null);
@@ -25,7 +26,7 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
    try {
      const previous=wallet.current;wallet.current=null;setClient("");setKind(null);
      if(previous)await previous.disconnect();
-     const next=mode==="desktop"?await connectDesktop():await connectMobile(uri=>{setPairing(uri);setStatus("Open Varial Mobile in Testnet mode and approve the session.");},controller.signal);
+     const next=mode==="desktop"?await connectDesktop():await connectMobile(uri=>{setPairing(uri);setStatus("Pairing ready. Tap Open Varial Wallet to approve on this phone.");},controller.signal);
      if(controller.signal.aborted){await next.disconnect();throw Error("Connection cancelled.");}
      wallet.current=next;setClient(next.address);setKind(next.kind);setStatus("Testnet wallet connected.");
    }catch(e){setStatus(e instanceof Error?e.message:"Wallet unavailable.");}
@@ -38,6 +39,10 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
    try{if(active)await active.disconnect();setStatus("Wallet disconnected. Read-only lab remains available.");}
    catch{setStatus("Local wallet disconnected. Revoke any remaining WalletConnect session in your wallet.");}
    finally{lock.current=false;setBusy(false);}
+ }
+ function openVarial(){
+   try {const link=varialPairingLink(pairing);setStatus("Approve the Testnet connection in Varial, then return to this page.");window.location.href=link;}
+   catch(e){setStatus(e instanceof Error?e.message:"Could not open Varial.");}
  }
  async function copyPairing(){
    try{await navigator.clipboard.writeText(pairing);setStatus("Pairing link copied. Open Varial, switch to Testnet, then paste it into the QR scanner.");}
@@ -56,11 +61,11 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
  const x=s.xdr;const symbol=(v:string)=>x.ScVal.scvSymbol(v);const fields={amount:s.nativeToScVal(BigInt(1000000),{type:"i128"}),review_deadline:s.nativeToScVal(BigInt(deadline),{type:"u64"}),submit_deadline:s.nativeToScVal(BigInt(deadline),{type:"u64"}),task_hash:x.ScVal.scvBytes(task),verification:x.ScVal.scvVec([symbol("HashMatch"),x.ScVal.scvBytes(commitment)]),worker:s.Address.fromString(recipient).toScVal()};
  const terms=x.ScVal.scvMap(Object.entries(fields).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([key,val])=>new x.ScMapEntry({key:symbol(key),val})));
  const freshAccount=await server.getAccount(client);const tx=new s.TransactionBuilder(freshAccount,{fee:s.BASE_FEE,networkPassphrase:s.Networks.TESTNET}).addOperation(contract.call("create",s.Address.fromString(client).toScVal(),x.ScVal.scvBytes(id),terms)).setTimeout(300).build();setStatus("Simulating contract funding…");const sim=await server.simulateTransaction(tx);if(s.rpc.Api.isSimulationError(sim))throw Error("Simulation rejected: "+sim.error);
- const prepared=s.rpc.assembleTransaction(tx,sim).build();setStatus(active.kind==="mobile"?"Approve 0.1 Testnet XLM plus fees in Varial, then return here.":"Review 0.1 Testnet XLM plus network fees in Freighter.");const signedXdr=await active.sign(prepared.toXDR());await active.validate();
+ const prepared=s.rpc.assembleTransaction(tx,sim).build();setStatus(active.kind==="mobile"?"Approve 0.1 Testnet XLM plus fees in Varial, then return here.":"Review 0.1 Testnet XLM plus network fees in Freighter.");setSigningMobile(active.kind==="mobile");const signedXdr=await active.sign(prepared.toXDR());setSigningMobile(false);await active.validate();
  const finalTx=s.TransactionBuilder.fromXDR(signedXdr,s.Networks.TESTNET);if(hex(finalTx.hash())!==hex(prepared.hash()))throw Error("Signed transaction differs from reviewed transaction.");if(!finalTx.signatures.length)throw Error("Wallet returned an unsigned transaction.");
  const hash=hex(prepared.hash());const pending={hash,id:hex(id),client,worker:recipient,deadline,commitment:digest,wallet:active.kind,confirmed:false};setReceipt(pending);setStatus("Submitting signed transaction…");const sent=await server.sendTransaction(finalTx);if(sent.status!=="PENDING"&&sent.status!=="DUPLICATE")throw Error("Submission status: "+sent.status+". Inspect receipt before retrying.");
  setStatus("Submitted. Waiting for ledger confirmation…");for(let i=0;i<45;i++){const result=await server.getTransaction(hash);if(result.status==="SUCCESS"){setReceipt({...pending,confirmed:true});setStatus("FUNDED / confirmed on ledger "+result.ledger);return}if(result.status==="FAILED")throw Error("Transaction failed on-chain.");await new Promise(r=>setTimeout(r,2000))}setStatus("Confirmation pending. Inspect the transaction in StellarExpert.");
- }catch(e){setStatus(e instanceof Error?e.message:"Funding failed.");}finally{lock.current=false;setBusy(false)}}
+ }catch(e){setStatus(e instanceof Error?e.message:"Funding failed.");}finally{setSigningMobile(false);lock.current=false;setBusy(false)}}
  return (
    <section className="live-execution" id="live-execution">
      <div className="hs-top"><span>EXECUTION / 004</span><span>STELLAR TESTNET ONLY</span></div>
@@ -84,14 +89,19 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
              </button>
            </div>
            {!mobileConfigured&&<p className="live-wallet-note">Mobile pairing is not configured on this deployment. Desktop signing and read-only verification remain available.</p>}
-           {mobileConfigured&&<p className="live-wallet-note">On iPhone or Android, use Varial Mobile in Testnet mode. Scan the pairing QR on a second device or copy the link into the wallet's scanner. Keep this page open.</p>}
+           {mobileConfigured&&<p className="live-wallet-note">On iPhone or Android, switch Varial to Testnet. Pair directly on your phone — no second device needed. Keep this page open.</p>}
            {connectingMobile&&<div className="live-pairing">
              <div className="live-pairing-head"><strong>SECURE PAIRING</strong><span>TESTNET</span></div>
              {pairing&&<>
-               <div className="live-qr"><QRCodeSVG value={pairing} size={208} level="M" marginSize={4} title="WalletConnect pairing QR code"/></div>
-               <button type="button" onClick={copyPairing}>COPY PAIRING LINK</button>
-               <input aria-label="WalletConnect pairing URI" readOnly value={pairing} onFocus={e=>e.target.select()} spellCheck={false}/>
-               <p>Do not share this temporary pairing link. Paste it only into your wallet.</p>
+               <button type="button" className="live-native-open" onClick={openVarial}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8V6a2 2 0 0 1 2-2h10m-2 10h8m-3.5 0h.1M14 1l4 4m0-4v4h-4"/></svg><span>OPEN VARIAL WALLET</span><span aria-hidden="true">↗</span></button>
+               <p>Approve the request in the wallet app, then switch back to AgentEscrow. If the app is not installed, <a href="https://varialwallet.com/" target="_blank" rel="noreferrer">get Varial</a>.</p>
+               <details className="live-pairing-fallback">
+                 <summary>Scan QR or copy pairing link instead</summary>
+                 <div className="live-qr"><QRCodeSVG value={pairing} size={208} level="M" marginSize={4} title="WalletConnect pairing QR code"/></div>
+                 <button type="button" onClick={copyPairing}>COPY PAIRING LINK</button>
+                 <input aria-label="WalletConnect pairing URI" readOnly value={pairing} onFocus={e=>e.target.select()} spellCheck={false}/>
+                 <p>Use the QR on another device or paste the temporary link into a compatible wallet. Never share the pairing link.</p>
+               </details>
              </>}
              <button type="button" className="live-secondary" onClick={()=>connection.current?.abort()}>CANCEL CONNECTION</button>
            </div>}
@@ -101,6 +111,7 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
            <code>COMMITMENT: {digest||"Generate in proof lab above"}</code>
            <p>Locks 0.1 Testnet XLM + network fees. Deadline: 10 minutes after current ledger time. Refund after expiry requires a separate contract call; not automatic.</p>
            <button type="button" disabled={busy||!client||!worker||!digest||!!receipt} onClick={fund}>SIMULATE &amp; FUND ESCROW</button>
+           {signingMobile&&<button type="button" className="live-native-open" onClick={()=>{window.location.href=VARIAL_APP_LINK;}}>OPEN VARIAL TO APPROVE <span aria-hidden="true">↗</span></button>}
            <div className="live-wallet-links"><a href="https://www.freighter.app/" target="_blank" rel="noreferrer">Get desktop wallet</a><a href="https://varialwallet.com/" target="_blank" rel="noreferrer">Get mobile wallet</a></div>
          </>}
          <p role="status" aria-live="polite">{status}</p>

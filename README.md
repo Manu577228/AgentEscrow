@@ -84,7 +84,7 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 | Platform | Wallet | How to connect |
 | :--- | :--- | :--- |
 | Desktop | Freighter / Varial extension | Open the site in a supported browser; select **Desktop wallet**, switch the wallet to Testnet, and approve access. |
-| iOS / Android | Varial Mobile via WalletConnect | Select **Mobile wallet**; open the QR scanner in Varial in Testnet mode and paste the copied pairing URI, or scan the QR from a second device. Approve the session and keep the website open. |
+| iOS / Android | Varial Mobile via WalletConnect | Select **Mobile wallet → Open Varial Wallet**, approve the Testnet connection in the installed app, then return to the browser. No QR, camera permission, or second device is required for supported app deep links; QR/copy remains available as a fallback. |
 | No wallet | Read-only mode | Keep execution disabled and use Proof-to-Pay, Proof Fracture, contract telemetry, and recorded receipts. |
 
 **Mobile deployment requirement:** configure a [Reown WalletConnect project](https://dashboard.reown.com/) with the site's origin in its allowlist, then set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` for the frontend build. Without a valid ID, mobile pairing is disabled with an explanatory status, while the desktop and read-only paths remain available. Install [Varial Mobile](https://varialwallet.com/) separately. WalletConnect pairing and signing are restricted to `stellar:testnet`; secret keys are never requested by AgentEscrow.
@@ -95,7 +95,7 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 2. Connect a funded Testnet wallet using the appropriate desktop or mobile method above.
 3. Enter the worker's distinct public G-address. For a test you control, use a second Testnet account.
 4. Select **Simulate & Fund Escrow**. The app validates the commitment and native asset, simulates the contract `create` invocation, and presents a wallet signing request for **0.1 Testnet XLM plus network fees**.
-5. Approve the exact transaction in your wallet. On mobile, switch back to the site after signing.
+5. Approve the exact transaction in your wallet. On mobile, tap **Open Varial to Approve**, approve the signing request in Varial, and switch back to the site.
 6. The app checks that the signed transaction matches the simulated transaction, submits it to the Testnet RPC, and polls for confirmation.
 
 | Output | Meaning |
@@ -283,7 +283,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
 | JavaScript SDK tests | **20 / 20 passed** (recorded) |
-| Wallet gateway policy tests | **5 / 5 passed** (local Testnet namespace, permission, expiry and account-format checks) |
+| Wallet gateway policy tests | **7 / 7 passed** (local Testnet session policies and native handoff URL validation) |
 | Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
 | AI-worker settlement | **2 additional successful Testnet transactions**: funding and proof-based settlement |
 | AI settlement result | **Settled**, with 0.1 Testnet XLM in the demonstrated agreement |
@@ -306,7 +306,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 - **SDK and automation:** Node.js · JavaScript · Stellar SDK
 - **AI worker:** Ollama · `llama3.2:3b`
 - **Frontend:** Next.js · React · TypeScript · CSS
-- **Wallets:** Freighter / Varial extension · WalletConnect Sign Client · local QR pairing
+- **Wallets:** Freighter / Varial extension · WalletConnect Sign Client · native app handoff · QR fallback
 - **Backend:** Python · FastAPI
 - **Deployment:** Vercel
 - **Testing:** Rust contract tests · Node.js test runner · Python API checks
