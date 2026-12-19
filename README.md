@@ -72,6 +72,12 @@ The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the dis
 
 ---
 
+## Optional live Testnet execution (preview)
+
+Enable the Testnet toggle below the public proof lab, connect Freighter on a supported desktop browser, generate a commitment for 1–4096 public bytes, and enter a distinct worker G-address. The preview builds and simulates the deployed contract's create call, requests wallet signing, submits 0.1 Testnet XLM plus fees, and polls for confirmation. Save the transaction and escrow ID receipt. The 10-minute expiry permits a separate refund_expired call; refund is not automatic and the preview does not implement refund or settlement buttons. No Mainnet support. No wallet is required for the existing lab or recorded evidence.
+
+Preview implementation pending dependency lockfile regeneration, build verification and a real wallet-signed end-to-end test. Do not treat this as a verified funding milestone.
+
 ## Proof Fracture — SHA-256 avalanche experiment
 
 One click changes the final ASCII byte of a fixed public sample from `.` to `!`. The browser computes both SHA-256 digests, renders their actual bits as radial hash visualizations, and reports the exact Hamming distance out of 256 bits. No device permissions, account, wallet or backend required. This demonstrates integrity sensitivity, not on-chain authorization.

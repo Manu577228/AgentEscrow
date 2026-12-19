@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import HumanSeal from "./HumanSeal";
+import LiveExecution from "./LiveExecution";
 
 const CONTRACT = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
 const stages = ["AGREE", "LOCK", "PROVE", "RELEASE"];
@@ -55,7 +56,7 @@ export default function ProofToPayStudio() {
       </div>
     </div>
     <HumanSeal key={mode==="verify" && match ? digest : "unverified"} digest={mode==="verify" && match ? digest : ""}/>
-    <div className="proof-end"><div><span>THE NEXT STEP / WALLET EXECUTION</span><p>Freighter signing, escrow funding, and settlement are not yet enabled in this lab. Explore the real recorded transactions below.</p></div><a href="https://www.freighter.app/" target="_blank" rel="noreferrer">GET FREIGHTER <span>↗</span></a></div>
+    <LiveExecution digest={digest} artifact={artifact}/>
     <div className="proof-colophon"><span>DESIGNED FOR AUTONOMOUS COMMERCE.</span><span>NOT A SIMULATED PAYMENT. REAL LOCAL CRYPTOGRAPHY.</span><span>© AGENTESCROW</span></div>
   </section>;
 }
