@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="#release-status">Release status</a> ·
   <a href="#proof-to-pay--try-it-now">Proof-to-Pay</a> ·
   <a href="#live-testnet-execution">Live Execution</a> ·
   <a href="#demo">Demo</a> ·
@@ -22,6 +23,28 @@
   <a href="#engineering--verification">Engineering</a> ·
   <a href="#run-locally">Run locally</a>
 </p>
+
+---
+
+## Release status
+
+<img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> **[Production](https://web-two-drab-24.vercel.app/)** · **[Live Execution](https://web-two-drab-24.vercel.app/#live-execution)** · Stellar Testnet
+
+| Area | Verified status |
+| :--- | :--- |
+| Cinematic interface · five scenes, manual playback and responsive proof lab | Deployed |
+| SHA-256 commit / verify · Proof Fracture avalanche visualization | Deployed; local browser computation |
+| Soroban escrow · funding, hash-based settlement and deadline refund | Recorded successful Testnet transactions (8 total) |
+| Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
+| Desktop wallet gateway · optional funding and transaction receipt | Deployed; wallet-signed funding confirmation pending |
+| Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
+| Same-device **Open Varial Wallet** / native app handoff | Implemented and merged; production deployment and phone approval test pending |
+| Developer verification | 14 contract tests and 20 SDK tests passed in recorded runs; 7 wallet-policy and handoff-URL tests passed locally; latest frontend build and TypeScript check passed |
+
+> [!NOTE]
+> **Release snapshot · December 20, 2026 (IST).** The public frontend was last verified on [`f6fa854`](https://github.com/Manu577228/AgentEscrow/commit/f6fa854eba8b6732a2942edb2e2fc004b7cfc364). The same-device mobile improvement is merged in [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4); Vercel has not yet published it because of its daily deployment quota. Until the new button appears, use the live QR/copy pairing path or the read-only lab. The production WalletConnect project ID is configured; no new project ID is required for visitors.
+
+The browser funding flow is experimental and Testnet-only. Successful CLI transactions and verified pairing-request generation do **not** establish a new wallet-signed on-chain transaction. The original demo video covers the earlier milestone; it has not yet been replaced.
 
 ---
 
@@ -56,6 +79,8 @@ Network: Stellar Testnet
 
 The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the displayed commitment. No artifact bytes are uploaded by this lab, and no funds move when generating a hash.
 
+For a quick reproducible check, enter `abc` (exactly three bytes, no newline). SHA-256 must return `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`. Verify `abc` with that digest for MATCH, then verify `abcd` for MISMATCH.
+
 ### <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Implementation status
 
 | Capability | Current state |
@@ -67,7 +92,8 @@ The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the dis
 | <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> Recorded Testnet funding, proof settlement and expiry refund | Previously demonstrated |
 | <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Human-readable transaction explorer links | Implemented |
 | <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Desktop wallet signing | Implemented; end-to-end signing test pending |
-| <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Mobile WalletConnect gateway | Implemented; requires configured project ID and compatible Testnet wallet |
+| <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Mobile WalletConnect gateway | Production pairing-request generation verified; phone session approval pending |
+| <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Same-device native wallet handoff | Merged; production release pending; QR/copy fallback retained |
 | <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected escrow funding | Implemented; live wallet confirmation pending |
 | <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Browser proof settlement / expiry refund | Not implemented; contract and CLI evidence available |
 
@@ -79,7 +105,7 @@ The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the dis
 
 <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> **[Open Live Execution](https://web-two-drab-24.vercel.app/#live-execution)** · optional · Testnet only
 
-The wallet gateway keeps the original public commitment lab and recorded evidence available without an account. Desktop and mobile signing use the same Soroban funding path, with the user approving the actual transaction in their own wallet.
+The wallet gateway keeps the original public commitment lab and recorded evidence available without an account. Desktop and mobile signing share the same Soroban funding implementation, with the user reviewing and approving the transaction in their own wallet. The table below describes the repository's latest interface; see [Release status](#release-status) for the distinction between merged and deployed features.
 
 | Platform | Wallet | How to connect |
 | :--- | :--- | :--- |
@@ -87,7 +113,7 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 | iOS / Android | Varial Mobile via WalletConnect | Select **Mobile wallet → Open Varial Wallet**, approve the Testnet connection in the installed app, then return to the browser. No QR, camera permission, or second device is required for supported app deep links; QR/copy remains available as a fallback. |
 | No wallet | Read-only mode | Keep execution disabled and use Proof-to-Pay, Proof Fracture, contract telemetry, and recorded receipts. |
 
-**Mobile deployment requirement:** configure a [Reown WalletConnect project](https://dashboard.reown.com/) with the site's origin in its allowlist, then set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` for the frontend build. Without a valid ID, mobile pairing is disabled with an explanatory status, while the desktop and read-only paths remain available. Install [Varial Mobile](https://varialwallet.com/) separately. WalletConnect pairing and signing are restricted to `stellar:testnet`; secret keys are never requested by AgentEscrow.
+**Self-hosting requirement:** configure a [Reown WalletConnect project](https://dashboard.reown.com/) with the site's origin in its allowlist, then set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` for the frontend build. Without a valid ID, mobile pairing is disabled with an explanatory status, while the desktop and read-only paths remain available. Install [Varial Mobile](https://varialwallet.com/) separately. WalletConnect pairing and signing are restricted to `stellar:testnet`; secret keys are never requested by AgentEscrow.
 
 ### <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> Fund a Testnet agreement
 
@@ -289,7 +315,8 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | AI settlement result | **Settled**, with 0.1 Testnet XLM in the demonstrated agreement |
 | Contract locked total | **0 stroops** at the previously observed Testnet ledger |
 | Public backend | FastAPI health endpoint and live contract instance storage read verified |
-| Public frontend | Next.js production deployment with cinematic wallpapers and transaction evidence |
+| Public frontend | Next.js production deployment with cinematic wallpapers, transaction evidence and WalletConnect pairing-request generation verified |
+| Native app handoff | Merged code, successful local Next.js build and 7 wallet tests; production and real-device approval pending |
 
 **Primary verification resources**
 
@@ -400,7 +427,7 @@ npm run testnet:ai-settle
 
 - **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
-- Browser wallet funding is experimental; the mobile integration needs WalletConnect configuration, and real wallet-signed end-to-end funding remains unverified. Browser settlement/refund actions are not implemented.
+- Browser wallet funding remains experimental. WalletConnect is configured on production and pairing generation has been verified; native handoff deployment, real-device approval and wallet-signed on-chain funding remain unverified. Browser settlement/refund actions are not implemented.
 - The AI worker runs locally and is not available as a hosted public agent service.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
