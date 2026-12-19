@@ -24,7 +24,7 @@
 
 ---
 
-## <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> Proof-to-Pay / Try it now
+## Proof-to-Pay / Try it now
 
 <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> **[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
 
@@ -32,8 +32,8 @@ The redesigned interface uses AgentEscrow's orange, charcoal and off-white ident
 
 1. Paste the exact public artifact text into the input.
 2. Select **Generate commitment** to compute SHA-256 using the browser's Web Crypto API.
-3. Copy the 64-character hexadecimal fingerprint.
-4. Switch to **VERIFY**, paste the expected fingerprint and the original artifact, then select **Verify exact bytes**. The result is MATCH or MISMATCH.
+3. Copy the 64-character hexadecimal hash.
+4. Switch to **VERIFY**, paste the expected hash and the original artifact, then select **Verify exact bytes**. The result is MATCH or MISMATCH.
 5. Change one character and verify again to observe a mismatch.
 6. Inspect the recorded funding, settlement and refund transactions in StellarExpert.
 
@@ -59,7 +59,7 @@ The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the dis
 
 | Capability | Current state |
 | :--- | :--- |
-| <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> Dual-mode SHA-256 generation, copyable commitment and exact-byte verification | Implemented |
+| Dual-mode SHA-256 generation, copyable commitment and exact-byte verification | Implemented |
 | <img src="docs/assets/readme-icons/play-circle.svg" width="19" height="19" align="absmiddle" alt=""> Cinematic homepage with manual scene selection and SVG playback controls | Implemented |
 | <img src="docs/assets/readme-icons/workflow.svg" width="19" height="19" align="absmiddle" alt=""> Editorial Proof-to-Pay interface | Implemented |
 | <img src="docs/assets/readme-icons/blocks.svg" width="19" height="19" align="absmiddle" alt=""> Live on-demand Stellar RPC read | Implemented |
@@ -80,7 +80,7 @@ Preview implementation pending dependency lockfile regeneration, build verificat
 
 ## Proof Fracture — SHA-256 avalanche experiment
 
-One click changes the final ASCII byte of a fixed public sample from `.` to `!`. The browser computes both SHA-256 digests, renders their actual bits as radial vector fingerprints, and reports the exact Hamming distance out of 256 bits. No device permissions, account, wallet or backend required. This demonstrates integrity sensitivity, not on-chain authorization.
+One click changes the final ASCII byte of a fixed public sample from `.` to `!`. The browser computes both SHA-256 digests, renders their actual bits as radial hash visualizations, and reports the exact Hamming distance out of 256 bits. No device permissions, account, wallet or backend required. This demonstrates integrity sensitivity, not on-chain authorization.
 
 ---
 
@@ -94,7 +94,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 
 | Step | What happens |
 | :--- | :--- |
-| <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> **Commit** | Agree on the exact SHA-256 fingerprint of a bounded public artifact *before funding*. |
+| **Commit** | Agree on the exact SHA-256 hash of a bounded public artifact *before funding*. |
 | <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> **Fund** | Lock Testnet XLM in a Soroban escrow agreement. |
 | <img src="docs/assets/readme-icons/bot.svg" width="19" height="19" align="absmiddle" alt=""> **Work** | A worker, including a local Ollama-powered AI worker, prepares the deliverable. |
 | <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> **Prove** | Submit artifact bytes whose SHA-256 digest matches the commitment. |
