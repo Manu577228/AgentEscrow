@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="#proof-to-pay--try-it-now">Proof-to-Pay</a> ·
   <a href="#demo">Demo</a> ·
   <a href="#why-agentescrow">Why</a> ·
   <a href="#product--protocol">Protocol</a> ·
@@ -23,9 +24,9 @@
 
 ---
 
-## Proof-to-Pay / Try it now
+## <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> Proof-to-Pay / Try it now
 
-**[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
+<img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> **[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
 
 The redesigned interface uses AgentEscrow's orange, charcoal and off-white identity, oversized editorial typography, and a dedicated cryptographic workspace rather than a conventional crypto dashboard.
 
@@ -34,7 +35,9 @@ The redesigned interface uses AgentEscrow's orange, charcoal and off-white ident
 3. Copy the 64-character hexadecimal fingerprint.
 4. Inspect the recorded funding, settlement and refund transactions in StellarExpert.
 
-Example artifact (copy exactly, without a trailing newline):
+### <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> Example artifact
+
+Copy exactly, without a trailing newline:
 
 ```text
 AgentEscrow Proof-to-Pay Test Artifact
@@ -48,16 +51,18 @@ Network: Stellar Testnet
 
 The input is UTF-8 encoded and limited to 64 KiB. Editing it invalidates the displayed commitment. No artifact bytes are uploaded by this lab, and no funds move when generating a hash.
 
+### <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Implementation status
+
 | Capability | Current state |
 | :--- | :--- |
-| Browser-side SHA-256 and copyable commitment | Implemented |
-| Cinematic homepage with manual scene selection and SVG playback controls | Implemented |
-| Editorial Proof-to-Pay interface | Implemented |
-| Live on-demand Stellar RPC read | Implemented |
-| Recorded Testnet funding, proof settlement and expiry refund | Previously demonstrated |
-| Human-readable transaction explorer links | Updated in source |
-| Freighter | External setup link only |
-| Wallet-connected create, fund, prove, settle and refund | Not yet implemented in browser |
+| <img src="docs/assets/readme-icons/fingerprint.svg" width="19" height="19" align="absmiddle" alt=""> Browser-side SHA-256 and copyable commitment | Implemented |
+| <img src="docs/assets/readme-icons/play-circle.svg" width="19" height="19" align="absmiddle" alt=""> Cinematic homepage with manual scene selection and SVG playback controls | Implemented |
+| <img src="docs/assets/readme-icons/workflow.svg" width="19" height="19" align="absmiddle" alt=""> Editorial Proof-to-Pay interface | Implemented |
+| <img src="docs/assets/readme-icons/blocks.svg" width="19" height="19" align="absmiddle" alt=""> Live on-demand Stellar RPC read | Implemented |
+| <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> Recorded Testnet funding, proof settlement and expiry refund | Previously demonstrated |
+| <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Human-readable transaction explorer links | Updated in source |
+| <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Freighter | External setup link only |
+| <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected create, fund, prove, settle and refund | Not yet implemented in browser |
 
 > The original demo video documents the earlier on-chain milestone. A refreshed recording of the current interface is planned; the existing video remains available until its replacement is ready.
 
