@@ -43,7 +43,7 @@
 | Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Merged in [PR #10](https://github.com/Manu577228/AgentEscrow/pull/10); real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
 | Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
-| Developer verification | 14 contract tests, 20 SDK tests, 43 web wallet/funding/lifecycle/AgentGate tests passed in local recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
+| Developer verification | 14 contract tests, 20 SDK tests, 47 web wallet/funding/lifecycle/AgentGate tests passed in local recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
 | Release deployment | Core lifecycle, AgentGate and command center release merged ([PR #12](https://github.com/Manu577228/AgentEscrow/pull/12), [guided camera PR #13](https://github.com/Manu577228/AgentEscrow/pull/13)); production promotion pending the Vercel deployment quota reset. See [deployment checklist](#release-deployment-checklist). |
 
 > [!NOTE]
@@ -81,6 +81,10 @@ An optional entry experience appears on the first visit to the homepage in a bro
 | Closed fist held | Stop camera and reset the entry screen |
 
 Recognition uses real hand landmarks and confidence/hold-time checks, not fabricated scan results. Palm wake tolerates slower inference and one brief missed frame, requires multiple consistent observations, and uses a four-extended-finger geometric fallback when the classifier is unsure. The interface distinguishes no hand, a detected hand without a recognized pose, hold progress, and accepted gestures. If tracking cannot initialize, it reports the timeout and offers retry. After activation, swipe the open palm to choose and hold the thumb/index pinch to select, or hold a thumbs up to request wallet verification. A stable gesture is recognized once until released; keyboard controls are always available. Closing the portal, switching tabs, or stopping the camera releases the media tracks. The signed message is never stored or transmitted by AgentEscrow. Model availability and physical gesture accuracy vary by camera/browser. The updated recognition logic has deterministic regression coverage; physical-camera confirmation remains pending. A phone accelerometer/gyroscope measures movement of the device rather than free-air hand motion; camera-free mid-air gestures require compatible tracking hardware.
+
+### Camera startup in local development
+
+The MediaPipe CPU delegate can emit `INFO: Created TensorFlow Lite XNNPACK delegate for CPU.` on native stderr during the first frame. It signals successful delegate initialization, not a gesture failure. The local asset preparation step routes **only that exact informational message** to `console.info` in both pinned MediaPipe WASM JavaScript loaders, avoiding Next.js's development error overlay. Other stderr diagnostics and application errors are unchanged. The WASM binaries, model integrity check and gesture logic are unchanged. If you have an older local session, restart `npm run dev` and hard-refresh the page. Camera recognition still requires physical-device testing.
 
 ### Ghost Hand particle experience
 
@@ -388,7 +392,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
 | JavaScript SDK tests | **20 / 20 passed** (recorded) |
-| Web wallet, funding, lifecycle and AgentGate tests | **43 / 43 passed** in local recorded test runs (12 wallet policy/handoff, 5 funding/recovery, 9 lifecycle/signature, 11 AgentGate gesture/session and exact file import tests, 6 hand particle geometry and rendering tests) |
+| Web wallet, funding, lifecycle and AgentGate tests | **47 / 47 passed** in local recorded test runs (12 wallet policy/handoff, 5 funding/recovery, 9 lifecycle/signature, 11 AgentGate gesture/session and exact file import tests, 6 hand particle geometry and rendering tests, 4 MediaPipe runtime logging tests) |
 | AgentGate and command center browser checks | **Passed** at 1440, 390 and 320 CSS pixels: no horizontal overflow, camera permission-denial fallback, mock wallet message verification with zero transaction-sign requests, guest session reset, exact-byte file import, hash mismatch protection, and receipt filtering. These checks predate the particle update; the new visualization is covered by deterministic tests. Real-device gesture accuracy and extension approval remain to be confirmed. |
 | Browser responsive lifecycle checks | Automated mock-wallet/read-only checks at 1440, 390 and 320 CSS pixels: lookup, role switch, proof eligibility, deadline refund eligibility, no unsigned submission and no horizontal overflow |
 | GitHub Actions | [PR #10 CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584129927) and [merged main CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed (contract, web, SDK, API; web lint, typecheck, wallet tests and production build) |
@@ -489,6 +493,7 @@ npm run testnet:ai-settle
 | [apps/web/app/useGestureCamera.ts](apps/web/app/useGestureCamera.ts) | Local camera lifecycle, model integrity and particle canvas integration |
 | [apps/web/app/gesture-intent.ts](apps/web/app/gesture-intent.ts) | Confidence, stable-pose, swipe, pinch and intentional action detection |
 | [apps/web/app/hand-particles.ts](apps/web/app/hand-particles.ts) | Landmark-driven particle geometry, motion interpolation, pose-specific palettes and privacy-safe canvas painting |
+| [apps/web/scripts/mediapipe-runtime-logging.mjs](apps/web/scripts/mediapipe-runtime-logging.mjs) | Exact-match informational stderr routing in locally generated MediaPipe loaders; all other errors preserved |
 | [apps/web/app/agentgate-session.ts](apps/web/app/agentgate-session.ts) | Fresh, expiring origin-bound SEP-53 message challenge and local signature verification |
 | [apps/web/app/artifact-import.ts](apps/web/app/artifact-import.ts) | Exact UTF-8 file import with byte-preservation checks |
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |

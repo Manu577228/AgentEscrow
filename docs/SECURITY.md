@@ -37,6 +37,9 @@ review is required before use with real funds.
 
 - Camera access is explicitly opt-in, silent and local. MediaPipe WASM is served
   from the installed, pinned package; the downloaded model is integrity-checked.
+  Asset preparation adapts only the exact CPU delegate initialization INFO log
+  in the JavaScript loaders; other stderr and application errors are preserved.
+  WASM binaries and model verification are unchanged.
   Camera video and landmarks are not uploaded or recorded. Ghost Hand draws
   only landmark-derived particles by default; the camera can still capture the full frame
   locally. Showing raw video requires a separate optional preview control. Stop,
