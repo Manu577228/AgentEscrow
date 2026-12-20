@@ -61,15 +61,21 @@ Browser execution remains experimental and Testnet-only. Desktop funding has bee
 
 An optional entry experience appears on the first visit to the homepage in a browser tab. Direct links to the proof lab, execution and evidence remain accessible. Select **AgentGate** in the header to reopen the portal. The cinematic robot is original project artwork, not a biometric scanner or a remote agent service.
 
+### How to enter
+
+- **Desktop wallet:** Unlock Freighter or another compatible desktop extension, select **Stellar Testnet**, choose **Verify with Testnet wallet**, then approve the message signature in the wallet. This is not a transaction and costs no XLM.
+- **Guest:** Select **Continue as guest** immediately. No camera or wallet is required. On mobile, use guest entry and connect your wallet in Live Execution.
+- **Optional hand control:** The two entry buttons are always available. Follow the Ghost Hand guide below if you prefer hands-free navigation.
+
 1. Choose **Ghost Hand** and select **Enable Ghost Hand**, then grant camera permission. The default visualization draws a 720-point particle hand from tracked landmarks, not video pixels. A live preview is a separate optional toggle, and is reset when stopping or changing mode. Camera frames may still contain your face/background internally; position the camera so only your hand is in frame if you do not want your face captured. This is not camera-free sensing. The app loads the pinned MediaPipe Gesture Recognizer (its WASM runtime is served from the application origin and the model's SHA-256 is checked before use). Only model assets are downloaded; webcam frames are processed locally, with no recording, upload or audio capture.
-2. Follow the visible on-screen guide. The camera expands into a large, mirrored cinematic particle panel, with no face or camera footage shown by default. With local tracking ready, face an open palm toward the camera and keep the whole hand visible, fingers extended, until the hold meter reaches 100%. This wakes the agent and reveals the wallet and guest choices. Lower the hand briefly between gestures. A separate camera toggle, keyboard/mouse alternative, Escape/guest route, and reduced-motion styling are provided.
+2. Follow the visible on-screen guide. The camera expands into a large, mirrored cinematic particle panel, with no face or camera footage shown by default. With local tracking ready, face an open palm toward the camera and keep the whole hand visible, fingers extended, until the hold meter reaches 100%. This activates gesture navigation of the always-visible wallet and guest choices. Lower the hand briefly between gestures. A separate camera toggle, keyboard/mouse alternative, Escape/guest route, and reduced-motion styling are provided.
 3. For verified access, connect a supported **desktop Testnet wallet** and approve a fresh SEP-53 message containing the site origin, wallet public address, random nonce and short expiry. The browser verifies the Ed25519 signature against the connected account and checks the wallet network again. No transaction is constructed or submitted, no fee is charged, and no private key is requested.
 4. The verified local session lasts at most 15 minutes in memory. Reopening the gate, expiry, a detected wallet account/network switch, or a page reload clears the identity. Guests can explore the proof lab, and mobile visitors can use guest access and connect Varial through Live Execution.
 
 | Gesture | Intent |
 | :--- | :--- |
 | Open palm held | Wake the agent and show access options |
-| Move open palm left/right | Select the wallet or guest option after activation |
+| Move open palm left/right | Left selects wallet, right selects guest after activation |
 | Pinch | Request the selected option (wallet approval still required) |
 | Thumbs up held | Request wallet message verification |
 | Closed fist held | Stop camera and reset the entry screen |
