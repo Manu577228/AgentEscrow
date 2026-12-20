@@ -9,7 +9,7 @@
 <br>
 
 <a href="https://vimeo.com/1256864989?fl=ip&amp;fe=ec&amp;share=copy" title="Watch the AgentEscrow demo on Vimeo">
-  <img src="docs/assets/demo-video.svg" alt="Watch the AgentEscrow demo video on Vimeo" width="900">
+  <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/demo-video.svg" alt="Watch the AgentEscrow demo video on Vimeo" width="900">
 </a>
 
 <br>
@@ -21,7 +21,7 @@
 <a href="https://web-two-drab-24.vercel.app/"><img src="https://img.shields.io/badge/LIVE_DEMO-OPEN-3a3a3a?style=for-the-badge&logo=vercel&logoColor=white&labelColor=000000" alt="Live demo"></a>
 <a href="https://stellar.expert/explorer/testnet/tx/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c"><img src="https://img.shields.io/badge/TESTNET_SETTLEMENT-VERIFIED-3a3a3a?style=for-the-badge&logo=stellar&logoColor=white&labelColor=000000" alt="Testnet settlement verified"></a>
 <img src="https://img.shields.io/badge/STELLAR_HACKS-FULL_ORBIT_2026-3a3a3a?style=for-the-badge&logo=stellar&logoColor=white&labelColor=000000" alt="Stellar Hacks Full Orbit 2026">
-<a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-3a3a3a?style=for-the-badge&labelColor=000000" alt="MIT"></a>
+<a href="https://github.com/Manu577228/AgentEscrow/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-3a3a3a?style=for-the-badge&labelColor=000000" alt="MIT"></a>
 
 <br>
 
@@ -189,6 +189,16 @@ stateDiagram-v2
 <br>
 
 <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/ribbon-04.svg" width="100%" alt="Section 04">
+
+### Who needs exact-byte delivery today?
+
+HashMatch is useful when the buyer can specify the **expected digest before funding**: deterministic build artifacts, signed dataset releases, cached inference outputs with an agreed content hash, and agent-to-agent handoffs of immutable manifests or configuration files. These are **candidate use cases**, not claims of paying customers or integrations. Open-ended creative work needs an agreed verifier or a different acceptance policy.
+
+### Commitment privacy, large files, and provenance
+
+- **Privacy and front-running:** The current HashMatch path stores an unsalted SHA-256 commitment and accepts public artifact bytes on-chain. A digest of a predictable or low-entropy artifact can be guessed offline; it is **not encryption or a secrecy guarantee**. The named worker must authorize proof submission, reducing third-party claim stealing, but the artifact becomes public when proved. A per-agreement secret salt with a carefully designed commit-reveal protocol is **future hardening, not implemented protection**.
+- **Larger artifacts:** The current on-chain proof is limited to **1–4,096 bytes**; the browser supports local preparation of up to **64 KiB**, which does not increase the on-chain proof limit. For archives, reports, model weights, or datasets, a future design could commit a content-addressed manifest or Merkle root and verify a bounded on-chain witness. **Arbitrary large-file verification is not implemented today.**
+- **Job-bound provenance:** The recorded Ollama artifact was prepared before the funded transaction. A future job-bound flow would anchor a task ID, buyer-approved inputs, funding ledger/transaction reference, and worker-signed output manifest after funding, with explicit rules for what an independent verifier actually attests. This would improve traceability, not automatically prove model authorship or semantic correctness.
 
 ## The mathematics of trust
 
@@ -411,6 +421,24 @@ A hackathon README is easy to oversell. This one states plainly what is demonstr
 
 <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/ribbon-10.svg" width="100%" alt="Section 10">
 
+### Browser evidence and reproducibility
+
+The linked funding, settlement, and refund transactions above establish **real contract-level Testnet execution**. The author has additionally tested desktop/mobile browser funding, proof settlement, and refund end to end. The repository does **not yet link a transaction receipt explicitly identified as browser-originated settlement/refund**, nor does it publish a fully automated real-wallet browser E2E run. Do not interpret the existing CLI/SDK transaction links as browser-origin evidence. A future evidence bundle can add wallet/browser test logs and their exact Testnet transaction hashes.
+
+### Refund timing: what judges should expect
+
+The contract compares **Stellar ledger Unix time** against agreement deadlines, not the device clock. For an escrow still in `Funded`, `refund_expired` is eligible at **ledger timestamp ≥ `submit_deadline`**; for an attested escrow in `Submitted`, eligibility begins at **ledger timestamp ≥ `review_deadline`**. Before those thresholds the call fails; after successful settlement or another terminal transition it cannot refund again. HashMatch requires equal submit/review deadlines. A refund still requires an explicit on-chain transaction (it does not execute automatically). See [contract protocol](docs/CONTRACT_PROTOCOL.md).
+
+### Public escrow index API
+
+The FastAPI service exposes `GET /stellar/escrows?address=<PUBLIC_G_ADDRESS>&limit=10` for cached observations and `POST /stellar/escrows/observe` for RPC-verified refreshes. The POST body accepts `client`, `id`, and optional `txHash`. Example **response shape** (illustrative values, not a live API capture):
+
+```json
+{"indexed": true, "transactionIndexed": false, "ledger": 123456}
+```
+
+The history response has `source: "cached-public-testnet-observations"` and an `agreements` array containing fields such as `client`, `id`, `worker`, `amount`, `status`, `ledger`, `observedAt`, and `lastTransaction`. **Cached is not current:** the stored `ledger` and `observedAt` identify the last verified observation, not finality or a guarantee of present chain state. The index checks RPC snapshots and only accepts newer ledger observations with compatible immutable agreement fields/state transitions; it is not a full reorganization-proof indexer. Stellar Testnet resets, archived state, unavailable RPC, and unavailable database can affect results. For payment decisions, recheck the live chain.
+
 ## Verification
 
 **Developer verification status:** The project author confirms end-to-end testing of all implemented application flows, including desktop/mobile wallet signing and browser-based funding, proof settlement, and eligible expiry refunds. This is developer-reported verification, not an independent third-party audit. The code also contains explicit wallet-signed lifecycle actions and transaction-receipt handling.
@@ -435,7 +463,7 @@ $$
 | Wallet gateway policy tests | **7 / 7 passed** (Testnet session policy, native handoff URL validation) |
 | On-chain demonstration | **8 successful Testnet transactions** |
 | Public backend | Health endpoint and live contract storage read verified |
-| Public frontend | Production deployment; desktop/mobile wallet signing and browser escrow lifecycle tested end to end by the project author |
+| Public frontend | Production deployment; desktop/mobile wallet signing and browser escrow lifecycle tested end to end by the project author; no published automated real-wallet browser E2E evidence |
 
 Further reading: [Testnet setup](docs/TESTNET.md) · [Contract protocol](docs/CONTRACT_PROTOCOL.md) · [Security boundaries](docs/SECURITY.md) · [Initial transaction record](docs/testnet/first-demo.json)
 
@@ -555,6 +583,6 @@ To enable mobile pairing, set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a public R
 
 Designed and engineered by **[Manu Bharadwaj](https://github.com/Manu577228)**
 
-<sub>AGENTESCROW &nbsp;·&nbsp; STELLAR HACKS: FULL ORBIT 2026 &nbsp;·&nbsp; TESTNET PROTOTYPE &nbsp;·&nbsp; <a href="LICENSE">MIT</a></sub>
+<sub>AGENTESCROW &nbsp;·&nbsp; STELLAR HACKS: FULL ORBIT 2026 &nbsp;·&nbsp; TESTNET PROTOTYPE &nbsp;·&nbsp; <a href="https://github.com/Manu577228/AgentEscrow/blob/main/LICENSE">MIT</a></sub>
 
 </div>
