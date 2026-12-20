@@ -60,6 +60,9 @@ export function useGestureCamera({
     "off",
   );
   const [pose, setPose] = useState<HandPose>("none");
+  const [handVisible, setHandVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [needsRelease, setNeedsRelease] = useState(false);
   const [message, setMessage] = useState("");
   useEffect(() => {
     callback.current = onAction;
@@ -71,6 +74,9 @@ export function useGestureCamera({
     if (!active) {
       setPhase("off");
       setPose("none");
+      setHandVisible(false);
+      setProgress(0);
+      setNeedsRelease(false);
       return;
     }
     let disposed = false;
@@ -82,10 +88,15 @@ export function useGestureCamera({
     let last = 0;
     let lastVideoTime = -1;
     let lastPose: HandPose = "none";
+    let lastHandVisible = false;
+    let lastProgress = 0;
+    let lastNeedsRelease = false;
+    let loadTimeout: ReturnType<typeof setTimeout> | undefined;
     function release() {
       if (disposed) return;
       disposed = true;
       abort.abort();
+      clearTimeout(loadTimeout);
       cancelAnimationFrame(frame);
       stream?.getTracks().forEach((track) => {
         track.stop();
@@ -100,10 +111,12 @@ export function useGestureCamera({
       const c = canvas.current;
       const v = video.current;
       if (!c || !v?.videoWidth) return;
-      c.width = v.videoWidth;
-      c.height = v.videoHeight;
+      if (c.width !== v.videoWidth) c.width = v.videoWidth;
+      if (c.height !== v.videoHeight) c.height = v.videoHeight;
       const ctx = c.getContext("2d");
-      if (!ctx || !points?.length) return;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, c.width, c.height);
+      if (!points?.length) return;
       ctx.strokeStyle = "#6af3d4";
       ctx.fillStyle = "#d3fff1";
       ctx.lineWidth = 2;
@@ -136,20 +149,34 @@ export function useGestureCamera({
           last = time;
           lastVideoTime = v.currentTime;
           const r = recognizer.recognizeForVideo(v, time);
-          const sample =
-            r.landmarks.length === 1
-              ? classifyHand(
-                  r.landmarks[0],
-                  r.gestures[0]?.[0]?.categoryName ?? "None",
-                  r.gestures[0]?.[0]?.score ?? 0,
-                )
-              : classifyHand(undefined, "None", 0);
-          draw(r.landmarks.length === 1 ? r.landmarks[0] : undefined);
+          const detected =
+            r.landmarks.length === 1 && r.landmarks[0].length === 21;
+          const sample = detected
+            ? classifyHand(
+                r.landmarks[0],
+                r.gestures[0]?.[0]?.categoryName ?? "None",
+                r.gestures[0]?.[0]?.score ?? 0,
+              )
+            : classifyHand(undefined, "None", 0);
+          draw(detected ? r.landmarks[0] : undefined);
+          if (detected !== lastHandVisible) {
+            lastHandVisible = detected;
+            setHandVisible(detected);
+          }
           if (sample.pose !== lastPose) {
             lastPose = sample.pose;
             setPose(sample.pose);
           }
           const action = intent.update(sample, time, awakeRef.current);
+          if (intent.needsRelease !== lastNeedsRelease) {
+            lastNeedsRelease = intent.needsRelease;
+            setNeedsRelease(lastNeedsRelease);
+          }
+          const percent = Math.floor(intent.progress / 10) * 10;
+          if (percent !== lastProgress) {
+            lastProgress = percent;
+            setProgress(percent);
+          }
           if (action) callback.current(action);
         }
         if (!disposed) frame = requestAnimationFrame(tick);
@@ -165,6 +192,9 @@ export function useGestureCamera({
       setPhase("loading");
       setMessage("Requesting camera access…");
       setPose("none");
+      setHandVisible(false);
+      setProgress(0);
+      setNeedsRelease(false);
       try {
         if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)
           throw Error(
@@ -185,6 +215,14 @@ export function useGestureCamera({
           return;
         }
         stream = acquired;
+        loadTimeout = setTimeout(() => {
+          if (disposed) return;
+          release();
+          setPhase("error");
+          setMessage(
+            "Camera or gesture model took too long to start. Retry or use buttons.",
+          );
+        }, 45000);
         if (!video.current) throw Error("Camera preview unavailable.");
         video.current.srcObject = stream;
         await video.current.play();
@@ -215,16 +253,17 @@ export function useGestureCamera({
         const instance = await GestureRecognizer.createFromOptions(files, {
           baseOptions: { modelAssetBuffer: model, delegate: "CPU" },
           runningMode: "VIDEO",
-          numHands: 2,
-          minHandDetectionConfidence: 0.6,
-          minHandPresenceConfidence: 0.6,
-          minTrackingConfidence: 0.6,
+          numHands: 1,
+          minHandDetectionConfidence: 0.5,
+          minHandPresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5,
         });
         if (disposed) {
           instance.close();
           return;
         }
         recognizer = instance;
+        clearTimeout(loadTimeout);
         setPhase("ready");
         setMessage("Position one hand in the camera frame.");
         frame = requestAnimationFrame(tick);
@@ -254,5 +293,14 @@ export function useGestureCamera({
       release();
     };
   }, [active]);
-  return { video, canvas, phase, pose, message };
+  return {
+    video,
+    canvas,
+    phase,
+    pose,
+    handVisible,
+    progress,
+    needsRelease,
+    message,
+  };
 }

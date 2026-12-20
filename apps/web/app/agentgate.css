@@ -219,10 +219,72 @@
   backdrop-filter: blur(8px);
 }
 .gate-camera-live {
+  width: min(315px, 60%);
   border-color: #83edcc99;
   box-shadow:
     0 18px 45px #0009,
     0 0 28px #83edcc15;
+}
+.gate-visual-camera-mode .gate-robot-image {
+  opacity: 0.35;
+}
+.gate-camera-active {
+  width: 100%;
+  align-self: stretch;
+  margin-block: auto;
+  border-radius: 18px;
+  box-shadow:
+    0 24px 65px #000b,
+    0 0 35px #83edcc19;
+}
+.gate-camera-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 15px;
+  border-bottom: 1px solid #83edcc30;
+  color: #f1f4f0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.gate-camera-heading svg {
+  color: var(--gate-mint);
+}
+.gate-camera-heading small {
+  margin-inline-start: auto;
+  font: 10px var(--mono);
+  color: var(--gate-mint);
+  letter-spacing: 0.04em;
+}
+.gate-camera-active .gate-camera-frame {
+  aspect-ratio: 4 / 3;
+}
+.gate-hand-target {
+  position: absolute;
+  inset: 8% 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.gate-hand-target > span {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 18vw, 128px);
+  aspect-ratio: 1;
+  border: 1px dashed #83edcc91;
+  background: #09221b26;
+  border-radius: 22px;
+  font-size: clamp(32px, 6vw, 60px);
+  opacity: 0.7;
+}
+.gate-hand-target small {
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #081611cb;
+  color: #e0fff2;
+  font-size: 11px;
 }
 .gate-camera-frame {
   aspect-ratio: 4 / 3;
@@ -331,6 +393,19 @@
 }
 .gate-camera-live .gate-camera-caption {
   color: var(--gate-mint);
+}
+.gate-hold-meter {
+  padding: 0 10px 10px;
+}
+.gate-hold-meter progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  accent-color: var(--gate-mint);
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ffffff20;
 }
 .gate-visual-foot {
   font: 10px / 1.4 var(--mono);
@@ -567,31 +642,73 @@
   flex: none;
   margin-top: 2px;
 }
-.gate-gesture-help {
-  color: #d8d2c8;
-  font-size: 11px;
+.gate-tutorial {
+  padding: 13px;
+  border: 1px solid #83edcc29;
+  border-radius: 12px;
+  background: #101b1b96;
+  color: #d8e4dc;
 }
-.gate-gesture-help summary {
-  list-style: none;
-  cursor: pointer;
+.gate-tutorial h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
   font-weight: 700;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  color: #f2faf3;
 }
-.gate-gesture-help summary::-webkit-details-marker {
-  display: none;
+.gate-tutorial p {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #b7cec2;
 }
-.gate-gesture-help[open] summary > svg {
-  transform: rotate(90deg);
-}
-.gate-gesture-help > div {
+.gate-tutorial-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  margin-top: 11px;
-  color: #c4b6a6;
+  gap: 8px;
+}
+.gate-tutorial-steps li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gate-tutorial-steps li > span,
+.gate-tutorial-actions > div > span {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 7px;
+  border: 1px solid #83edcc38;
+  background: #18302c;
+  font-size: 18px;
+}
+.gate-tutorial strong,
+.gate-tutorial small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.gate-tutorial strong {
+  color: #e6f7f0;
+  font-size: 12px;
+}
+.gate-tutorial small {
+  color: #b3c8be;
+}
+.gate-tutorial-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gate-tutorial-actions > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 9px;
+  border: 1px solid #83edcc29;
+  border-radius: 8px;
 }
 .agent-gate :focus-visible {
   outline: 2px solid #83edcc;
@@ -666,6 +783,13 @@
   .gate-camera {
     width: 145px;
     margin: 22px 0 3px;
+  }
+  .gate-camera-active {
+    width: 100%;
+    margin: 16px 0 8px;
+  }
+  .gate-camera-active .gate-camera-frame {
+    aspect-ratio: 4 / 3;
   }
   .gate-camera-frame {
     aspect-ratio: 16 / 10;
@@ -754,7 +878,7 @@
   .gate-visual {
     min-height: 195px;
   }
-  .gate-gesture-help > div {
+  .gate-tutorial-actions {
     grid-template-columns: 1fr;
   }
   .gate-entry-button {
