@@ -334,16 +334,6 @@ export default function Home() {
             <span />
             Testnet
           </span>
-          <a
-            className="source-link"
-            href="https://github.com/Manu577228/AgentEscrow"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <SiteIcon name="github" size={18} />
-            <span>Source</span>
-            <SiteIcon name="external" size={15} />
-          </a>
         </div>
       </header>
       <section
@@ -980,9 +970,19 @@ export default function Home() {
           Testnet-only prototype. Public hash proof verifies exact bytes, not AI
           output quality or provenance.
         </p>
-        <a href="#overview" className="text-link">
-          Back to top <SiteIcon name="up" size={17} />
-        </a>
+        <div className="footer-links">
+          <a
+            className="text-link"
+            href="https://github.com/Manu577228/AgentEscrow"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <SiteIcon name="github" size={17} /> GitHub
+          </a>
+          <a href="#overview" className="text-link">
+            Back to top <SiteIcon name="up" size={17} />
+          </a>
+        </div>
       </footer>
     </main>
   );
