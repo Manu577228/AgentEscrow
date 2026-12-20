@@ -2,6 +2,8 @@
 
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useRef, useState } from "react";
+import EscrowLifecycle from "./EscrowLifecycle";
+import { formatXlm, verifyReviewedSignature } from "./escrow-lifecycle";
 import {
   connectDesktop,
   connectMobile,
@@ -62,8 +64,25 @@ export default function LiveExecution({
       );
     }
   }, []);
+  function acquire() {
+    if (lock.current) return false;
+    lock.current = true;
+    setBusy(true);
+    return true;
+  }
+  function release() {
+    lock.current = false;
+    setBusy(false);
+  }
+  function invalidateNetwork(network: string) {
+    wallet.current = null;
+    setClient("");
+    setKind(null);
+    setNetworkIssue(network);
+    setStatus("");
+  }
   async function connect(mode: "desktop" | "mobile") {
-    if (lock.current || receipt || !enabled || !receiptStorageReady) return;
+    if (lock.current || !enabled || !receiptStorageReady) return;
     lock.current = true;
     setBusy(true);
     setPairing("");
@@ -186,7 +205,22 @@ export default function LiveExecution({
         throw Error("Wallet disconnected. Reconnect.");
       await active.validate();
       const server = new s.rpc.Server(RPC);
-      const account = await server.getAccount(client);
+      const account = await server
+        .getAccount(client)
+        .catch((error: unknown) => {
+          if (error instanceof Error && /not found/i.test(error.message))
+            throw Error(
+              "Client not activated on Testnet. Use Fund client via Friendbot below, then retry.",
+            );
+          throw error;
+        });
+      await server.getAccount(recipient).catch((error: unknown) => {
+        if (error instanceof Error && /not found/i.test(error.message))
+          throw Error(
+            "Worker not activated on Testnet. Fund the worker via Friendbot, then retry.",
+          );
+        throw error;
+      });
       const contract = new s.Contract(ID);
       const make = (op: ReturnType<typeof contract.call>) =>
         new s.TransactionBuilder(account, {
@@ -267,21 +301,19 @@ export default function LiveExecution({
       const prepared = s.rpc.assembleTransaction(tx, sim).build();
       setStatus(
         active.kind === "mobile"
-          ? "Approve 0.1 Testnet XLM plus fees in Varial, then return here."
-          : "Review 0.1 Testnet XLM plus network fees in Freighter.",
+          ? `Approve 0.1 Testnet XLM plus up to ${formatXlm(String(prepared.fee))} XLM network fees in Varial, then return here.`
+          : `Review 0.1 Testnet XLM plus up to ${formatXlm(String(prepared.fee))} XLM network fees in your desktop wallet.`,
       );
       setSigningMobile(active.kind === "mobile");
       const signedXdr = await active.sign(prepared.toXDR());
       setSigningMobile(false);
       await active.validate();
-      const finalTx = s.TransactionBuilder.fromXDR(
+      const finalTx = verifyReviewedSignature(
+        s,
+        prepared,
         signedXdr,
-        s.Networks.TESTNET,
+        active.address,
       );
-      if (hex(finalTx.hash()) !== hex(prepared.hash()))
-        throw Error("Signed transaction differs from reviewed transaction.");
-      if (!finalTx.signatures.length)
-        throw Error("Wallet returned an unsigned transaction.");
       const hash = hex(prepared.hash());
       const pending = {
         hash,
@@ -416,9 +448,14 @@ export default function LiveExecution({
             <em>Real execution.</em>
           </h3>
           <p>
-            Connect a Testnet wallet and fund an agreement against your exact
-            artifact commitment. The read-only proof lab stays available.
+            Fund an agreement against your exact artifact commitment, then
+            reopen it to prove, settle or recover expired funds. Every action
+            stays on Stellar Testnet.
           </p>
+          <a className="live-workspace-link" href="#escrow-lifecycle">
+            <SiteIcon name="network" size={18} /> Open an existing agreement{" "}
+            <SiteIcon name="arrow" size={18} />
+          </a>
           <div className="live-terms">
             <span>
               <SiteIcon name="wallet" size={18} /> <strong>0.1 XLM</strong>{" "}
@@ -461,7 +498,7 @@ export default function LiveExecution({
                 <button
                   type="button"
                   className="live-wallet-option"
-                  disabled={busy || !!receipt || !receiptStorageReady}
+                  disabled={busy || !receiptStorageReady}
                   onClick={() => connect("desktop")}
                 >
                   <SiteIcon name="desktop" size={25} />
@@ -478,12 +515,7 @@ export default function LiveExecution({
                 <button
                   type="button"
                   className="live-wallet-option"
-                  disabled={
-                    !mobileConfigured ||
-                    busy ||
-                    !!receipt ||
-                    !receiptStorageReady
-                  }
+                  disabled={!mobileConfigured || busy || !receiptStorageReady}
                   onClick={() => connect("mobile")}
                 >
                   <SiteIcon name="mobile" size={25} />
@@ -540,7 +572,7 @@ export default function LiveExecution({
                   <button
                     type="button"
                     className="live-secondary"
-                    disabled={busy || !!receipt || !receiptStorageReady}
+                    disabled={busy || !receiptStorageReady}
                     onClick={() => connect("desktop")}
                   >
                     <SiteIcon name="refresh" size={18} /> Recheck &amp; connect
@@ -642,6 +674,14 @@ export default function LiveExecution({
                 {client && (
                   <>
                     <code>{client}</code>
+                    <a
+                      href={`https://friendbot.stellar.org/?addr=${encodeURIComponent(client)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Fund connected Testnet wallet via Friendbot{" "}
+                      <SiteIcon name="external" size={14} />
+                    </a>
                     <button
                       className="live-secondary"
                       type="button"
@@ -666,6 +706,17 @@ export default function LiveExecution({
                 autoCapitalize="characters"
                 autoCorrect="off"
               />
+              {/^G[A-Z2-7]{55}$/.test(worker.trim()) &&
+                worker.trim() !== client && (
+                  <a
+                    href={`https://friendbot.stellar.org/?addr=${encodeURIComponent(worker.trim())}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Activate worker on Testnet with Friendbot{" "}
+                    <SiteIcon name="external" size={14} />
+                  </a>
+                )}
               <div className="live-commitment">
                 <span>
                   <SiteIcon name="hash" size={17} /> Artifact commitment
@@ -683,7 +734,8 @@ export default function LiveExecution({
                 disabled={
                   busy ||
                   !client ||
-                  !worker ||
+                  !/^G[A-Z2-7]{55}$/.test(worker.trim()) ||
+                  worker.trim() === client ||
                   !digest ||
                   !!receipt ||
                   !receiptStorageReady
@@ -801,6 +853,18 @@ export default function LiveExecution({
           )}
         </div>
       </div>
+      <EscrowLifecycle
+        receipt={receipt}
+        artifact={artifact}
+        digest={digest}
+        signer={client}
+        enabled={enabled}
+        busy={busy}
+        acquire={acquire}
+        release={release}
+        getWallet={() => wallet.current}
+        onNetworkMismatch={invalidateNetwork}
+      />
     </section>
   );
 }
