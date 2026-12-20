@@ -62,3 +62,17 @@ review is required before use with real funds.
   account/session management, passkeys and cross-device identities require a
   separately reviewed design. The wallet and Soroban contract—not the gate—are
   the authorities for all money movement.
+
+## Public PostgreSQL recovery index
+
+- Index writes accept only public client/escrow identifiers and an optional public transaction hash.
+  The API verifies the ledger key, contract and record independently from the browser; a cached
+  state or a successful unrelated transaction hash is not evidence of authorization.
+- Exact integer stroops are stored as PostgreSQL bigint and serialized to strings; updates cannot
+  regress a newer ledger observation or reverse a terminal state. Transaction hashes are unique.
+- Public address searches are limited to 25 cached agreements, not authenticated private accounts.
+  No artifacts, private keys, signed envelopes or wallet/gesture sessions are stored. The index
+  only sees explicitly observed agreements, not every event on the network.
+- Index errors leave the contract and local receipt paths independent. A live ledger re-read and
+  original wallet/contract authorization remain required for each action. Public RPC/database
+  availability, API rate limiting, indexing completeness and production hardening remain limitations.

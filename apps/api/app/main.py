@@ -12,12 +12,9 @@ from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException
 
-CONTRACT_ID = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO"
-RPC_URLS = (
-    "https://soroban-testnet.stellar.org",
-    "https://soroban-rpc.testnet.stellar.gateway.fm",
-    "https://rpc.ankr.com/stellar_testnet_soroban",
-)
+from app.escrow_index import router as index_router
+from app.stellar_config import CONTRACT_ID, RPC_URLS
+
 # Stellar XDR discriminants: LedgerEntryType.CONTRACT_DATA, SCAddressType.CONTRACT,
 # SCValType.LEDGER_KEY_CONTRACT_INSTANCE, ContractDataDurability.PERSISTENT.
 CONTRACT_DATA = 6
@@ -36,8 +33,11 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="AgentEscrow API",
     version="0.3.0",
-    description="Testnet-only API. Read-only contract instance storage via Stellar RPC HTTPS.",
+    description="Testnet-only API. Live Stellar reads and optional public escrow index.",
 )
+
+
+app.include_router(index_router)
 
 
 @app.get("/health", tags=["system"])

@@ -209,6 +209,39 @@ The agreement workspace displays the observed ledger, actual contract state, int
 > **Scope:** the browser creates and settles HashMatch agreements. Attested agreement lookup and expiry recovery are supported, but creation, evidence submission, and verifier-authorized resolution remain SDK/CLI operations. Desktop funding was manually confirmed on-chain; mobile and browser proof/refund signing remain experimental until real-device tests complete. No Mainnet or real-money support.
 
 
+### Persistent public recovery index
+
+The API maintains a PostgreSQL **read model** of independently observed Testnet agreements.
+After confirmed funding, live lookup, or a completed action, the browser sends only the public client address,
+escrow ID and optional transaction hash. The API re-reads the exact persistent ledger entry and, when supplied,
+checks the successful transaction envelope against the deployed Testnet contract and agreement reference.
+The index stores exact integer stroops, commitments, parties, status observations and independently matched
+transaction hashes. It never stores artifact bytes, wallet signatures, seed phrases or AgentGate sessions.
+
+In the escrow workspace, search **Public agreement index** by client or worker G-address.
+Select **Read live state** to load the current contract record. Results may be stale and do not authorize
+transactions. A failed index write does not block direct ledger lookup, funding, proving or refunding.
+Only observed agreements appear; this is not a full historical network event index and it cannot recover
+a transaction never confirmed/observed by the API. Pending receipts remain in session storage and must be
+downloaded for recovery.
+
+**Database setup (optional):**
+
+1. Run `make setup`. For local PostgreSQL, set a local password in the root `.env` and run `make data-up`.
+2. Set `DATABASE_URL` in the root `.env` to the local database URL or the hosted pooled connection URL.
+   Set `DATABASE_URL_UNPOOLED` to the direct migration URL for hosted Postgres. Never commit either secret.
+3. Run `cd apps/api && uv run --locked --env-file ../../.env python -m app.migrate`.
+   The checked-in [additive schema](apps/api/migrations/001_escrow_index.sql) creates the agreement,
+   status-observation and verified-transaction tables and indexes.
+4. From the root, run `make dev`. In Vercel, configure **only the API project** with its server-side
+   `DATABASE_URL`; keep the existing web `API_BASE_URL` pointing to the deployed API.
+   Test preview against an isolated database branch before production.
+
+Without a database, the index reports unavailable and the rest of AgentEscrow remains usable.
+The development branch was exercised with the already-recorded Ollama agreement and its two
+independently checked Testnet transaction hashes; production availability is a separate deployment check.
+
+
 ## Proof Fracture — SHA-256 avalanche experiment
 
 One click changes the final ASCII byte of a fixed public sample from `.` to `!`. The browser computes both SHA-256 digests, renders their actual bits as radial hash visualizations, and reports the exact Hamming distance out of 256 bits. No device permissions, account, wallet or backend required. This demonstrates integrity sensitivity, not on-chain authorization.
@@ -518,6 +551,8 @@ npm run testnet:ai-settle
 | :--- | :--- |
 | `GET /health` | API process health |
 | `GET /stellar/contract` | Read deployed Testnet contract state |
+| `POST /stellar/escrows/observe` | Verify a public reference and optionally a transaction hash; persist the observation |
+| `GET /stellar/escrows?address=G…&limit=25` | Find up to 25 cached observations as client or worker |
 | `GET /docs` | FastAPI OpenAPI documentation |
 
 </details>

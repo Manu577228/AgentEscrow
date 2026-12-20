@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import EscrowHistory from "./EscrowHistory";
+import { indexAgreement } from "./escrow-history";
 import {
   ACTION_KEY,
   type ActionReceipt,
@@ -58,6 +60,26 @@ export default function EscrowLifecycle({
   const [message, setMessage] = useState("");
   const [storageReady, setStorageReady] = useState(false);
   const [mobileSigning, setMobileSigning] = useState(false);
+  const [indexMessage, setIndexMessage] = useState("");
+  const syncIndex = useCallback(async (ref: Reference, txHash?: string) => {
+    setIndexMessage("Saving verified public agreement…");
+    try {
+      const transactionIndexed = await indexAgreement(ref, txHash);
+      setIndexMessage(
+        txHash && !transactionIndexed
+          ? "Agreement saved. Transaction hash could not be independently indexed."
+          : "Public agreement saved to the recovery index.",
+      );
+    } catch {
+      setIndexMessage(
+        "Public index unavailable. Live escrow and local receipts are unaffected.",
+      );
+    }
+  }, []);
+  useEffect(() => {
+    if (receipt?.fundingStatus === "confirmed")
+      void syncIndex(receipt, receipt.hash);
+  }, [receipt, syncIndex]);
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(ACTION_KEY);
@@ -95,6 +117,14 @@ export default function EscrowLifecycle({
       updateInput(target.client, target.id);
       setAgreement(await readAgreement(target));
       setMessage("Live contract record loaded. No transaction was signed.");
+      void syncIndex(
+        target,
+        receipt?.fundingStatus === "confirmed" &&
+          receipt.client === target.client &&
+          receipt.id === target.id
+          ? receipt.hash
+          : undefined,
+      );
     } catch (e) {
       setMessage(
         e instanceof Error ? e.message : "Unable to load this agreement.",
@@ -134,6 +164,10 @@ export default function EscrowLifecycle({
           setClient(saved.client);
           setId(saved.id);
           setAgreement(await readAgreement(saved));
+          void syncIndex(
+            saved,
+            result.status === "SUCCESS" ? saved.hash : undefined,
+          );
         } catch {
           setAgreement(null);
         }
@@ -427,6 +461,26 @@ export default function EscrowLifecycle({
           )}
         </div>
       </div>
+      {agreement && (
+        <button
+          type="button"
+          className="live-secondary"
+          disabled={busy}
+          onClick={() => void syncIndex(agreement)}
+        >
+          <SiteIcon name="refresh" size={17} /> Save live agreement to index
+        </button>
+      )}
+      {indexMessage && (
+        <p role="status" className="live-status">
+          {indexMessage}
+        </p>
+      )}
+      <EscrowHistory
+        signer={signer}
+        busy={busy}
+        onOpen={(ref) => void lookup(ref)}
+      />
       {mobileSigning && (
         <button
           type="button"

@@ -6,7 +6,7 @@ if [[ ! -d apps/web/node_modules || ! -d apps/api/.venv ]]; then
   echo "Run make setup first." >&2
   exit 1
 fi
-(cd apps/api && exec uv run --locked uvicorn app.main:app --reload --host 127.0.0.1 --port 8000) &
+(cd apps/api && exec uv run --locked --env-file "$ROOT/.env" uvicorn app.main:app --reload --host 127.0.0.1 --port 8000) &
 api_pid=$!
 (cd apps/web && exec ./node_modules/.bin/next dev --hostname 127.0.0.1) &
 web_pid=$!
