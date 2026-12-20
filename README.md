@@ -3,6 +3,14 @@
 </p>
 
 <h1 align="center">AgentEscrow</h1>
+<p align="center">
+  <a href="https://vimeo.com/1256864989" title="Watch the AgentEscrow demo on Vimeo">
+    <img src="docs/assets/demo-video.svg" width="900" alt="Watch the AgentEscrow demo video on Vimeo — click to play.">
+  </a>
+</p>
+
+<p align="center"><strong>▶ <a href="https://vimeo.com/1256864989">Watch the full demo on Vimeo</a></strong></p>
+
 
 <p align="center"><strong>WORK. PROVEN. PAID.</strong><br><em>Proof-to-Pay on Stellar — programmable settlement for precommitted digital deliverables.</em></p>
 
