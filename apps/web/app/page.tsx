@@ -1,5 +1,7 @@
 "use client";
 
+import { Activity01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useState } from "react";
 import AgentCircuit from "./AgentCircuit";
 import aiEvidence from "./ai-settlement-evidence.json";
@@ -397,7 +399,7 @@ export default function Home() {
             <div className="glass-panel panel-pad" aria-live="polite">
               <div className="panel-head">
                 <h3>
-                  <SiteIcon name="activity" /> Live Stellar RPC
+                  <HugeiconsIcon icon={Activity01Icon} /> Live Stellar RPC
                 </h3>
                 <span
                   className={`status-chip ${rpcStatus === "ready" ? "is-verified" : ""}`}

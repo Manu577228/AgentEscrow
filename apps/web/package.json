@@ -16,6 +16,8 @@
     "test:wallet": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
