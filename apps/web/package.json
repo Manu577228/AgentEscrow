@@ -8,7 +8,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "node scripts/prepare-agentgate-assets.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/prepare-agentgate-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "biome check . --error-on-warnings",
@@ -16,15 +18,14 @@
     "test:wallet": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@hugeicons/core-free-icons": "^4.5.0",
-    "@hugeicons/react": "^1.1.11",
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@stellar/stellar-sdk": "17.5.0",
+    "@mediapipe/tasks-vision": "0.10.32",
     "@stellar/freighter-api": "^4.0.0",
+    "@stellar/stellar-sdk": "17.5.0",
     "@walletconnect/sign-client": "2.26.1",
-    "qrcode.react": "4.2.0"
+    "next": "16.5.3",
+    "qrcode.react": "4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

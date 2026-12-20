@@ -29,5 +29,25 @@ The initial Soroban escrow implements both hash-match and attested settlement.
 Only byte equality is verified in hash mode; attested settlement trusts the
 selected verifier. See [protocol](CONTRACT_PROTOCOL.md) for deadlines, asset
 assumptions, public artifact size, archival handling and unsupported scenarios.
-No production audit or wallet integration is claimed. Independent security review
-is required before use with real funds.
+Desktop Testnet wallet execution is implemented; mobile wallet approval still
+requires real-device testing. No production audit is claimed. Independent security
+review is required before use with real funds.
+
+## AgentGate local session
+
+- Camera access is explicitly opt-in, silent and local. MediaPipe WASM is served
+  from the installed, pinned package; the downloaded model is integrity-checked.
+  Camera video and landmarks are not uploaded or recorded. Stop, close or hide
+  releases the media tracks.
+- Hand gestures navigate the entry interface only. They never authenticate a
+  person or approve a transaction. A guest path is always available.
+- A standard desktop Ed25519 wallet signs a fresh SEP-53 message bound to the
+  origin, public address, random nonce, Testnet and a two-minute expiry. The
+  result is verified in memory; no signature or secret is persisted. The local
+  wallet-proof presentation session expires after 15 minutes and is cleared when
+  the user reopens the gate or changes the connected wallet/network.
+- This is **not server-based authentication or access control**. All current
+  escrow reads are public, and the gate deliberately allows guests. Backend
+  account/session management, passkeys and cross-device identities require a
+  separately reviewed design. The wallet and Soroban contract—not the gate—are
+  the authorities for all money movement.

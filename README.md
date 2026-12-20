@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/public/wallpapers/01-agent-economy.jpg" width="100%" alt="AgentEscrow — graphite and copper agents converge at a luminous agreement nexus.">
+  <img src="apps/web/public/agentgate/agent-core.webp" width="100%" alt="AgentEscrow — a graphite and copper robotic agent holding a luminous cryptographic commitment.">
 </p>
 
 <h1 align="center">AgentEscrow</h1>
@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#release-status">Release status</a> ·
+  <a href="#agentgate--gesture-controlled-session-entry">AgentGate</a> ·
   <a href="#proof-to-pay--try-it-now">Proof-to-Pay</a> ·
   <a href="#live-testnet-execution">Live Execution</a> ·
   <a href="#why-agentescrow">Why</a> ·
@@ -37,11 +38,13 @@
 | Soroban escrow · funding, hash-based settlement and deadline refund | Eight previously recorded transactions plus four confirmed lifecycle smoke-test transactions; [independent evidence](#live-evidence) |
 | Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
 | Desktop wallet gateway · network-switch recovery, activation links, fee preview, funding and transaction receipt | Real desktop wallet funding confirmed on Stellar Testnet December 20, 2026; latest safety improvements merged |
+| AgentGate · cinematic entry, optional camera gesture navigation, local wallet ownership verification | Implemented in the latest source; wallet verification uses a fresh SEP-53 signed message and has no transaction or fee. Real-device camera and wallet approval require manual verification. |
+| Command center · artifact file import, direct task navigation, evidence search | Implemented in the latest source; 12 recorded Testnet transactions searchable by hash, ledger and event |
 | Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Merged in [PR #10](https://github.com/Manu577228/AgentEscrow/pull/10); real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
 | Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
-| Developer verification | 14 contract tests, 20 SDK tests, 26 web wallet/funding/lifecycle tests passed in recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
-| Release deployment | Latest feature code merged into `main`; production promotion pending the Vercel deployment quota reset. See [deployment checklist](#release-deployment-checklist). |
+| Developer verification | 14 contract tests, 20 SDK tests, 34 web wallet/funding/lifecycle/AgentGate tests passed in local recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
+| Release deployment | Core lifecycle code merged into `main`; AgentGate and command center source release prepared for GitHub; production promotion pending the Vercel deployment quota reset. See [deployment checklist](#release-deployment-checklist). |
 
 > [!NOTE]
 > **Release snapshot · December 20, 2026 (IST).** The five project-specific JPEG wallpapers and native wallet handoff from [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4) were deployed in [`5fcda09`](https://github.com/Manu577228/AgentEscrow/commit/5fcda09030677287a968037c1eba0a23eaa3e834). The latest core Testnet lifecycle release is merged in [`0eb5d49`](https://github.com/Manu577228/AgentEscrow/commit/0eb5d49d82e6ab1d42d5956dd9e43e9ac04fae0c). The last verified production deployment was [`61b6401`](https://github.com/Manu577228/AgentEscrow/commit/61b6401d32024b5322892fabedccbd125c69cbd1); the public URL does not yet demonstrate every latest feature. The production WalletConnect project ID is configured, so visitors do not need their own. Deployment verification is deferred until the quota resets; real mobile wallet funding and browser proof/refund signatures still require device confirmation.
@@ -50,16 +53,42 @@ Browser execution remains experimental and Testnet-only. Desktop funding has bee
 
 ---
 
+## AgentGate — gesture-controlled session entry
+
+<p align="center"><img src="docs/assets/agentgate-preview.webp" width="100%" alt="Actual AgentGate desktop entry interface with the original robot artwork, camera disabled, gesture activation and keyboard/guest options."></p>
+
+An optional entry experience appears on the first visit to the homepage in a browser tab. Direct links to the proof lab, execution and evidence remain accessible. Select **AgentGate** in the header to reopen the portal. The cinematic robot is original project artwork, not a biometric scanner or a remote agent service.
+
+1. Select **Enable gesture control** and grant camera permission. The app loads the pinned MediaPipe Gesture Recognizer (its WASM runtime is served from the application origin and the model's SHA-256 is checked before use). Only model assets are downloaded; webcam frames are processed locally, with no recording, upload or audio capture.
+2. Hold an open palm until the gate wakes. Choose wallet verification or guest access using the camera or the accessible buttons. A separate camera toggle, keyboard/mouse alternative, Escape/guest route, and reduced-motion styling are provided.
+3. For verified access, connect a supported **desktop Testnet wallet** and approve a fresh SEP-53 message containing the site origin, wallet public address, random nonce and short expiry. The browser verifies the Ed25519 signature against the connected account and checks the wallet network again. No transaction is constructed or submitted, no fee is charged, and no private key is requested.
+4. The verified local session lasts at most 15 minutes in memory. Reopening the gate, expiry, a detected wallet account/network switch, or a page reload clears the identity. Guests can explore the proof lab, and mobile visitors can use guest access and connect Varial through Live Execution.
+
+| Gesture | Intent |
+| :--- | :--- |
+| Open palm held | Wake the agent and show access options |
+| Move open palm left/right | Select the wallet or guest option after activation |
+| Pinch | Request the selected option (wallet approval still required) |
+| Thumbs up held | Request wallet message verification |
+| Closed fist held | Stop camera and reset the entry screen |
+
+Recognition uses real hand landmarks and confidence/hold-time checks, not fabricated scan results. A stable gesture is recognized once until released; keyboard controls are always available. Closing the portal, switching tabs, or stopping the camera releases the media tracks. The signed message is never stored or transmitted by AgentEscrow. Model availability and physical gesture accuracy vary by camera/browser.
+
+> [!IMPORTANT]
+> AgentGate verifies wallet ownership for a **local, per-tab presentation session**, not an authenticated server account or private-data access control. Gestures are interface inputs, not authentication or payment authorization. Passkeys, persistent multi-device user accounts and mobile wallet challenge signing are not implemented. Real escrow transfers still require the dedicated wallet transaction approval, contract authorization and Testnet simulation described below. Guest access is intentional; do not use the gate to protect sensitive information.
+
+---
+
 ## Proof-to-Pay / Try it now
 
 <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> **[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
 
-The interface uses AgentEscrow's copper, charcoal and warm ivory identity, self-hosted Space Grotesk and Manrope typography, consistent geometric line icons, and a dedicated cryptographic workspace rather than a conventional crypto dashboard. Sticky navigation and the mobile-friendly execution switch keep the proof, ledger and wallet tools accessible. Five original cinematic scenes visualize the agent economy, immutable commitment, escrow custody, exact-byte proof and settlement. A synchronized animated SVG agent network illustrates the selected phase, while a 256-cell bit map reflects the actual locally computed SHA-256 digest. Animation respects reduced-motion preferences and can be paused. The JPEG wallpapers are upscaled to 3840×2160 for desktop, with optimized 1440×810 versions for mobile.
+The interface uses AgentEscrow's copper, charcoal and warm ivory identity, self-hosted Space Grotesk and Manrope typography, a photorealistic robot hero, consistent geometric line icons, and a dedicated cryptographic command center rather than a conventional crypto dashboard. The stable hero title and task shortcuts route users directly to preparation, funding and lifecycle recovery. Five original cinematic scenes visualize the agent economy, immutable commitment, escrow custody, exact-byte proof and settlement. A synchronized animated SVG agent network illustrates the selected phase, while a 256-cell bit map reflects the actual locally computed SHA-256 digest. Animation respects reduced-motion preferences and can be paused. The hero uses optimized WebP artwork; the remaining JPEG wallpapers are upscaled to 3840×2160 for desktop, with optimized 1440×810 versions for mobile.
 
-1. Paste the exact public artifact text into the input, or select **Use sample** to load `abc`.
+1. Paste the exact public artifact text into the input, select **Import file** for valid UTF-8 text up to 64 KiB, or select **Use sample** to load `abc`. Imported BOM and CRLF bytes are preserved until the user edits the text.
 2. Select **Generate commitment** to compute SHA-256 using the browser's Web Crypto API.
 3. Copy the 64-character hexadecimal hash.
-4. Switch to **VERIFY**, paste the expected hash and the original artifact, then select **Verify exact bytes**. The result is MATCH or MISMATCH.
+4. Switch to **VERIFY**, paste the expected hash and the original artifact, or select **Verify this hash** to use the generated digest, then select **Verify exact bytes**. The result is MATCH or MISMATCH. A mismatched comparison cannot be reused as an execution commitment unless you create or verify the correct digest.
 5. Change one character and verify again to observe a mismatch.
 6. Inspect the recorded funding, settlement and refund transactions in StellarExpert.
 
@@ -204,6 +233,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 - Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
 - No wallet connection or Ollama installation is needed to **inspect** the public evidence.
 - The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Optional wallet-connected funding, exact-byte worker settlement, and expiry recovery are implemented in the latest repository; mobile pairing requires the configured WalletConnect project ID.
+- The latest evidence panel contains all 12 recorded successful transactions (initial contract deployment and lifecycle, Ollama settlement, and final test lifecycle) and supports searching by transaction hash, ledger or event name, with funding/settlement/refund filters. These are recorded receipts, not a live event feed.
 
 ### <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> On-chain verification record
 
@@ -344,7 +374,8 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
 | JavaScript SDK tests | **20 / 20 passed** (recorded) |
-| Web wallet, funding, lifecycle tests | **26 / 26 passed** (12 wallet policy/handoff tests, 5 funding/recovery tests, 9 lifecycle/signature tests) |
+| Web wallet, funding, lifecycle and AgentGate tests | **34 / 34 passed** in local recorded test runs (12 wallet policy/handoff, 5 funding/recovery, 9 lifecycle/signature, 8 AgentGate gesture/session and exact file import tests) |
+| AgentGate and command center browser checks | **Passed** at 1440, 390 and 320 CSS pixels: no horizontal overflow, camera permission-denial fallback, mock wallet message verification with zero transaction-sign requests, guest session reset, exact-byte file import, hash mismatch protection, and receipt filtering. Real-device gesture accuracy and extension approval remain to be confirmed. |
 | Browser responsive lifecycle checks | Automated mock-wallet/read-only checks at 1440, 390 and 320 CSS pixels: lookup, role switch, proof eligibility, deadline refund eligibility, no unsigned submission and no horizontal overflow |
 | GitHub Actions | [PR #10 CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584129927) and [merged main CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed (contract, web, SDK, API; web lint, typecheck, wallet tests and production build) |
 | Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
@@ -373,6 +404,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 - **AI worker:** Ollama · `llama3.2:3b`
 - **Frontend:** Next.js · React · TypeScript · CSS
 - **Wallets:** Freighter / Varial extension · WalletConnect Sign Client · native app handoff · QR fallback
+- **AgentGate:** [MediaPipe Tasks Vision](https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer) (Apache-2.0, pinned WebAssembly runtime, integrity-checked gesture model) · browser camera APIs · Stellar SEP-53 signed messages · in-memory wallet session
 - **Backend:** Python · FastAPI
 - **Deployment:** Vercel
 - **Testing:** Rust contract tests · Node.js test runner · Python API checks
@@ -439,6 +471,11 @@ npm run testnet:ai-settle
 | Path | Purpose |
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
+| [apps/web/app/AgentGate.tsx](apps/web/app/AgentGate.tsx) | Optional cinematic entry portal, wallet verification and gesture controls |
+| [apps/web/app/useGestureCamera.ts](apps/web/app/useGestureCamera.ts) | Local camera lifecycle, model integrity and hand landmark visualization |
+| [apps/web/app/gesture-intent.ts](apps/web/app/gesture-intent.ts) | Confidence, stable-pose, swipe, pinch and intentional action detection |
+| [apps/web/app/agentgate-session.ts](apps/web/app/agentgate-session.ts) | Fresh, expiring origin-bound SEP-53 message challenge and local signature verification |
+| [apps/web/app/artifact-import.ts](apps/web/app/artifact-import.ts) | Exact UTF-8 file import with byte-preservation checks |
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |
 | [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Testnet funding gateway, account activation, fee preview and recoverable transaction receipts |
 | [apps/web/app/execution-wallet.ts](apps/web/app/execution-wallet.ts) | Testnet-only desktop and WalletConnect signer adapters |
@@ -451,6 +488,7 @@ npm run testnet:ai-settle
 | [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five original cinematic wallpapers · 4K upscaled JPEGs and lightweight mobile variants |
 | [apps/web/public/fonts/](apps/web/public/fonts/) | Self-hosted Space Grotesk and Manrope · SIL Open Font License |
 | [apps/web/app/SiteIcon.tsx](apps/web/app/SiteIcon.tsx) | Consistent interface icon system |
+| [apps/web/public/agentgate/](apps/web/public/agentgate/) | Original optimized robot hero; runtime WASM is copied from the installed pinned npm package before development/build |
 | [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
 | [contracts/escrow/](contracts/escrow/) | Soroban contract and native tests |
 | [packages/sdk/](packages/sdk/) | SDK, artifact preparation, Testnet runners and tests |
@@ -470,10 +508,11 @@ npm run testnet:ai-settle
 
 **Pending production promotion; source and CI are complete for the core Testnet demo.** On December 20, 2026, the Vercel deployment quota prevented promotion of the latest merged release. Leave the existing production deployment intact; resume after the quota resets (planned for December 21, subject to reset timing).
 
-- [ ] Confirm the latest `main` commit and successful GitHub quality checks.
+- [ ] Confirm the latest `main` commit and successful GitHub quality checks, including the AgentGate and command center release.
 - [ ] Deploy the latest `main` to the existing Vercel web project after quota reset, keeping the current API configuration and the configured WalletConnect project ID/origin allowlist. Do not change plans or expose secrets just to deploy.
 - [ ] Confirm Vercel reports the deployment ready and verify its Git commit matches the source release before updating the production status above.
 - [ ] Test the public commitment lab, scene motion and reduced-motion behavior, responsive menus, live RPC telemetry, and receipt lookup at desktop/mobile sizes.
+- [ ] Test AgentGate on a real camera/device: permission denial, wake, swipe/pinch, thumbs-up, stop, guest fallback, and actual desktop signed-message ownership verification. Confirm no camera data or transaction signature is sent by AgentGate.
 - [ ] With fresh Testnet-only accounts, confirm desktop funding, worker proof settlement and a separate expired client refund using actual wallet approval. Check the receipt and explorer for each transaction.
 - [ ] Verify mobile QR and same-device handoff, session approval and signature flow with Varial on a real device.
 - [ ] Record successful verification and any outstanding limitations; do not claim Mainnet readiness or a security audit.
@@ -488,6 +527,7 @@ npm run testnet:ai-settle
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
 - Browser wallet execution remains experimental. Desktop funding was verified on-chain; WalletConnect pairing generation is verified, and the latest lifecycle logic has real programmatically signed Testnet settlement/refund evidence. Actual browser proof/refund approval and real mobile signing remain to be manually verified. The browser supports standard connected Ed25519 wallets; multisig, fee-bumped envelopes and browser attested settlement are outside the current scope.
 - The AI worker runs locally and is not available as a hosted public agent service.
+- AgentGate is an optional local interaction and wallet-proof layer, not a substitute for backend authentication, passkeys, private accounts or transaction authorization. Real camera accuracy and desktop extension message approval still require manual device testing.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
 

@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import {
+  decodePublicArtifact,
+  MAX_LOCAL_ARTIFACT_BYTES,
+  MAX_ONCHAIN_ARTIFACT_BYTES,
+} from "./artifact-import";
 import DigestMatrix from "./DigestMatrix";
 import HumanSeal from "./HumanSeal";
 import LiveExecution from "./LiveExecution";
@@ -27,7 +32,13 @@ export default function ProofToPayStudio() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [copyFeedback, setCopyFeedback] = useState(false);
+  const [importedName, setImportedName] = useState("");
   const byteCount = new TextEncoder().encode(artifact).length;
+  const executionDigest = mode === "verify" && !match ? "" : digest;
+  const onchainReady =
+    !!executionDigest &&
+    byteCount > 0 &&
+    byteCount <= MAX_ONCHAIN_ARTIFACT_BYTES;
 
   function invalidate() {
     setDigest("");
@@ -42,7 +53,7 @@ export default function ProofToPayStudio() {
       const bytes = new TextEncoder().encode(artifact);
       if (!bytes.length)
         throw new Error("Enter your public deliverable first.");
-      if (bytes.length > 65536)
+      if (bytes.length > MAX_LOCAL_ARTIFACT_BYTES)
         throw new Error("Maximum artifact size is 64 KiB.");
       if (mode === "verify" && !/^[a-fA-F0-9]{64}$/.test(expected.trim()))
         throw new Error("Enter a valid 64-character SHA-256 commitment.");
@@ -71,6 +82,31 @@ export default function ProofToPayStudio() {
       setMessage("Clipboard unavailable. Select and copy the hash manually.");
     }
   }
+  async function importArtifact(file: File) {
+    setBusy(true);
+    setMessage("");
+    try {
+      if (file.size > MAX_LOCAL_ARTIFACT_BYTES)
+        throw Error("Choose a UTF-8 text file of at most 64 KiB.");
+      const value = decodePublicArtifact(
+        new Uint8Array(await file.arrayBuffer()),
+      );
+      invalidate();
+      setArtifact(value);
+      setImportedName(file.name);
+      setMessage(
+        "Imported locally with exact UTF-8 bytes preserved. No upload or transaction.",
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to read the selected file.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <section
@@ -81,25 +117,31 @@ export default function ProofToPayStudio() {
       <div className="proof-headline">
         <div className="proof-heading-block">
           <p className="eyebrow">
-            <SiteIcon name="proof" size={17} /> The payment primitive
+            <SiteIcon name="proof" size={17} /> Escrow workspace
           </p>
           <h2 id="proof-title">
-            Work.
-            <br />
-            <span>Proven.</span>
-            <br />
-            Paid.
+            Proof-to-<span>Pay.</span>
           </h2>
+          <p className="proof-workspace-caption">
+            Create a commitment, fund an agreement, then verify or recover it.
+          </p>
         </div>
         <div className="proof-intro">
-          <div className="proof-seal" aria-hidden="true">
-            <SiteIcon name="proof" size={48} />
+          <div
+            className={`workspace-readiness ${onchainReady ? "is-ready" : ""}`}
+            role="status"
+          >
+            <SiteIcon name={onchainReady ? "check" : "hash"} size={21} />
+            <span>
+              {onchainReady
+                ? "Commitment ready for Testnet"
+                : mode === "verify" && digest && !match
+                  ? "Comparison mismatch · review the artifact"
+                  : digest
+                    ? "Local digest · exceeds on-chain byte limit"
+                    : "No commitment generated"}
+            </span>
           </div>
-          <h3>Payment follows evidence.</h3>
-          <p>
-            Proof-to-Pay turns exact-byte commitments into enforceable
-            conditions. Explore the cryptography without connecting a wallet.
-          </p>
           <a
             className="text-link"
             href={`https://stellar.expert/explorer/testnet/contract/${CONTRACT}`}
@@ -110,11 +152,24 @@ export default function ProofToPayStudio() {
           </a>
         </div>
       </div>
-      <div className="proof-track">
+      <nav className="proof-track" aria-label="Agreement workflow">
         {stages.map((stage, i) => (
-          <div className="proof-track-item" key={stage.title}>
+          <a
+            href={
+              i === 0
+                ? "#proof-lab"
+                : i === 1
+                  ? "#live-execution"
+                  : "#escrow-lifecycle"
+            }
+            className={`proof-track-item ${i === 0 && digest ? "stage-complete" : ""}`}
+            key={stage.title}
+          >
             <div className="stage-icon">
-              <SiteIcon name={stage.icon} size={25} />
+              <SiteIcon
+                name={i === 0 && digest ? "check" : stage.icon}
+                size={25}
+              />
             </div>
             <div>
               <strong>{stage.title}</strong>
@@ -123,9 +178,9 @@ export default function ProofToPayStudio() {
             {i < 3 && (
               <SiteIcon className="stage-next" name="right" size={17} />
             )}
-          </div>
+          </a>
         ))}
-      </div>
+      </nav>
       <div id="proof-lab" className="proof-lab">
         <div className="proof-lab-intro">
           <p className="dark-eyebrow">
@@ -209,18 +264,41 @@ export default function ProofToPayStudio() {
           )}
           <div className="proof-input-label">
             <label htmlFor="proof-artifact">Public artifact text</label>
-            <button
-              type="button"
-              disabled={busy}
-              className="sample-button"
-              onClick={() => {
-                setArtifact("abc");
-                invalidate();
-              }}
-            >
-              Use sample <SiteIcon name="arrow" size={15} />
-            </button>
+            <div className="artifact-tools">
+              <label className="artifact-file-button">
+                <SiteIcon name="bytes" size={15} /> Import file
+                <input
+                  type="file"
+                  accept="text/*,.txt,.md,.json,.csv,.html,.css,.js,.ts,.xml,.yaml,.yml"
+                  disabled={busy}
+                  aria-label="Import public UTF-8 artifact"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) void importArtifact(file);
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                disabled={busy}
+                className="sample-button"
+                onClick={() => {
+                  setArtifact("abc");
+                  setImportedName("");
+                  invalidate();
+                }}
+              >
+                Use sample <SiteIcon name="arrow" size={15} />
+              </button>
+            </div>
           </div>
+          {importedName && (
+            <p className="artifact-origin">
+              <SiteIcon name="bytes" size={15} /> {importedName} · exact bytes
+              preserved until edited
+            </p>
+          )}
           <textarea
             id="proof-artifact"
             rows={5}
@@ -228,6 +306,7 @@ export default function ProofToPayStudio() {
             value={artifact}
             onChange={(e) => {
               setArtifact(e.target.value);
+              setImportedName("");
               invalidate();
             }}
             placeholder="Enter the exact artifact text to commit…"
@@ -243,7 +322,7 @@ export default function ProofToPayStudio() {
             disabled={
               busy ||
               !artifact.length ||
-              byteCount > 65536 ||
+              byteCount > MAX_LOCAL_ARTIFACT_BYTES ||
               (mode === "verify" && !/^[a-fA-F0-9]{64}$/.test(expected.trim()))
             }
             onClick={prepare}
@@ -261,7 +340,7 @@ export default function ProofToPayStudio() {
             </span>
             <SiteIcon name="arrow" size={20} />
           </button>
-          {byteCount > 65536 && (
+          {byteCount > MAX_LOCAL_ARTIFACT_BYTES && (
             <p className="proof-message" role="alert">
               Maximum artifact size is 64 KiB.
             </p>
@@ -280,14 +359,37 @@ export default function ProofToPayStudio() {
             {digest ? (
               <>
                 <code>{digest}</code>
-                <button
-                  type="button"
-                  className="proof-copy"
-                  onClick={copyDigest}
-                >
-                  <SiteIcon name={copyFeedback ? "check" : "copy"} size={17} />
-                  {copyFeedback ? "Copied" : "Copy hash"}
-                </button>
+                <div className="digest-actions">
+                  <button
+                    type="button"
+                    className="proof-copy"
+                    onClick={copyDigest}
+                  >
+                    <SiteIcon
+                      name={copyFeedback ? "check" : "copy"}
+                      size={17}
+                    />
+                    {copyFeedback ? "Copied" : "Copy hash"}
+                  </button>
+                  {mode === "generate" && (
+                    <button
+                      type="button"
+                      className="proof-copy"
+                      onClick={() => {
+                        setExpected(digest);
+                        setMode("verify");
+                        invalidate();
+                      }}
+                    >
+                      <SiteIcon name="compare" size={17} /> Verify this hash
+                    </button>
+                  )}
+                  {onchainReady && (
+                    <a className="proof-next" href="#live-execution">
+                      Continue to funding <SiteIcon name="arrow" size={17} />
+                    </a>
+                  )}
+                </div>
               </>
             ) : (
               <p className="proof-empty">
@@ -319,11 +421,11 @@ export default function ProofToPayStudio() {
           )}
         </div>
       </div>
+      <LiveExecution digest={executionDigest} artifact={artifact} />
       <HumanSeal
         key={mode === "verify" && match ? digest : "unverified"}
         digest={mode === "verify" && match ? digest : ""}
       />
-      <LiveExecution digest={digest} artifact={artifact} />
       <p className="proof-colophon">
         <SiteIcon name="info" size={16} /> Local hashing supports up to 64 KiB;
         on-chain proof submission is limited to 4 KiB. Local proof demonstrates
