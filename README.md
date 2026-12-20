@@ -112,6 +112,8 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 | Same-device iOS / Android browser | Varial Mobile via WalletConnect | Select **Mobile wallet → Open Varial Wallet on this phone** to attempt a native app handoff. If the handoff is unsupported, use the pairing URI with a compatible wallet or open the site on desktop and scan the QR. |
 | No wallet | Read-only mode | Keep execution disabled and use Proof-to-Pay, Proof Fracture, contract telemetry, and recorded receipts. |
 
+**Desktop network mismatch?** If your extension reports `PUBLIC` / Mainnet, open Freighter or Varial and select Testnet in the wallet's network selector or settings. Return to the site and choose **Recheck & connect**; refreshing is unnecessary and the proof lab is preserved. Only the exact Testnet network passphrase is accepted, including immediately before signing and again before submission. The site never changes the wallet's network on your behalf. If the Testnet account is unfunded, use the wallet's Testnet Friendbot feature or the [Stellar Lab faucet](https://lab.stellar.org/).
+
 **Self-hosting requirement:** configure a [Reown WalletConnect project](https://dashboard.reown.com/) with the site's origin in its allowlist, then set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` for the frontend build. Without a valid ID, mobile pairing is disabled with an explanatory status, while the desktop and read-only paths remain available. Install [Varial Mobile](https://varialwallet.com/) separately. WalletConnect pairing and signing are restricted to `stellar:testnet`; secret keys are never requested by AgentEscrow.
 
 ### <img src="docs/assets/readme-icons/file-check-2.svg" width="19" height="19" align="absmiddle" alt=""> Fund a Testnet agreement

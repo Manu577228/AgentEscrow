@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   connectDesktop,
   connectMobile,
+  DesktopNetworkMismatch,
   type ExecutionWallet,
   mobileConfigured,
   VARIAL_APP_LINK,
@@ -38,6 +39,7 @@ export default function LiveExecution({
   const [receiptStorageReady, setReceiptStorageReady] = useState(false);
   const [kind, setKind] = useState<ExecutionWallet["kind"] | null>(null);
   const [pairing, setPairing] = useState("");
+  const [networkIssue, setNetworkIssue] = useState<string | null>(null);
   const [connectingMobile, setConnectingMobile] = useState(false);
   const [signingMobile, setSigningMobile] = useState(false);
   const wallet = useRef<ExecutionWallet | null>(null);
@@ -65,9 +67,10 @@ export default function LiveExecution({
     lock.current = true;
     setBusy(true);
     setPairing("");
+    setNetworkIssue(null);
     setStatus(
       mode === "desktop"
-        ? "Connecting Freighter…"
+        ? "Checking desktop wallet and network…"
         : "Opening secure Testnet pairing…",
     );
     const controller = new AbortController();
@@ -97,7 +100,12 @@ export default function LiveExecution({
       setKind(next.kind);
       setStatus("Testnet wallet connected.");
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : "Wallet unavailable.");
+      if (e instanceof DesktopNetworkMismatch) {
+        setNetworkIssue(e.reportedNetwork);
+        setStatus("");
+      } else {
+        setStatus(e instanceof Error ? e.message : "Wallet unavailable.");
+      }
     } finally {
       connection.current = null;
       setConnectingMobile(false);
@@ -114,6 +122,7 @@ export default function LiveExecution({
     wallet.current = null;
     setClient("");
     setKind(null);
+    setNetworkIssue(null);
     try {
       if (active) await active.disconnect();
       setStatus("Wallet disconnected. Read-only lab remains available.");
@@ -320,7 +329,15 @@ export default function LiveExecution({
         "Confirmation pending. Recheck the transaction below or inspect it in StellarExpert.",
       );
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : "Funding failed.");
+      if (e instanceof DesktopNetworkMismatch) {
+        wallet.current = null;
+        setClient("");
+        setKind(null);
+        setNetworkIssue(e.reportedNetwork);
+        setStatus("");
+      } else {
+        setStatus(e instanceof Error ? e.message : "Funding failed.");
+      }
     } finally {
       setSigningMobile(false);
       lock.current = false;
@@ -485,6 +502,51 @@ export default function LiveExecution({
                   />
                 </button>
               </div>
+              {networkIssue !== null && (
+                <div className="live-network-recovery">
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="live-network-message"
+                  >
+                    <strong>
+                      <SiteIcon name="lock" size={19} /> Switch to Testnet
+                    </strong>
+                    <div className="live-network-comparison">
+                      <div>
+                        <small>Wallet network</small>
+                        <span className="live-network-current">
+                          {networkIssue}
+                        </span>
+                      </div>
+                      <SiteIcon name="arrow" size={18} />
+                      <div>
+                        <small>Required network</small>
+                        <span>Stellar Testnet</span>
+                      </div>
+                    </div>
+                    <p>
+                      Funding is blocked. This attempt did not submit a
+                      transaction.
+                    </p>
+                  </div>
+                  <ol>
+                    <li>Open your Freighter / Varial browser extension.</li>
+                    <li>
+                      In settings or the network selector, choose Testnet.
+                    </li>
+                    <li>Return here and check the connection again.</li>
+                  </ol>
+                  <button
+                    type="button"
+                    className="live-secondary"
+                    disabled={busy || !!receipt || !receiptStorageReady}
+                    onClick={() => connect("desktop")}
+                  >
+                    <SiteIcon name="refresh" size={18} /> Recheck &amp; connect
+                  </button>
+                </div>
+              )}
               {!mobileConfigured && (
                 <p className="live-wallet-note">
                   Mobile pairing is not configured on this deployment. Desktop

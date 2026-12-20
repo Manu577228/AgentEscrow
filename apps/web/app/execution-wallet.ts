@@ -23,8 +23,35 @@ export type ExecutionWallet = {
   disconnect: () => Promise<void>;
 };
 
-export async function connectDesktop(): Promise<ExecutionWallet> {
-  const f = await import("@stellar/freighter-api");
+// Keep the passphrase check authoritative: display names can vary by wallet.
+export class DesktopNetworkMismatch extends Error {
+  readonly reportedNetwork: string;
+
+  constructor(network: unknown, passphrase: unknown) {
+    super("Switch your desktop wallet to Stellar Testnet, then reconnect.");
+    this.name = "DesktopNetworkMismatch";
+    this.reportedNetwork =
+      passphrase === "Public Global Stellar Network ; September 2015"
+        ? "Mainnet (PUBLIC)"
+        : typeof network === "string" && network.trim()
+          ? network.trim().slice(0, 80)
+          : "Unknown network";
+  }
+}
+
+type DesktopApi = Pick<
+  typeof import("@stellar/freighter-api"),
+  | "isConnected"
+  | "requestAccess"
+  | "getNetworkDetails"
+  | "getAddress"
+  | "signTransaction"
+>;
+
+export async function connectDesktop(
+  api?: DesktopApi,
+): Promise<ExecutionWallet> {
+  const f = api ?? (await import("@stellar/freighter-api"));
   const c = await f.isConnected();
   if (!c.isConnected)
     throw Error(
@@ -35,18 +62,13 @@ export async function connectDesktop(): Promise<ExecutionWallet> {
   const address = a.address;
   const validate = async () => {
     const n = await f.getNetworkDetails();
-    const current = await f.getAddress();
-    if (n.networkPassphrase !== TESTNET_PASSPHRASE) {
-      const reportedName =
-        typeof n.network === "string" ? n.network : "(not provided)";
-      const reportedPassphrase =
-        typeof n.networkPassphrase === "string"
-          ? n.networkPassphrase
-          : "(not provided)";
+    if (n.error)
       throw Error(
-        `Desktop wallet network mismatch. Wallet reports network: ${JSON.stringify(reportedName)}; passphrase: ${JSON.stringify(reportedPassphrase)}. AgentEscrow requires Stellar Testnet. No transaction was signed.`,
+        "Unable to read wallet network. Unlock your wallet and reconnect.",
       );
-    }
+    if (n.networkPassphrase !== TESTNET_PASSPHRASE)
+      throw new DesktopNetworkMismatch(n.network, n.networkPassphrase);
+    const current = await f.getAddress();
     if (current.error || current.address !== address)
       throw Error("Wallet account changed. Reconnect.");
   };
