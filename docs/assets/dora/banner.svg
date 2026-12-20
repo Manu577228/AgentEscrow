@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img"><style>
+:root{--fg:#0b0b0b;--mut:#707070;--line:#cfcfcf;--bg:#fbfbfb;--soft:#ececec}
+@media (prefers-color-scheme:dark){:root{--fg:#f4f4f4;--mut:#9b9b9b;--line:#343434;--bg:#0b0b0b;--soft:#181818}}
+text{font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--fg)}
+.mut{fill:var(--mut)}
+.fgf{fill:var(--fg)}
+.bgf{fill:var(--bg)}
+.softf{fill:var(--soft)}
+.lnf{fill:var(--line)}
+.fgs{stroke:var(--fg);fill:none}
+.lns{stroke:var(--line);fill:none}
+.s{stroke:var(--fg);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.knock{stroke:var(--bg);stroke-width:12;paint-order:stroke;stroke-linejoin:round}
+</style><defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" class="lnf"/></pattern></defs>
+<clipPath id="c"><rect width="1200" height="420" rx="18"/></clipPath>
+<rect width="1200" height="420" rx="18" class="bgf"/>
+<rect width="1200" height="420" fill="url(#dots)"/>
+<g clip-path="url(#c)">
+  <text x="0" y="34" font-size="11" class="mut" opacity=".45" textLength="2844.6" lengthAdjust="spacingAndGlyphs">5feceb66 6b86b273 d4735e3a 4e074085 4b227777 ef2d127d e7f6c011 7902699b 2c624232 19581e27 4a44dc15 4fc82b26 6b51d431 3fdba35f 8527a891 e629fa65 b17ef6d1 4523540f 4ec9599f 9400f1b2 f5ca38f7 6f4b6612 785f3ec7 535fa30d c2356069 b7a56873 5f9c4ab0 670671cd 59e19706 35135aaa 624b60c5 eb1e33e8 e29c9c18 c6f3ac57 86e50149 9f14025a 76a50887 7a61b537 aea92132 0b918943 d59eced1 3d914f93 73475cb4 44cb730c 71ee45a3 811786ad 25fc0e70 31489056
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1422.3" dur="60s" repeatCount="indefinite"/></text>
+  <text x="-1422.3" y="398" font-size="11" class="mut" opacity=".45" textLength="2844.6" lengthAdjust="spacingAndGlyphs">5feceb66 6b86b273 d4735e3a 4e074085 4b227777 ef2d127d e7f6c011 7902699b 2c624232 19581e27 4a44dc15 4fc82b26 6b51d431 3fdba35f 8527a891 e629fa65 b17ef6d1 4523540f 4ec9599f 9400f1b2 f5ca38f7 6f4b6612 785f3ec7 535fa30d c2356069 b7a56873 5f9c4ab0 670671cd 59e19706 35135aaa 624b60c5 eb1e33e8 e29c9c18 c6f3ac57 86e50149 9f14025a 76a50887 7a61b537 aea92132 0b918943 d59eced1 3d914f93 73475cb4 44cb730c 71ee45a3 811786ad 25fc0e70 31489056
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="1422.3" dur="60s" repeatCount="indefinite"/></text>
+</g>
+<g transform="rotate(-14 600 215)">
+  <ellipse cx="600" cy="215" rx="520" ry="130" class="lns" stroke-dasharray="2 8"/>
+  <ellipse cx="600" cy="215" rx="390" ry="92" class="lns"/>
+  <ellipse cx="600" cy="215" rx="260" ry="54" class="lns" stroke-dasharray="1 6"/>
+  <circle r="5" class="fgf"><animateMotion dur="14s" repeatCount="indefinite" path="M80,215 a520,130 0 1,0 1040,0 a520,130 0 1,0 -1040,0"/></circle>
+  <circle r="3.5" class="fgf"><animateMotion dur="9s" repeatCount="indefinite" path="M210,215 a390,92 0 1,1 780,0 a390,92 0 1,1 -780,0"/></circle>
+  <circle r="2.5" class="fgf"><animateMotion dur="5.5s" repeatCount="indefinite" path="M340,215 a260,54 0 1,0 520,0 a260,54 0 1,0 -520,0"/></circle>
+</g>
+<text x="600" y="76" font-size="13" letter-spacing="7" text-anchor="middle" class="mut knock">STELLAR HACKS  ·  FULL ORBIT 2026</text>
+<text x="600" y="236" font-size="76" font-weight="800" letter-spacing="9" text-anchor="middle" class="knock">AGENTESCROW</text>
+<text x="600" y="292" font-size="21" letter-spacing="13" text-anchor="middle" class="knock">WORK. PROVEN. PAID.</text>
+<line x1="430" y1="312" x2="770" y2="312" class="fgs" stroke-width="1.5" stroke-dasharray="340" stroke-dashoffset="340">
+  <animate attributeName="stroke-dashoffset" values="340;0;0;-340" keyTimes="0;.4;.7;1" dur="6s" repeatCount="indefinite"/></line>
+<text x="600" y="352" font-size="12" letter-spacing="6" text-anchor="middle" class="mut knock">SOROBAN  ·  SHA-256  ·  HASHMATCH  ·  TESTNET</text>
+<g class="fgs" stroke-width="2" stroke-linecap="round">
+  <path d="M26 56V26h30"/><path d="M1174 56V26h-30"/><path d="M26 364v30h30"/><path d="M1174 364v30h-30"/>
+</g>
+<rect x=".75" y=".75" width="1198.5" height="418.5" rx="17.5" class="lns" stroke-width="1.5"/>
+</svg>

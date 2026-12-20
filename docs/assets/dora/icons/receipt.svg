@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img"><style>
+:root{--fg:#0b0b0b;--mut:#707070;--line:#cfcfcf;--bg:#fbfbfb;--soft:#ececec}
+@media (prefers-color-scheme:dark){:root{--fg:#f4f4f4;--mut:#9b9b9b;--line:#343434;--bg:#0b0b0b;--soft:#181818}}
+text{font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--fg)}
+.mut{fill:var(--mut)}
+.fgf{fill:var(--fg)}
+.bgf{fill:var(--bg)}
+.softf{fill:var(--soft)}
+.lnf{fill:var(--line)}
+.fgs{stroke:var(--fg);fill:none}
+.lns{stroke:var(--line);fill:none}
+.s{stroke:var(--fg);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.knock{stroke:var(--bg);stroke-width:12;paint-order:stroke;stroke-linejoin:round}
+</style><defs></defs><g class="s"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></g></svg>

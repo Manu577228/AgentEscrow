@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 64" width="1000" height="64" role="img"><style>
+:root{--fg:#0b0b0b;--mut:#707070;--line:#cfcfcf;--bg:#fbfbfb;--soft:#ececec}
+@media (prefers-color-scheme:dark){:root{--fg:#f4f4f4;--mut:#9b9b9b;--line:#343434;--bg:#0b0b0b;--soft:#181818}}
+text{font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--fg)}
+.mut{fill:var(--mut)}
+.fgf{fill:var(--fg)}
+.bgf{fill:var(--bg)}
+.softf{fill:var(--soft)}
+.lnf{fill:var(--line)}
+.fgs{stroke:var(--fg);fill:none}
+.lns{stroke:var(--line);fill:none}
+.s{stroke:var(--fg);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.knock{stroke:var(--bg);stroke-width:12;paint-order:stroke;stroke-linejoin:round}
+</style><defs></defs>
+<circle cx="32" cy="32" r="25" class="fgs" stroke-width="1.5"/>
+<circle cx="32" cy="32" r="25" class="fgs" stroke-width="1.5" stroke-dasharray="6 150" opacity=".0">
+</circle>
+<circle r="2.6" class="fgf"><animateMotion dur="7s" repeatCount="indefinite" path="M32,7 a25,25 0 1,1 0,50 a25,25 0 1,1 0,-50"/></circle>
+<g class="s" transform="translate(19.5 19.5) scale(1.08)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 16h5"/></g>
+<text x="78" y="39" font-size="17" font-weight="800" letter-spacing="3">§ 12</text>
+<line x1="150" y1="32" x2="800" y2="32" class="lns" stroke-width="1.2"/>
+<line x1="150" y1="32" x2="800" y2="32" class="fgs" stroke-width="1.6" stroke-dasharray="28 622">
+  <animate attributeName="stroke-dashoffset" from="0" to="-650" dur="5s" repeatCount="indefinite"/></line>
+<text x="994" y="37" font-size="12" letter-spacing="5" text-anchor="end" class="mut">// RUN</text>
+</svg>
