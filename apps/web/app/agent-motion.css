@@ -104,10 +104,6 @@
 .circuit-stage-4 .circuit-footer svg {
   color: #84e9bc;
 }
-.circuit-orbit,
-.circuit-orbit-inner {
-  transform-origin: 260px 161px;
-}
 .circuit-hover,
 .circuit-eyes,
 .circuit-heart,
@@ -129,12 +125,6 @@
 }
 .circuit-playing .circuit-heart {
   animation: agent-heartbeat 2.3s ease-in-out infinite;
-}
-.circuit-playing .circuit-orbit {
-  animation: circuit-turn 32s linear infinite;
-}
-.circuit-playing .circuit-orbit-inner {
-  animation: circuit-turn 20s linear infinite reverse;
 }
 .circuit-playing .circuit-signal {
   animation: circuit-travel 2.1s linear infinite;
@@ -172,11 +162,6 @@
   }
   50% {
     opacity: 1;
-  }
-}
-@keyframes circuit-turn {
-  to {
-    transform: rotate(360deg);
   }
 }
 @keyframes circuit-travel {
@@ -315,28 +300,12 @@
   display: grid;
   place-items: center;
   border: 1px solid #ffc28a9c;
-  border-radius: 50%;
+  border-radius: 12px;
   color: #ffba85;
   background: #100e0c99;
   box-shadow:
     0 0 34px #f9773d3b,
     inset 0 0 20px #f9773d24;
-}
-.custody-focus::before,
-.custody-focus::after {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 1px dashed #ffba8578;
-}
-.custody-focus::after {
-  inset: 8px;
-  border: 1px solid #ffba8547;
-}
-.custody-focus.is-submitting::before {
-  animation: circuit-turn 9s linear infinite;
-  transform-origin: center;
 }
 .custody-focus.is-confirmed {
   color: #84e9bc;
@@ -345,11 +314,6 @@
 .custody-focus.is-failed {
   color: #ffa4a1;
   border-color: #ffa4a1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .custody-focus::before {
-    animation: none;
-  }
 }
 
 .nav-compact {

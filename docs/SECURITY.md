@@ -38,17 +38,15 @@ review is required before use with real funds.
 - Camera access is explicitly opt-in, silent and local. MediaPipe WASM is served
   from the installed, pinned package; the downloaded model is integrity-checked.
   Camera video and landmarks are not uploaded or recorded. Ghost Hand draws
-  only hand landmarks by default; the camera can still capture the full frame
+  only landmark-derived particles by default; the camera can still capture the full frame
   locally. Showing raw video requires a separate optional preview control. Stop,
   close, mode switch or hide releases the media tracks.
-- Microphone access is explicitly opt-in. On-device voice requires browser
-  support and `processLocally`; no automatic fallback to a speech service.
-  The separate browser-service option discloses potential remote audio
-  processing before the user starts it. AgentEscrow does not persist audio
-  or arbitrary transcripts. It accepts only exact prefixed final commands.
-  Recognition is bounded to 90 seconds; stop, close, hide, mode switch,
-  wallet verification or timeout aborts it. No automatic restart.
-- Hand gestures and voice commands navigate the entry interface only. They
+- Voice and microphone functionality have been removed. Manual entry does not
+  request camera or microphone access.
+- The particle field is visual feedback only, contains no raw video pixels, and
+  clears on missing landmarks, a stalled camera, or stop. Particle animation
+  does not influence gesture decisions.
+- Hand gestures navigate the entry interface only. They
   never authenticate a person or approve a transaction. A guest path is
   always available.
 - A standard desktop Ed25519 wallet signs a fresh SEP-53 message bound to the

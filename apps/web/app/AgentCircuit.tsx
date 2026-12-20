@@ -15,22 +15,11 @@ function Robot({ x, variant }: { x: number; variant: "client" | "worker" }) {
       className={`circuit-robot circuit-robot-${variant}`}
     >
       <g className="circuit-hover">
-        <ellipse
-          cx="0"
-          cy="127"
-          rx="56"
-          ry="11"
-          fill="none"
+        <path
+          d="M-56 127H56M-38 133H38"
           stroke="currentColor"
           strokeOpacity=".32"
-        />
-        <ellipse
-          cx="0"
-          cy="127"
-          rx="37"
-          ry="7"
-          fill="currentColor"
-          fillOpacity=".08"
+          fill="none"
         />
         <path
           d="M-27 34 -43 51 -42 92 -20 111H20L42 92 43 51 27 34Z"
@@ -131,10 +120,11 @@ export default function AgentCircuit({
             <stop offset=".48" stopColor="#16191c" />
             <stop offset="1" stopColor="#29221e" />
           </linearGradient>
-          <radialGradient id="circuit-aura">
-            <stop stopColor="#f9773d" stopOpacity=".22" />
+          <linearGradient id="circuit-aura" x1="0" y1="0" x2="1" y2="0">
+            <stop stopColor="#f9773d" stopOpacity="0" />
+            <stop offset=".5" stopColor="#f9773d" stopOpacity=".10" />
             <stop offset="1" stopColor="#f9773d" stopOpacity="0" />
-          </radialGradient>
+          </linearGradient>
           <pattern
             id="circuit-grid"
             width="26"
@@ -150,31 +140,23 @@ export default function AgentCircuit({
           </pattern>
         </defs>
         <rect width="520" height="330" fill="url(#circuit-grid)" />
-        <circle cx="260" cy="161" r="145" fill="url(#circuit-aura)" />
+        <rect
+          x="124"
+          y="52"
+          width="272"
+          height="218"
+          fill="url(#circuit-aura)"
+        />
         <path
           d="M24 44H64V18m392 26h40V18M24 286h40v26m392-26h40v26"
           stroke="#d5ab85"
           strokeOpacity=".4"
           fill="none"
         />
-        <g
-          className="circuit-orbit"
-          fill="none"
+        <path
+          d="M194 88h-18v34m150-34h18v34M176 200v34h18m150-34v34h-18"
           stroke="#ffc79b"
-          strokeOpacity=".26"
-        >
-          <circle cx="260" cy="161" r="100" strokeDasharray="1 8" />
-          <circle cx="260" cy="161" r="84" strokeDasharray="28 10 4 14" />
-          <path d="M260 61v-17m100 117h17m-117 100v17M160 161h-17" />
-        </g>
-        <circle
-          className="circuit-orbit-inner"
-          cx="260"
-          cy="161"
-          r="68"
-          stroke="#f9773d"
-          strokeOpacity=".7"
-          strokeDasharray="1 5"
+          strokeOpacity=".32"
           fill="none"
         />
         <path
@@ -229,10 +211,12 @@ export default function AgentCircuit({
             stroke="#ffba85"
             strokeDasharray="3 5"
           />
-          <circle
-            cx="0"
-            cy="0"
-            r="27"
+          <rect
+            x="-24"
+            y="-24"
+            width="48"
+            height="48"
+            rx="5"
             fill="#101214"
             stroke="#ffba85"
             strokeOpacity=".85"

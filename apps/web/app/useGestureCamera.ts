@@ -1,9 +1,6 @@
 "use client";
 
-import type {
-  GestureRecognizer,
-  NormalizedLandmark,
-} from "@mediapipe/tasks-vision";
+import type { GestureRecognizer } from "@mediapipe/tasks-vision";
 import { useEffect, useRef, useState } from "react";
 import {
   classifyHand,
@@ -12,42 +9,22 @@ import {
   type HandPose,
 } from "./gesture-intent";
 
+import { HandParticleField, paintHandParticles } from "./hand-particles";
+
 const MODEL_URL =
   "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
 const MODEL_SHA256 =
   "97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482";
-const CONNECTIONS = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [3, 4],
-  [0, 5],
-  [5, 6],
-  [6, 7],
-  [7, 8],
-  [5, 9],
-  [9, 10],
-  [10, 11],
-  [11, 12],
-  [9, 13],
-  [13, 14],
-  [14, 15],
-  [15, 16],
-  [13, 17],
-  [17, 18],
-  [18, 19],
-  [19, 20],
-  [0, 17],
-];
-
 export function useGestureCamera({
   active,
   awake,
+  motionPaused,
   onAction,
   onStop,
 }: {
   active: boolean;
   awake: boolean;
+  motionPaused: boolean;
   onAction: (action: GestureAction) => void;
   onStop: () => void;
 }) {
@@ -56,6 +33,7 @@ export function useGestureCamera({
   const callback = useRef(onAction);
   const stopCallback = useRef(onStop);
   const awakeRef = useRef(awake);
+  const motionPausedRef = useRef(motionPaused);
   const [phase, setPhase] = useState<"off" | "loading" | "ready" | "error">(
     "off",
   );
@@ -68,7 +46,8 @@ export function useGestureCamera({
     callback.current = onAction;
     stopCallback.current = onStop;
     awakeRef.current = awake;
-  }, [onAction, onStop, awake]);
+    motionPausedRef.current = motionPaused;
+  }, [onAction, onStop, awake, motionPaused]);
 
   useEffect(() => {
     if (!active) {
@@ -85,6 +64,10 @@ export function useGestureCamera({
     let frame = 0;
     const abort = new AbortController();
     const intent = new GestureIntent();
+    const particles = new HandParticleField();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastPaint = 0;
+    let lastAnimate = true;
     let last = 0;
     let lastVideoTime = -1;
     let lastPose: HandPose = "none";
@@ -98,6 +81,7 @@ export function useGestureCamera({
       abort.abort();
       clearTimeout(loadTimeout);
       cancelAnimationFrame(frame);
+      particles.clear();
       stream?.getTracks().forEach((track) => {
         track.stop();
       });
@@ -107,66 +91,28 @@ export function useGestureCamera({
       if (context)
         context.clearRect(0, 0, context.canvas.width, context.canvas.height);
     }
-    function draw(points: NormalizedLandmark[] | undefined) {
+    function paint(time: number, animate: boolean) {
       const c = canvas.current;
       const v = video.current;
-      if (!c || !v?.videoWidth) return;
-      if (c.width !== v.videoWidth) c.width = v.videoWidth;
-      if (c.height !== v.videoHeight) c.height = v.videoHeight;
+      if (!c || !v?.videoWidth || !v.videoHeight) return;
+      // Preserve the camera aspect ratio. The bounded backing buffer keeps the
+      // field crisp in the large viewport without allocating video-sized frames
+      // at very high device pixel ratios.
+      const width = Math.min(960, Math.round(v.videoWidth * 1.5));
+      const height = Math.round((width * v.videoHeight) / v.videoWidth);
+      if (c.width !== width) c.width = width;
+      if (c.height !== height) c.height = height;
       const ctx = c.getContext("2d");
       if (!ctx) return;
-      ctx.clearRect(0, 0, c.width, c.height);
-      if (
-        points?.length !== 21 ||
-        points.some(
-          (point) => !Number.isFinite(point.x) || !Number.isFinite(point.y),
-        )
-      )
-        return;
-      // Render ONLY geometric hand landmarks; never draw a camera frame to
-      // this canvas. The same canvas works over an optional live preview.
-      const palm = [0, 5, 9, 13, 17];
-      ctx.beginPath();
-      palm.forEach((index, i) => {
-        const p = points[index];
-        if (i === 0) ctx.moveTo(p.x * c.width, p.y * c.height);
-        else ctx.lineTo(p.x * c.width, p.y * c.height);
-      });
-      ctx.closePath();
-      ctx.fillStyle = "#6af3d41b";
-      ctx.fill();
-      ctx.strokeStyle = "#6af3d4";
-      ctx.fillStyle = "#d3fff1";
-      ctx.lineWidth = Math.max(2.2, c.width * 0.006);
-      ctx.lineCap = "round";
-      ctx.shadowColor = "#57f9d0";
-      ctx.shadowBlur = 9;
-      for (const [a, b] of CONNECTIONS) {
-        const pa = points[a],
-          pb = points[b];
-        if (!pa || !pb) continue;
-        ctx.beginPath();
-        ctx.moveTo(pa.x * c.width, pa.y * c.height);
-        ctx.lineTo(pb.x * c.width, pb.y * c.height);
-        ctx.stroke();
-      }
-      for (const p of points) {
-        ctx.beginPath();
-        ctx.arc(
-          p.x * c.width,
-          p.y * c.height,
-          Math.max(3, c.width * 0.007),
-          0,
-          Math.PI * 2,
-        );
-        ctx.fill();
-      }
-      ctx.shadowBlur = 0;
+      particles.step(time, animate);
+      paintHandParticles(ctx, particles, animate);
+      lastPaint = time;
     }
     function tick(time: number) {
       if (disposed) return;
       const v = video.current;
       try {
+        let updated = false;
         if (
           v &&
           recognizer &&
@@ -177,16 +123,21 @@ export function useGestureCamera({
           last = time;
           lastVideoTime = v.currentTime;
           const r = recognizer.recognizeForVideo(v, time);
-          const detected =
+          const landmarksDetected =
             r.landmarks.length === 1 && r.landmarks[0].length === 21;
-          const sample = detected
+          let sample = landmarksDetected
             ? classifyHand(
                 r.landmarks[0],
                 r.gestures[0]?.[0]?.categoryName ?? "None",
                 r.gestures[0]?.[0]?.score ?? 0,
               )
             : classifyHand(undefined, "None", 0);
-          draw(detected ? r.landmarks[0] : undefined);
+          const detected = particles.setHand(
+            landmarksDetected ? r.landmarks[0] : undefined,
+            sample.pose,
+          );
+          if (!detected) sample = classifyHand(undefined, "None", 0);
+          updated = true;
           if (detected !== lastHandVisible) {
             lastHandVisible = detected;
             setHandVisible(detected);
@@ -207,6 +158,30 @@ export function useGestureCamera({
           }
           if (action) callback.current(action);
         }
+        // A paused/stalled camera must not leave a fake live hand on screen.
+        if (!updated && last > 0 && time - last > 1200 && lastHandVisible) {
+          particles.clear();
+          intent.reset();
+          lastHandVisible = false;
+          lastPose = "none";
+          lastProgress = 0;
+          lastNeedsRelease = false;
+          setHandVisible(false);
+          setPose("none");
+          setProgress(0);
+          setNeedsRelease(false);
+          updated = true;
+        }
+        const animate = !motionPausedRef.current && !reducedMotion.matches;
+        if (
+          !disposed &&
+          (updated ||
+            animate !== lastAnimate ||
+            (animate && particles.active && time - lastPaint >= 32))
+        ) {
+          paint(time, animate);
+        }
+        lastAnimate = animate;
         if (!disposed) frame = requestAnimationFrame(tick);
       } catch {
         release();

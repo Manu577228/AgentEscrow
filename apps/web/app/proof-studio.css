@@ -552,14 +552,14 @@
   font: 10px / 1.5 var(--mono);
   color: #c2a58d;
 }
-.fracture-ring {
+.fracture-bitfield {
   display: grid;
   justify-items: center;
   min-width: 0;
   margin: 10px auto 0;
   width: 100%;
 }
-.fracture-ring svg {
+.fracture-bitfield svg {
   display: block;
   max-width: 224px;
   width: 100%;
@@ -567,12 +567,12 @@
   margin: 0 auto;
   filter: drop-shadow(0 0 12px #f9773d30);
 }
-.fracture-ring svg > path {
+.fracture-bitfield svg > rect {
   transition:
     opacity 0.5s,
     stroke 0.5s;
 }
-.fracture-ring code {
+.fracture-bitfield code {
   display: block;
   color: #d7c7b9;
   text-align: center;
@@ -581,6 +581,19 @@
   overflow-wrap: anywhere;
   word-break: break-all;
   margin: 10px 0 14px;
+}
+.fracture-bit-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d0dcd1;
+  font-size: 10px;
+  margin: 0 0 9px;
+}
+.fracture-bit-legend i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #6af3d4;
 }
 .fracture-sample {
   display: block;
@@ -1288,7 +1301,7 @@
     display: block;
     font-size: 9px;
   }
-  .fracture-ring code,
+  .fracture-bitfield code,
   .fracture-sample {
     font-size: 10px;
     line-height: 1.45;
