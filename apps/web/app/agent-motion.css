@@ -351,3 +351,28 @@
     animation: none;
   }
 }
+
+.nav-compact {
+  display: none;
+}
+.matrix-grid rect {
+  transition: fill 0.35s ease;
+}
+@media (max-width: 720px) {
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .main-nav a {
+    justify-content: center;
+    padding: 10px 3px;
+    font-size: 11px;
+  }
+  .nav-full {
+    display: none;
+  }
+  .nav-compact {
+    display: inline;
+  }
+}

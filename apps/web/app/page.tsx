@@ -70,11 +70,11 @@ const scenes = [
   },
 ];
 const nav = [
-  ["Proof-to-Pay", "#proof-to-pay"],
-  ["Execute", "#live-execution"],
-  ["Network", "#network"],
-  ["Transactions", "#evidence"],
-  ["AI Settlement", "#ai-settlement-heading"],
+  ["Proof-to-Pay", "#proof-to-pay", "Proof"],
+  ["Execute", "#live-execution", "Execute"],
+  ["Network", "#network", "Network"],
+  ["Transactions", "#evidence", "Receipts"],
+  ["AI Settlement", "#ai-settlement-heading", "AI"],
 ];
 
 export default function Home() {
@@ -192,9 +192,16 @@ export default function Home() {
           </span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
-          {nav.map(([label, href]) => (
-            <a key={href} href={href}>
-              {label}
+          {nav.map(([label, href, compact]) => (
+            <a
+              key={href}
+              href={href}
+              aria-label={
+                label === "Transactions" ? "Transactions and receipts" : label
+              }
+            >
+              <span className="nav-full">{label}</span>
+              <span className="nav-compact">{compact}</span>
             </a>
           ))}
         </nav>
