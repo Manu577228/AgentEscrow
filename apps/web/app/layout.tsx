@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./proof-studio.css";
 import "./agent-motion.css";
+import "./agentgate.css";
+import "./command-center.css";
 export const metadata: Metadata = {
   title: "AgentEscrow · Proof-to-Pay on Stellar",
   description:

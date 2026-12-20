@@ -24,6 +24,7 @@ out/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+apps/web/public/agentgate/wasm/
 # Rust and generated artifacts
 target/
 *.wasm

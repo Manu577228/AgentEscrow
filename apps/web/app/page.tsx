@@ -1,10 +1,11 @@
 "use client";
 
-import { Activity01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import AgentCircuit from "./AgentCircuit";
+import AgentGate from "./AgentGate";
+import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
+import lifecycleEvidence from "./lifecycle-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
 import evidence from "./testnet-evidence.json";
@@ -72,14 +73,99 @@ const scenes = [
   },
 ];
 const nav = [
-  ["Proof-to-Pay", "#proof-to-pay", "Proof"],
-  ["Execute", "#live-execution", "Execute"],
+  ["Proof studio", "#proof-lab", "Proof"],
+  ["Fund escrow", "#live-execution", "Fund"],
+  ["Manage escrow", "#escrow-lifecycle", "Manage"],
   ["Network", "#network", "Network"],
   ["Transactions", "#evidence", "Receipts"],
-  ["AI Settlement", "#ai-settlement-heading", "AI"],
 ];
+const recordedTransactions: Transaction[] = [
+  ...evidence.transactions,
+  ...aiEvidence.transactions,
+  ...lifecycleEvidence.transactions,
+].sort((a, b) => b.ledger - a.ledger);
 
 export default function Home() {
+  const [gateOpen, setGateOpen] = useState(false);
+  const [gateSession, setGateSession] = useState<GateSession | null>(null);
+  const [sessionExpired, setSessionExpired] = useState(false);
+  useEffect(() => {
+    // Deep links and repeat navigation in a guest tab remain uninterrupted.
+    try {
+      if (
+        !location.hash &&
+        sessionStorage.getItem("agentescrow-guest-tab") !== "yes"
+      )
+        setGateOpen(true);
+    } catch {
+      if (!location.hash) setGateOpen(true);
+    }
+  }, []);
+  const enterGuest = useCallback(() => {
+    try {
+      sessionStorage.setItem("agentescrow-guest-tab", "yes");
+    } catch {
+      /* Read-only guest mode still works. */
+    }
+    setGateSession(null);
+    setSessionExpired(false);
+    setGateOpen(false);
+  }, []);
+  const enterVerified = useCallback((session: GateSession) => {
+    try {
+      sessionStorage.removeItem("agentescrow-guest-tab");
+    } catch {
+      /* Never persist session signatures. */
+    }
+    setGateSession(session);
+    setSessionExpired(false);
+    setGateOpen(false);
+  }, []);
+  useEffect(() => {
+    if (!gateSession) return;
+    const timer = window.setTimeout(
+      () => {
+        setGateSession(null);
+        setSessionExpired(true);
+      },
+      Math.max(0, gateSession.expiresAt - Date.now()),
+    );
+    let disposed = false;
+    const checkWallet = async () => {
+      try {
+        const f = await import("@stellar/freighter-api");
+        const [a, n] = await Promise.all([
+          f.getAddress(),
+          f.getNetworkDetails(),
+        ]);
+        if (disposed) return;
+        if (
+          a.error ||
+          n.error ||
+          a.address !== gateSession.address ||
+          n.networkPassphrase !== "Test SDF Network ; September 2015"
+        ) {
+          setGateSession(null);
+          setSessionExpired(true);
+        }
+      } catch {
+        if (!disposed) {
+          setGateSession(null);
+          setSessionExpired(true);
+        }
+      }
+    };
+    const recheck = window.setInterval(() => {
+      if (!document.hidden) void checkWallet();
+    }, 30000);
+    window.addEventListener("focus", checkWallet);
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      window.clearInterval(recheck);
+      window.removeEventListener("focus", checkWallet);
+    };
+  }, [gateSession]);
   const [scene, setScene] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -98,16 +184,17 @@ export default function Home() {
     };
   }, []);
   useEffect(() => {
-    if (!autoplay || !motionAllowed || !pageVisible) return;
+    if (!autoplay || !motionAllowed || !pageVisible || gateOpen) return;
     const timer = window.setTimeout(
       () => setScene((scene + 1) % scenes.length),
-      7000,
+      11000,
     );
     return () => window.clearTimeout(timer);
-  }, [scene, autoplay, motionAllowed, pageVisible]);
-  const [activeTab, setActiveTab] = useState<"all" | "settlement" | "refund">(
-    "all",
-  );
+  }, [scene, autoplay, motionAllowed, pageVisible, gateOpen]);
+  const [activeTab, setActiveTab] = useState<
+    "all" | "funding" | "settlement" | "refund"
+  >("all");
+  const [query, setQuery] = useState("");
   const [health, setHealth] = useState<Health>("idle");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
     "idle",
@@ -167,20 +254,27 @@ export default function Home() {
     }
   }
   const selected = scenes[scene];
-  const playing = autoplay && motionAllowed;
-  const transactions = evidence.transactions.filter(
-    (tx) =>
-      activeTab === "all" ||
-      (activeTab === "refund"
-        ? /expiry|refund/i.test(tx.label)
-        : /funds committed|settles/i.test(tx.label)),
-  );
-  const date = new Date(evidence.final.completedAt).toLocaleDateString(
-    "en-US",
-    { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" },
-  );
+  const playing = autoplay && motionAllowed && !gateOpen;
+  const transactions = recordedTransactions.filter((tx) => {
+    const category =
+      /\brefund\b/i.test(tx.label) && !/\bfund\b/i.test(tx.label)
+        ? "refund"
+        : /settle/i.test(tx.label)
+          ? "settlement"
+          : /\bfunds?\b/i.test(tx.label)
+            ? "funding"
+            : "setup";
+    const search = query.trim().toLowerCase();
+    return (
+      (activeTab === "all" || category === activeTab) &&
+      `${tx.label} ${tx.hash} ${tx.ledger}`.toLowerCase().includes(search)
+    );
+  });
   return (
     <main className="dashboard-shell">
+      {gateOpen && (
+        <AgentGate onGuest={enterGuest} onVerified={enterVerified} />
+      )}
       <a className="skip-link" href="#proof-lab">
         Skip to proof lab
       </a>
@@ -208,6 +302,34 @@ export default function Home() {
           ))}
         </nav>
         <div className="topbar-actions">
+          <button
+            type="button"
+            className={`gate-entry-button ${gateSession ? "is-verified" : ""}`}
+            title={
+              gateSession
+                ? `Locally verified wallet ${gateSession.address}; open AgentGate to end this session`
+                : "Open AgentGate session portal"
+            }
+            aria-label={
+              gateSession
+                ? "End local wallet session and open AgentGate"
+                : "Open AgentGate"
+            }
+            onClick={() => {
+              setGateSession(null);
+              setSessionExpired(false);
+              setGateOpen(true);
+            }}
+          >
+            <SiteIcon name={gateSession ? "proof" : "scan"} size={18} />
+            <span>
+              {gateSession
+                ? `${gateSession.address.slice(0, 5)}…${gateSession.address.slice(-4)}`
+                : sessionExpired
+                  ? "Session expired"
+                  : "AgentGate"}
+            </span>
+          </button>
           <span className="testnet-pill">
             <span />
             Testnet
@@ -226,7 +348,7 @@ export default function Home() {
       </header>
       <section
         id="overview"
-        className={`wallpaper-hero wallpaper-${scene}`}
+        className={`wallpaper-hero cinematic-hero wallpaper-${scene} ${playing && pageVisible ? "cinematic-playing" : ""}`}
         aria-label="AgentEscrow story"
       >
         <div className="wallpaper-backdrop" aria-hidden="true" />
@@ -234,30 +356,64 @@ export default function Home() {
           <span>
             <SiteIcon name="network" size={16} /> Stellar Testnet
           </span>
-          <span>Stellar Hacks · Full Orbit 2026</span>
+          <span>
+            <SiteIcon name="lock" size={15} /> Non-custodial wallet signing
+          </span>
         </div>
         <div className="hero-content">
-          <div className="wallpaper-body" key={scene}>
+          <div className="wallpaper-body">
             <p className="wallpaper-kicker">
               <span />
-              {selected.kicker}
+              The payment layer for autonomous work
             </p>
             <h1>
-              {selected.first}
+              Work. Proven.
               <br />
-              <i>{selected.accent}</i>
+              <i>Paid.</i>
             </h1>
-            <p className="wallpaper-description">{selected.description}</p>
+            <p className="wallpaper-description">
+              Lock Testnet XLM against an exact digital artifact. Verify the
+              bytes, settle the escrow, or recover funds at expiry. The contract
+              enforces the terms.
+            </p>
             <div className="wallpaper-actions">
-              <a href="#proof-to-pay" className="wallpaper-primary">
-                Try Proof-to-Pay <SiteIcon name="arrow" size={20} />
+              <a href="#proof-lab" className="wallpaper-primary">
+                Launch proof studio <SiteIcon name="arrow" size={20} />
               </a>
-              <a href="#evidence" className="wallpaper-secondary">
-                On-chain evidence <SiteIcon name="external" size={18} />
+              <a href="#escrow-lifecycle" className="wallpaper-secondary">
+                Manage existing escrow <SiteIcon name="release" size={18} />
+              </a>
+            </div>
+            <div className="hero-trustline">
+              <span>
+                <SiteIcon name="hash" size={16} /> SHA-256
+              </span>
+              <span>
+                <SiteIcon name="proof" size={16} /> Soroban
+              </span>
+              <a href="#evidence">
+                <SiteIcon name="activity" size={16} />{" "}
+                {recordedTransactions.length} recorded transactions{" "}
+                <SiteIcon name="external" size={13} />
               </a>
             </div>
           </div>
-          <AgentCircuit scene={scene} playing={playing && pageVisible} />
+          <div className="hero-art-frame" aria-hidden="true">
+            <div key={scene} className="hero-art" />
+            <div className="hero-orbit hero-orbit-outer" />
+            <div className="hero-orbit hero-orbit-inner" />
+            <div className="hero-sweep" />
+            <span className="hero-art-corner hero-art-corner-top" />
+            <span className="hero-art-corner hero-art-corner-bottom" />
+          </div>
+          <div className="hero-phase" key={scene}>
+            <span className="phase-index">
+              {String(scene + 1).padStart(2, "0")} /{" "}
+              {String(scenes.length).padStart(2, "0")} · Protocol illustration
+            </span>
+            <strong>{selected.kicker}</strong>
+            <p>{selected.description}</p>
+          </div>
         </div>
         <div className="wallpaper-footer">
           <fieldset
@@ -324,7 +480,91 @@ export default function Home() {
         </div>
       </section>
 
+      <nav className="command-deck" aria-label="Escrow shortcuts">
+        <a href="#proof-lab" className="command-tile">
+          <span className="command-icon">
+            <SiteIcon name="hash" size={24} />
+          </span>
+          <span>
+            <strong>Prepare an artifact</strong>
+            <small>Generate or compare an exact SHA-256 commitment.</small>
+          </span>
+          <SiteIcon name="arrow" size={20} />
+        </a>
+        <a href="#live-execution" className="command-tile">
+          <span className="command-icon">
+            <SiteIcon name="lock" size={24} />
+          </span>
+          <span>
+            <strong>Fund an agreement</strong>
+            <small>Connect Testnet wallet and review the simulated fee.</small>
+          </span>
+          <SiteIcon name="arrow" size={20} />
+        </a>
+        <a href="#escrow-lifecycle" className="command-tile">
+          <span className="command-icon">
+            <SiteIcon name="release" size={24} />
+          </span>
+          <span>
+            <strong>Settle or recover</strong>
+            <small>
+              Import a receipt, prove work or claim an expiry refund.
+            </small>
+          </span>
+          <SiteIcon name="arrow" size={20} />
+        </a>
+      </nav>
+
       <ProofToPayStudio />
+
+      <section
+        className="protocol-showcase"
+        aria-labelledby="protocol-showcase-heading"
+      >
+        <div>
+          <p className="eyebrow">
+            <SiteIcon name="network" size={17} /> Interactive protocol
+          </p>
+          <h2 id="protocol-showcase-heading">
+            Two agents. <span>One agreement.</span>
+          </h2>
+          <p>
+            Explore each step of the escrow protocol. The illustration is
+            separate from actual on-chain state.
+          </p>
+          <fieldset
+            className="protocol-scene-buttons"
+            aria-label="Choose protocol phase"
+          >
+            {scenes.map((s, i) => (
+              <button
+                type="button"
+                key={s.label}
+                aria-pressed={scene === i}
+                onClick={() => {
+                  setScene(i);
+                  setAutoplay(false);
+                }}
+              >
+                {s.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              aria-label={
+                playing ? "Pause protocol animation" : "Play protocol animation"
+              }
+              onClick={() => {
+                setMotionAllowed(true);
+                setAutoplay(!playing);
+              }}
+            >
+              <SiteIcon name={playing ? "pause" : "play"} size={15} />
+            </button>
+          </fieldset>
+        </div>
+        <AgentCircuit scene={scene} playing={playing && pageVisible} />
+      </section>
 
       <section className="statement-section" aria-labelledby="statement-title">
         <div className="statement-lead">
@@ -359,7 +599,7 @@ export default function Home() {
           <Metric
             icon="proof"
             label="Recorded transactions"
-            value="8 / 8"
+            value={`${recordedTransactions.length} / ${recordedTransactions.length}`}
             detail="Testnet success"
           />
           <Metric
@@ -399,7 +639,7 @@ export default function Home() {
             <div className="glass-panel panel-pad" aria-live="polite">
               <div className="panel-head">
                 <h3>
-                  <HugeiconsIcon icon={Activity01Icon} /> Live Stellar RPC
+                  <SiteIcon name="activity" /> Live Stellar RPC
                 </h3>
                 <span
                   className={`status-chip ${rpcStatus === "ready" ? "is-verified" : ""}`}
@@ -564,40 +804,77 @@ export default function Home() {
                 <h3>
                   <SiteIcon name="bytes" /> On-chain transaction evidence
                 </h3>
-                <p className="panel-note">Recorded Testnet run · {date} UTC</p>
+                <p className="panel-note">
+                  Recorded Testnet evidence · December 18–20, 2026
+                </p>
               </div>
               <span className="status-chip is-verified">
-                <SiteIcon name="check" size={15} />6 receipts
+                <SiteIcon name="check" size={15} />{" "}
+                {recordedTransactions.length} receipts
               </span>
             </div>
+            <div className="evidence-search">
+              <label htmlFor="receipt-search">Find transaction</label>
+              <input
+                id="receipt-search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search hash, ledger or event…"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </div>
             <fieldset className="filter-group" aria-label="Filter transactions">
-              {(["all", "settlement", "refund"] as const).map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  aria-pressed={activeTab === tab}
-                  className={`filter-chip ${activeTab === tab ? "selected" : ""}`}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {tab === "all"
-                    ? "All activity"
-                    : tab === "settlement"
-                      ? "Settlement"
-                      : "Refund"}
-                </button>
-              ))}
+              {(["all", "funding", "settlement", "refund"] as const).map(
+                (tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    aria-pressed={activeTab === tab}
+                    className={`filter-chip ${activeTab === tab ? "selected" : ""}`}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {tab === "all"
+                      ? "All"
+                      : tab === "funding"
+                        ? "Funding"
+                        : tab === "settlement"
+                          ? "Settlement"
+                          : "Refund"}
+                  </button>
+                ),
+              )}
             </fieldset>
+            <p className="evidence-count" role="status">
+              {transactions.length} of {recordedTransactions.length} recorded
+              transactions
+            </p>
             <ol className="tx-list">
               {transactions.map((tx) => (
                 <TransactionRow key={tx.hash} tx={tx} />
               ))}
             </ol>
+            {!transactions.length && (
+              <p className="evidence-empty">
+                No recorded transactions match this search.{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setActiveTab("all");
+                  }}
+                >
+                  Reset filters
+                </button>
+              </p>
+            )}
             <p className="receipts-foot">
               <SiteIcon name="info" size={18} />{" "}
               <span>
-                Open any receipt in StellarExpert Testnet. All eight recorded
-                transactions were previously independently verified through
-                Horizon. This is historical evidence, not a live event stream.
+                Open any receipt in StellarExpert Testnet. This is historical
+                evidence from recorded successful runs, not a live event stream.
+                Latest lifecycle smoke tests used temporary programmatically
+                signed Testnet wallets.
               </span>
             </p>
           </div>

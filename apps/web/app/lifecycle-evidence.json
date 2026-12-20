@@ -1,0 +1,29 @@
+{
+  "evidenceType": "Confirmed Testnet lifecycle smoke test with temporary programmatically signed wallets, December 20, 2026",
+  "transactions": [
+    {
+      "label": "Fund lifecycle proof agreement",
+      "hash": "f69f1fddbd8a4cf9471307f63517359e4e552b9f464dd9196e0a8091354738d1",
+      "ledger": 6343889,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Worker proves artifact and settles",
+      "hash": "42d3445fef33089c716daf5913bf10eaced29418695180fa01720766e4e34d75",
+      "ledger": 6343895,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Fund separate expiry agreement",
+      "hash": "d10e8e3643b2d92b9a0806c240724b396c7a3b7a2666f4279255a842d43dc1e3",
+      "ledger": 6343899,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Refund expired lifecycle agreement",
+      "hash": "bf3801a4112ed816c639ee40a2a85cfb47593830151b906047f0784403b6669e",
+      "ledger": 6343908,
+      "status": "SUCCESS"
+    }
+  ]
+}

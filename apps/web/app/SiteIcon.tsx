@@ -32,7 +32,8 @@ export type IconName =
   | "close"
   | "download"
   | "info"
-  | "fracture";
+  | "fracture"
+  | "scan";
 
 const shapes: Record<IconName, ReactNode> = {
   mark: (
@@ -98,6 +99,12 @@ const shapes: Record<IconName, ReactNode> = {
   ),
   activity: <path d="M2 12h5l3-8 4 16 3-8h5" />,
   check: <path d="m5 12 4 4L19 6" />,
+  scan: (
+    <>
+      <path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4" />
+      <path d="M8 14V8a1 1 0 0 1 2 0v4-6a1 1 0 0 1 2 0v6-5a1 1 0 0 1 2 0v5-3a1 1 0 0 1 2 0v6l-2 4h-4l-4-5a1 1 0 0 1 2-1l1 1" />
+    </>
+  ),
   clock: (
     <>
       <circle cx="12" cy="12" r="9" />
