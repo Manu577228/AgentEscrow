@@ -8,7 +8,7 @@ import SiteIcon from "./SiteIcon";
 import { useGestureCamera } from "./useGestureCamera";
 
 const poseLabels: Record<HandPose, string> = {
-  none: "Show one hand",
+  none: "No hand detected",
   palm: "Open palm detected",
   thumb: "Thumbs up detected",
   pinch: "Pinch detected",
@@ -148,6 +148,20 @@ export default function AgentGate({
     },
   });
   const cameraLive = camera.phase === "ready";
+  const holding =
+    cameraLive &&
+    !camera.needsRelease &&
+    camera.pose !== "none" &&
+    !(awake && camera.pose === "palm");
+  const trackingHint = camera.needsRelease
+    ? "Gesture accepted · lower your hand to reset"
+    : camera.pose === "none"
+      ? camera.handVisible
+        ? "Hand detected · spread all fingers"
+        : "No hand detected · move into view"
+      : awake && camera.pose === "palm"
+        ? "Palm ready · move left or right"
+        : `${poseLabels[camera.pose]} · hold ${camera.progress}%`;
 
   return (
     <dialog
@@ -160,7 +174,9 @@ export default function AgentGate({
       }}
     >
       <div className="gate-shell">
-        <div className="gate-visual">
+        <div
+          className={`gate-visual ${cameraEnabled ? "gate-visual-camera-mode" : ""}`}
+        >
           <div className="gate-robot-image" aria-hidden="true" />
           <div className="gate-rings" aria-hidden="true">
             <i />
@@ -184,8 +200,15 @@ export default function AgentGate({
             </button>
           </div>
           <div
-            className={`gate-camera ${cameraLive ? "gate-camera-live" : ""}`}
+            className={`gate-camera ${cameraEnabled ? "gate-camera-active" : ""} ${cameraLive ? "gate-camera-live" : ""}`}
           >
+            {cameraEnabled && (
+              <div className="gate-camera-heading">
+                <SiteIcon name="scan" size={18} />
+                <span>Live gesture view</span>
+                <small>ON-DEVICE</small>
+              </div>
+            )}
             <div className="gate-camera-frame">
               {/* A silent, local preview; no recording or transmission. */}
               <video
@@ -222,17 +245,32 @@ export default function AgentGate({
                       ? "INITIALIZING"
                       : "PRIVACY MODE"}
               </span>
+              {cameraLive && !camera.handVisible && (
+                <div className="gate-hand-target" aria-hidden="true">
+                  <span>✋</span>
+                  <small>Place your hand in view</small>
+                </div>
+              )}
             </div>
             <div className="gate-camera-caption">
               <SiteIcon name={cameraLive ? "activity" : "lock"} size={16} />
               <span>
                 {cameraLive
-                  ? poseLabels[camera.pose]
+                  ? trackingHint
                   : cameraEnabled
                     ? camera.message || "Starting…"
                     : "Camera starts only with permission."}
               </span>
             </div>
+            {holding && (
+              <div className="gate-hold-meter">
+                <progress
+                  aria-label="Gesture hold progress"
+                  value={camera.progress}
+                  max={100}
+                />
+              </div>
+            )}
           </div>
           <div className="gate-visual-foot">
             <span>Agent interface</span>
@@ -308,6 +346,76 @@ export default function AgentGate({
                 <SiteIcon name="arrow" size={15} /> Enter
               </span>
             </fieldset>
+            {!verified && !busy && (
+              <section
+                className="gate-tutorial"
+                aria-label="How to use hand gestures"
+              >
+                <h3>{awake ? "Touch-free controls" : "How to use gestures"}</h3>
+                {!awake ? (
+                  <ol className="gate-tutorial-steps">
+                    <li>
+                      <span aria-hidden="true">📷</span>
+                      <div>
+                        <strong>1. Enable camera</strong>
+                        <small>Allow access, wait for live tracking.</small>
+                      </div>
+                    </li>
+                    <li>
+                      <span aria-hidden="true">✋</span>
+                      <div>
+                        <strong>2. Raise an open palm</strong>
+                        <small>
+                          Face your palm toward the camera. Keep all fingers in
+                          view, about an arm’s length away.
+                        </small>
+                      </div>
+                    </li>
+                    <li>
+                      <span aria-hidden="true">⏳</span>
+                      <div>
+                        <strong>3. Hold steady</strong>
+                        <small>
+                          Wait for the hold meter to reach 100%. The entry
+                          choices appear.
+                        </small>
+                      </div>
+                    </li>
+                  </ol>
+                ) : (
+                  <>
+                    <p>
+                      Lower your hand briefly between gestures. The highlighted
+                      option is your selection.
+                    </p>
+                    <div className="gate-tutorial-actions">
+                      <div>
+                        <span aria-hidden="true">✋ ↔</span>
+                        <strong>Swipe palm</strong>
+                        <small>Move left or right to choose.</small>
+                      </div>
+                      <div>
+                        <span aria-hidden="true">🤏</span>
+                        <strong>Pinch</strong>
+                        <small>
+                          Touch thumb and index tips, then hold to select.
+                        </small>
+                      </div>
+                      <div>
+                        <span aria-hidden="true">👍</span>
+                        <strong>Thumbs up</strong>
+                        <small>Hold to request a wallet check.</small>
+                      </div>
+                      <div>
+                        <span aria-hidden="true">✊</span>
+                        <strong>Closed fist</strong>
+                        <small>Hold to stop the camera.</small>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </section>
+            )}
             {verified ? (
               <button
                 className="gate-primary"
@@ -333,7 +441,9 @@ export default function AgentGate({
                       <SiteIcon name="scan" size={22} />
                       {cameraEnabled
                         ? cameraLive
-                          ? "Show your open palm"
+                          ? camera.pose === "palm"
+                            ? `Hold palm · ${camera.progress}%`
+                            : "Show your open palm"
                           : "Starting camera…"
                         : "Enable gesture control"}
                       <SiteIcon name="arrow" size={19} />
@@ -440,18 +550,6 @@ export default function AgentGate({
               verification is local to this tab, not a server account login.
             </p>
           </div>
-          <details className="gate-gesture-help">
-            <summary>
-              Gesture guide <SiteIcon name="right" size={15} />
-            </summary>
-            <div>
-              <span>✋ Hold palm · wake</span>
-              <span>↔ Swipe palm · choose</span>
-              <span>🤏 Pinch · select</span>
-              <span>👍 Thumbs up · request wallet check</span>
-              <span>✊ Fist · stop & reset</span>
-            </div>
-          </details>
         </div>
       </div>
     </dialog>
