@@ -45,12 +45,18 @@ export default function AgentGate({
     alive.current = true;
     const d = dialog.current;
     if (d && !d.open) d.showModal();
+    verifyButton.current?.focus({ preventScroll: true });
     return () => {
       alive.current = false;
       clearTimeout(cameraRetry.current);
       if (d?.open) d.close();
     };
   }, []);
+  useEffect(() => {
+    if (cameraEnabled && window.matchMedia("(max-width: 760px)").matches) {
+      dialog.current?.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [cameraEnabled]);
   useEffect(() => {
     if (!verified) return;
     const timer = window.setTimeout(() => onVerified(verified), 1300);
@@ -61,7 +67,6 @@ export default function AgentGate({
     if (signing.current || verified) return;
     signing.current = true;
     setBusy(true);
-    setAwake(true);
     stopCamera();
     setNotice("Connect your Testnet desktop wallet to verify ownership.");
     try {
@@ -115,15 +120,14 @@ export default function AgentGate({
 
   function wake() {
     setAwake(true);
-    setNotice(
-      "Choose wallet verification or guest access. No transaction will be signed.",
-    );
+    setNotice("");
   }
   function stopCamera() {
     clearTimeout(cameraRetry.current);
     cameraRetry.current = undefined;
     setShowPreview(false);
     setCameraEnabled(false);
+    setAwake(false);
   }
   function selectOption(option: "wallet" | "guest") {
     setChosen(option);
@@ -165,14 +169,17 @@ export default function AgentGate({
     !camera.needsRelease &&
     camera.pose !== "none" &&
     !(awake && camera.pose === "palm");
+  const selectedLabel = chosen === "wallet" ? "Wallet" : "Guest";
   const trackingHint = camera.needsRelease
-    ? "Gesture accepted · lower your hand to reset"
+    ? `Gesture accepted · ${awake ? `${selectedLabel} selected · ` : ""}lower your hand`
     : camera.pose === "none"
       ? camera.handVisible
         ? "Hand detected · spread all fingers"
-        : "No hand detected · move into view"
+        : awake
+          ? `${selectedLabel} selected · show palm to swipe or pinch`
+          : "No hand detected · move into view"
       : awake && camera.pose === "palm"
-        ? "Palm ready · move left or right"
+        ? "Swipe left for wallet or right for guest"
         : `${poseLabels[camera.pose]} · hold ${camera.progress}%`;
 
   return (
@@ -185,7 +192,9 @@ export default function AgentGate({
         onGuest();
       }}
     >
-      <div className="gate-shell">
+      <div
+        className={`gate-shell ${cameraEnabled ? "gate-shell-tracking" : ""}`}
+      >
         <div
           className={`gate-visual ${cameraEnabled ? "gate-visual-camera-mode" : ""}`}
         >
@@ -344,119 +353,26 @@ export default function AgentGate({
                   : busy
                     ? "Awaiting wallet signature"
                     : awake
-                      ? "Input ready"
-                      : "Session standby"}
+                      ? "Hand control ready"
+                      : "Ready to enter"}
               </span>
             </div>
             <h2 id="gate-title">
               {verified ? (
                 <>
-                  Identity <em>verified.</em>
+                  Wallet <em>verified.</em>
                 </>
               ) : (
                 <>
-                  Your secure <em>session.</em>
+                  Welcome to <em>AgentEscrow.</em>
                 </>
               )}
             </h2>
             <p className="gate-lead">
               {verified
                 ? `Welcome, ${shorten(verified.address)}. Enter your local Testnet workspace.`
-                : awake
-                  ? "Select how to enter. Your wallet, never a gesture, establishes your identity."
-                  : "Control the agent with a ghost hand made of particles, or use the keyboard and buttons."}
+                : "Choose wallet verification or guest access. Hand control is entirely optional."}
             </p>
-            <fieldset className="gate-steps" aria-label="Session entry steps">
-              <span className={!awake ? "gate-step-active" : "gate-step-done"}>
-                <SiteIcon name={awake ? "check" : "scan"} size={15} /> Activate
-              </span>
-              <SiteIcon name="right" size={13} />
-              <span
-                className={
-                  verified ? "gate-step-done" : awake ? "gate-step-active" : ""
-                }
-              >
-                <SiteIcon name={verified ? "check" : "proof"} size={15} />{" "}
-                Verify
-              </span>
-              <SiteIcon name="right" size={13} />
-              <span className={verified ? "gate-step-active" : ""}>
-                <SiteIcon name="arrow" size={15} /> Enter
-              </span>
-            </fieldset>
-            {!verified && !busy && (
-              <section
-                className="gate-tutorial"
-                aria-label="How to use hand gestures"
-              >
-                <h3>{awake ? "Touch-free controls" : "How to use gestures"}</h3>
-                {!awake ? (
-                  <ol className="gate-tutorial-steps">
-                    <li>
-                      <span aria-hidden="true">📷</span>
-                      <div>
-                        <strong>1. Enable Ghost Hand</strong>
-                        <small>
-                          Allow camera access. Only tracked hand particles
-                          appear.
-                        </small>
-                      </div>
-                    </li>
-                    <li>
-                      <span aria-hidden="true">✋</span>
-                      <div>
-                        <strong>2. Raise an open palm</strong>
-                        <small>
-                          Face your palm toward the camera. Keep all fingers in
-                          view, about an arm’s length away.
-                        </small>
-                      </div>
-                    </li>
-                    <li>
-                      <span aria-hidden="true">⏳</span>
-                      <div>
-                        <strong>3. Hold steady</strong>
-                        <small>
-                          Wait for the hold meter to reach 100%. The entry
-                          choices appear.
-                        </small>
-                      </div>
-                    </li>
-                  </ol>
-                ) : (
-                  <>
-                    <p>
-                      Lower your hand briefly between gestures. The highlighted
-                      option is your selection.
-                    </p>
-                    <div className="gate-tutorial-actions">
-                      <div>
-                        <span aria-hidden="true">✋ ↔</span>
-                        <strong>Swipe palm</strong>
-                        <small>Move left or right to choose.</small>
-                      </div>
-                      <div>
-                        <span aria-hidden="true">🤏</span>
-                        <strong>Pinch</strong>
-                        <small>
-                          Touch thumb and index tips, then hold to select.
-                        </small>
-                      </div>
-                      <div>
-                        <span aria-hidden="true">👍</span>
-                        <strong>Thumbs up</strong>
-                        <small>Hold to request a wallet check.</small>
-                      </div>
-                      <div>
-                        <span aria-hidden="true">✊</span>
-                        <strong>Closed fist</strong>
-                        <small>Hold to stop the camera.</small>
-                      </div>
-                    </div>
-                  </>
-                )}
-              </section>
-            )}
             {verified ? (
               <button
                 className="gate-primary"
@@ -468,111 +384,197 @@ export default function AgentGate({
               </button>
             ) : (
               <>
-                {!awake && (
-                  <div className="gate-action-stack">
-                    <button
-                      className="gate-primary"
-                      type="button"
-                      onClick={() => {
-                        setNotice("");
-                        setShowPreview(false);
-                        setCameraEnabled(true);
-                      }}
-                      disabled={cameraEnabled || busy}
-                    >
-                      <SiteIcon name="scan" size={22} />
-                      {cameraEnabled
-                        ? cameraLive
-                          ? camera.pose === "palm"
-                            ? `Hold palm · ${camera.progress}%`
-                            : "Show your open palm"
-                          : "Starting camera…"
-                        : "Enable Ghost Hand"}
-                      <SiteIcon name="arrow" size={19} />
-                    </button>
-                    <button
-                      className="gate-secondary"
-                      type="button"
-                      onClick={() => {
-                        stopCamera();
-                        wake();
-                      }}
-                    >
-                      <SiteIcon name="terminal" size={19} /> Use buttons or
-                      keyboard <SiteIcon name="right" size={17} />
-                    </button>
-                  </div>
-                )}
-                {awake && (
-                  <div className="gate-action-stack">
-                    <button
-                      ref={verifyButton}
-                      className={`gate-primary ${chosen === "wallet" ? "gate-option-selected" : ""}`}
-                      type="button"
-                      disabled={busy}
-                      onClick={() => void verifyWallet()}
-                      onFocus={() => setChosen("wallet")}
-                    >
-                      <SiteIcon name="wallet" size={22} />
-                      {busy
-                        ? "Waiting for wallet…"
-                        : "Verify with Testnet wallet"}
-                      <SiteIcon name="arrow" size={19} />
-                    </button>
-                    <button
-                      ref={guestButton}
-                      type="button"
-                      className={`gate-secondary ${chosen === "guest" ? "gate-option-selected" : ""}`}
-                      onFocus={() => setChosen("guest")}
-                      onClick={onGuest}
-                    >
-                      <SiteIcon name="right" size={20} /> Continue as guest
-                    </button>
-                    <small className="gate-wallet-note">
-                      Desktop message-signing wallet required for session
-                      verification. On mobile, enter as a guest and connect your
-                      wallet in Live Execution.
-                    </small>
-                  </div>
-                )}
-                {!awake && (
+                <section
+                  className="gate-login-guide"
+                  aria-label="How to enter with a wallet"
+                >
+                  <h3>
+                    <SiteIcon name="wallet" size={16} /> Enter with a wallet
+                  </h3>
+                  <ol>
+                    <li>
+                      On desktop, unlock Freighter or a compatible extension and
+                      select <strong>Stellar Testnet</strong>.
+                    </li>
+                    <li>
+                      Select <strong>Verify with Testnet wallet</strong>.
+                    </li>
+                    <li>
+                      Approve the message in your wallet. No XLM or transaction
+                      fee is charged.
+                    </li>
+                  </ol>
+                </section>
+                <div className="gate-action-stack">
                   <button
+                    ref={verifyButton}
+                    className={`gate-primary ${awake && chosen === "wallet" ? "gate-option-selected" : ""}`}
                     type="button"
-                    className="gate-guest"
+                    disabled={busy}
+                    onClick={() => void verifyWallet()}
+                    onFocus={() => setChosen("wallet")}
+                  >
+                    <SiteIcon name="wallet" size={22} />
+                    {busy
+                      ? "Waiting for wallet…"
+                      : "Verify with Testnet wallet"}
+                    <SiteIcon name="arrow" size={19} />
+                  </button>
+                  <button
+                    ref={guestButton}
+                    type="button"
+                    className={`gate-secondary ${awake && chosen === "guest" ? "gate-option-selected" : ""}`}
+                    onFocus={() => setChosen("guest")}
                     onClick={onGuest}
                   >
-                    Skip and explore as guest{" "}
-                    <SiteIcon name="arrow" size={15} />
+                    <SiteIcon name="right" size={20} /> Continue as guest
+                    <SiteIcon name="arrow" size={19} />
                   </button>
-                )}
-                {cameraEnabled && (
-                  <div className="gate-camera-controls">
-                    <button type="button" onClick={stopCamera}>
-                      <SiteIcon name="close" size={15} /> Stop camera
-                    </button>
-                    {camera.phase === "error" && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          stopCamera();
-                          cameraRetry.current = setTimeout(() => {
-                            if (alive.current) setCameraEnabled(true);
-                          }, 100);
-                        }}
-                      >
-                        Retry camera
-                      </button>
-                    )}
-                  </div>
-                )}
-                {awake && !cameraEnabled && !busy && (
-                  <button
-                    type="button"
-                    className="gate-gesture-link"
-                    onClick={() => setCameraEnabled(true)}
+                  <small className="gate-wallet-note">
+                    Guest access needs no wallet or camera. On mobile, enter as
+                    a guest, then connect your wallet in Live Execution.
+                  </small>
+                </div>
+                {!busy && (
+                  <section
+                    className="gate-tutorial"
+                    aria-label="Optional hands-free navigation"
                   >
-                    Activate Ghost Hand <SiteIcon name="scan" size={15} />
-                  </button>
+                    <div className="gate-guide-heading">
+                      <h3>
+                        <SiteIcon name="scan" size={17} /> Ghost Hand
+                      </h3>
+                      <span>Optional</span>
+                    </div>
+                    {!awake ? (
+                      <>
+                        <ol className="gate-tutorial-steps">
+                          <li>
+                            <span aria-hidden="true">📷</span>
+                            <div>
+                              <strong>1. Enable hand control</strong>
+                              <small>
+                                Allow camera access. Only your hand particles
+                                appear.
+                              </small>
+                            </div>
+                          </li>
+                          <li>
+                            <span aria-hidden="true">✋</span>
+                            <div>
+                              <strong>2. Show an open palm</strong>
+                              <small>
+                                Face the camera with your entire hand visible
+                                and fingers spread.
+                              </small>
+                            </div>
+                          </li>
+                          <li>
+                            <span aria-hidden="true">⏳</span>
+                            <div>
+                              <strong>3. Hold until 100%</strong>
+                              <small>
+                                Keep your palm still. When accepted, lower your
+                                hand briefly.
+                              </small>
+                            </div>
+                          </li>
+                        </ol>
+                        {!cameraEnabled && (
+                          <button
+                            className="gate-secondary gate-enable-hand"
+                            type="button"
+                            onClick={() => {
+                              setNotice("");
+                              setAwake(false);
+                              setShowPreview(false);
+                              setCameraEnabled(true);
+                            }}
+                          >
+                            <SiteIcon name="scan" size={19} /> Enable Ghost Hand{" "}
+                            <SiteIcon name="arrow" size={17} />
+                          </button>
+                        )}
+                        {cameraEnabled && (
+                          <p className="gate-guide-state" role="status">
+                            {cameraLive
+                              ? trackingHint
+                              : camera.phase === "error"
+                                ? "Camera unavailable. Retry or use the entry buttons above."
+                                : "Waiting for camera access and local hand tracking…"}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <p className="gate-guide-state" role="status">
+                          {camera.needsRelease
+                            ? "Lower your hand to release the gesture."
+                            : `Selected: ${chosen === "wallet" ? "Verify with Testnet wallet" : "Continue as guest"}`}
+                        </p>
+                        <div className="gate-tutorial-actions">
+                          <div>
+                            <span aria-hidden="true">✋ ↔</span>
+                            <strong>Swipe left / right</strong>
+                            <small>
+                              Left selects wallet. Right selects guest.
+                            </small>
+                          </div>
+                          <div>
+                            <span aria-hidden="true">🤏</span>
+                            <strong>Pinch and hold</strong>
+                            <small>
+                              Touch thumb and index tips until 100% to select.
+                            </small>
+                          </div>
+                          <div>
+                            <span aria-hidden="true">👍</span>
+                            <strong>Thumbs up</strong>
+                            <small>
+                              Hold to open the wallet verification prompt.
+                            </small>
+                          </div>
+                          <div>
+                            <span aria-hidden="true">✊</span>
+                            <strong>Closed fist</strong>
+                            <small>Hold to stop hand control.</small>
+                          </div>
+                        </div>
+                        <p className="gate-gesture-release">
+                          Lower your hand between gestures. Approve wallet
+                          messages in your wallet, not with a gesture.
+                        </p>
+                      </>
+                    )}
+                    {cameraEnabled && (
+                      <div className="gate-camera-controls">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            stopCamera();
+                            setNotice(
+                              "Hand control stopped. Use the entry buttons to continue.",
+                            );
+                          }}
+                        >
+                          <SiteIcon name="close" size={15} /> Stop camera
+                        </button>
+                        {camera.phase === "error" && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              stopCamera();
+                              cameraRetry.current = setTimeout(() => {
+                                if (alive.current) setCameraEnabled(true);
+                              }, 100);
+                            }}
+                          >
+                            Retry camera
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </section>
                 )}
               </>
             )}
@@ -587,10 +589,9 @@ export default function AgentGate({
           <div className="gate-privacy">
             <SiteIcon name="lock" size={17} />
             <p>
-              Camera frames stay on-device and footage is hidden by default.
-              Gesture recognition is optional and does not authenticate or
-              authorize transactions. Wallet verification is local to this tab,
-              not a server account login.
+              Camera footage stays on your device and is hidden by default.
+              Gestures only navigate the screen. Wallet verification creates a
+              local session, not a server account.
             </p>
           </div>
         </div>
