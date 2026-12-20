@@ -81,6 +81,6 @@ export default function ProofToPayStudio(){
     </div>
     <HumanSeal key={mode==="verify"&&match?digest:"unverified"} digest={mode==="verify"&&match?digest:""}/>
     <LiveExecution digest={digest} artifact={artifact}/>
-    <p className="proof-colophon"><SiteIcon name="info" size={16}/> Local proof demonstrates byte equality, not a payment or proof of work quality. Testnet execution is optional.</p>
+    <p className="proof-colophon"><SiteIcon name="info" size={16}/> Local hashing supports up to 64 KiB; on-chain proof submission is limited to 4 KiB. Local proof demonstrates byte equality, not payment or work quality. Testnet execution is optional.</p>
   </section>;
 }
