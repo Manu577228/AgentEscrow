@@ -298,6 +298,7 @@ Verify `abc` against that digest for **MATCH**, then verify `abcd` for **MISMATC
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/bot.svg" width="20" alt=""> | **Ollama worker adapter** | Generate a deliverable locally, no hosted model API key required. |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/layers.svg" width="20" alt=""> | **FastAPI service** | Health, read-only Testnet contract state, and a public escrow observation index backed by chain verification. |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/terminal.svg" width="20" alt=""> | **Next.js dashboard** | Cinematic story, SHA-256 proof lab, live telemetry, explorer evidence, wallet-signed funding, proof settlement, expiry refunds, and escrow history. |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/hand.svg" width="20" alt=""> | **Ghost Hand / AgentGate** | Opt-in local camera-based hand-tracking interaction using MediaPipe; camera imagery and landmarks are not uploaded or recorded by the feature (see [security boundaries](docs/SECURITY.md)). |
 
 <br>
 
@@ -337,7 +338,7 @@ Wallet paths: Freighter or Varial on desktop, Varial Mobile through WalletConnec
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/unlock.svg" width="20" alt=""> | Expiry refund | [Successful Testnet transaction](https://stellar.expert/explorer/testnet/tx/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324) |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/orbit.svg" width="20" alt=""> | Live contract state | Backend reads instance storage from Testnet RPC; the dashboard shows the observed ledger and locked amount. |
 
-**Eight successful Testnet transactions in total:** six in the initial demonstration (upload, deploy, two funding transactions, proof settlement, expiry refund; see [first-demo.json](docs/testnet/first-demo.json)) plus two for the AI worker (funding and proof-based settlement).
+**Eight individually documented successful Testnet transactions:** six in the initial demonstration (upload, deploy, two funding transactions, proof settlement, expiry refund; see [first-demo.json](docs/testnet/first-demo.json)) plus two for the AI worker (funding and proof-based settlement). **Demo-video count clarification:** the narration mentions 12 successful recorded transactions, but the README currently links/evidences eight. Four additional transaction hashes and results are needed to reconcile the video's 12/12 claim; the eight documented transactions should not be represented as the full count of all subsequent browser tests.
 
 ### The AI-worker run
 
@@ -353,7 +354,7 @@ $$
 c1fd5d543b226e28f58f283a0f8e92db650dd73b556091d11305c890bf661a43
 ```
 
-The agreement locked **0.1 Testnet XLM** and settled on a matching proof. The artifact was generated and reviewed **before** funding, so this run proves that the agreed bytes can be funded and settled on Testnet. It does not demonstrate independent post-funding generation.
+The agreement locked **0.1 Testnet XLM** and settled on a matching proof through **two on-chain actions: funding, then proof-based settlement**. The Ollama artifact was **generated, reviewed, and its SHA-256 digest committed before funding**. This proves settlement against pre-agreed bytes, not independent post-funding generation or model authorship.
 
 <br>
 
