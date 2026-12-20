@@ -43,11 +43,12 @@
 | Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Merged in [PR #10](https://github.com/Manu577228/AgentEscrow/pull/10); real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
 | Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
-| Developer verification | 14 contract tests, 20 SDK tests, 47 web wallet/funding/lifecycle/AgentGate tests passed in local recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
-| Release deployment | Core lifecycle, AgentGate and command center release merged ([PR #12](https://github.com/Manu577228/AgentEscrow/pull/12), [guided camera PR #13](https://github.com/Manu577228/AgentEscrow/pull/13)); production promotion pending the Vercel deployment quota reset. See [deployment checklist](#release-deployment-checklist). |
+| Public PostgreSQL recovery index | **Deployed and verified**: client/worker search, independent live re-read, idempotent upsert and matching transaction hashes; no signing secrets or artifact bytes stored |
+| Developer verification | 49 web tests and 25 API unit tests passed locally; [GitHub quality checks](https://github.com/Manu577228/AgentEscrow/actions/runs/50644730698) passed including real PostgreSQL integration, contract, SDK, web lint, TypeScript and build |
+| Release deployment | **Production web and API READY** on [merge commit `3d88889`](https://github.com/Manu577228/AgentEscrow/commit/3d888894a929257391c4c31c274fde5d4c46a960), including [PR #18](https://github.com/Manu577228/AgentEscrow/pull/18). Verified public UI, API write/read and fresh Stellar lookup. |
 
 > [!NOTE]
-> **Release snapshot · December 20, 2026 (IST).** The five project-specific JPEG wallpapers and native wallet handoff from [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4) were deployed in [`5fcda09`](https://github.com/Manu577228/AgentEscrow/commit/5fcda09030677287a968037c1eba0a23eaa3e834). The latest core Testnet lifecycle release is merged in [`0eb5d49`](https://github.com/Manu577228/AgentEscrow/commit/0eb5d49d82e6ab1d42d5956dd9e43e9ac04fae0c). The last verified production deployment was [`61b6401`](https://github.com/Manu577228/AgentEscrow/commit/61b6401d32024b5322892fabedccbd125c69cbd1); the public URL does not yet demonstrate every latest feature. The production WalletConnect project ID is configured, so visitors do not need their own. Deployment verification is deferred until the quota resets; real mobile wallet funding and browser proof/refund signatures still require device confirmation.
+> **Release snapshot · December 20, 2026 (IST).** Both Vercel production projects are READY for [`3d88889`](https://github.com/Manu577228/AgentEscrow/commit/3d888894a929257391c4c31c274fde5d4c46a960). A real recorded Ollama escrow was independently re-read and its funding and proof hashes matched to the Testnet contract. Production API returned HTTP 200 for a verified write and recovery by both parties. The live public workspace successfully searched the index, loaded the settled agreement on Stellar, and saved the refreshed record without wallet signing. The production WalletConnect project ID is configured. Physical camera, browser proof/refund approval and mobile wallet signing still require real-device confirmation; the demo recording is pending. See the [demo runbook](docs/DEMO_RUNBOOK.md).
 
 Browser execution remains experimental and Testnet-only. Desktop funding has been verified using a real wallet; CLI settlement tests or pairing request generation do not verify an actual mobile or browser settlement signature.
 
@@ -238,8 +239,9 @@ downloaded for recovery.
    Test preview against an isolated database branch before production.
 
 Without a database, the index reports unavailable and the rest of AgentEscrow remains usable.
-The development branch was exercised with the already-recorded Ollama agreement and its two
-independently checked Testnet transaction hashes; production availability is a separate deployment check.
+The development and production branches contain the already-recorded Ollama agreement and its two
+independently checked Testnet transaction hashes. The production API read/write and browser recovery
+flow were confirmed on December 20, 2026.
 
 
 ## Proof Fracture — SHA-256 avalanche experiment
@@ -561,16 +563,18 @@ npm run testnet:ai-settle
 
 ## Release deployment checklist
 
-**Pending production promotion; source and CI are complete for the core Testnet demo.** On December 20, 2026, the Vercel deployment quota prevented promotion of the latest merged release. Leave the existing production deployment intact; resume after the quota resets (planned for December 21, subject to reset timing).
+**Production release verified December 20, 2026.** The previous quota-related deployment blocker is resolved for the verified release. The remaining checklist covers real-device validation and the demo recording.
 
-- [ ] Confirm the latest `main` commit and successful GitHub quality checks, including the AgentGate and command center release.
-- [ ] Deploy the latest `main` to the existing Vercel web project after quota reset, keeping the current API configuration and the configured WalletConnect project ID/origin allowlist. Do not change plans or expose secrets just to deploy.
-- [ ] Confirm Vercel reports the deployment ready and verify its Git commit matches the source release before updating the production status above.
-- [ ] Test the public commitment lab, scene motion and reduced-motion behavior, responsive menus, live RPC telemetry, and receipt lookup at desktop/mobile sizes.
+- [x] Confirm the release commit and successful GitHub quality checks, including the AgentGate, command center and database index release.
+- [x] Deploy the verified release to the existing Vercel web and API projects; retain WalletConnect configuration and scope database credentials server-side.
+- [x] Confirm Vercel reports both production deployments READY at commit `3d88889`.
+- [x] Verify public production index search, live agreement lookup and independent database write/read against the actual Testnet record.
+- [ ] Verify the full physical desktop/mobile demo flow, scene motion and responsive menus on the recording devices.
 - [ ] Test AgentGate on a real camera/device: Ghost Hand (only landmark-derived particles), explicit preview reveal/hide, permission denial, wake, swipe/pinch, thumbs-up, stop, guest fallback and actual desktop signed-message ownership verification. Confirm no camera data or transaction signature is sent by AgentGate.
 - [ ] With fresh Testnet-only accounts, confirm desktop funding, worker proof settlement and a separate expired client refund using actual wallet approval. Check the receipt and explorer for each transaction.
 - [ ] Verify mobile QR and same-device handoff, session approval and signature flow with Varial on a real device.
-- [ ] Record successful verification and any outstanding limitations; do not claim Mainnet readiness or a security audit.
+- [x] Record deployment and database verification and outstanding limitations; do not claim Mainnet readiness or a security audit.
+- [ ] Record the final demo following the [demo runbook](docs/DEMO_RUNBOOK.md).
 
 ---
 
