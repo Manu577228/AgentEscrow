@@ -27,7 +27,7 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
    try {
      const previous=wallet.current;wallet.current=null;setClient("");setKind(null);
      if(previous)await previous.disconnect();
-     const next=mode==="desktop"?await connectDesktop():await connectMobile(uri=>{setPairing(uri);setStatus("Pairing ready. Tap Open Varial Wallet to approve on this phone.");},controller.signal);
+     const next=mode==="desktop"?await connectDesktop():await connectMobile(uri=>{setPairing(uri);setStatus("Pairing ready. Scan the QR with Varial on your phone, or open Varial directly if browsing on mobile.");},controller.signal);
      if(controller.signal.aborted){await next.disconnect();throw Error("Connection cancelled.");}
      wallet.current=next;setClient(next.address);setKind(next.kind);setStatus("Testnet wallet connected.");
    }catch(e){setStatus(e instanceof Error?e.message:"Wallet unavailable.");}
@@ -96,18 +96,19 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
              </button>
            </div>
            {!mobileConfigured&&<p className="live-wallet-note">Mobile pairing is not configured on this deployment. Desktop signing and read-only verification remain available.</p>}
-           {mobileConfigured&&<p className="live-wallet-note">On iPhone or Android, switch Varial to Testnet. Pair directly on your phone; keep this page open.</p>}
+           {mobileConfigured&&<p className="live-wallet-note">Desktop: scan the QR with Varial on your phone. Mobile: open Varial directly. Select Testnet first.</p>}
            {connectingMobile&&<div className="live-pairing">
              <div className="live-pairing-head"><strong><SiteIcon name="lock" size={17}/> Secure pairing</strong><span>Testnet</span></div>
              {pairing&&<>
-               <button type="button" className="live-native-open" onClick={openVarial}><SiteIcon name="wallet" size={20}/><span>Open Varial Wallet</span><SiteIcon name="external" size={17}/></button>
-               <p>Approve the request in the wallet app, then switch back to AgentEscrow. If the app is not installed, <a href="https://varialwallet.com/" target="_blank" rel="noreferrer">get Varial</a>.</p>
+               <p><strong>Desktop → phone:</strong> Open Varial on your phone, select Testnet, and scan this WalletConnect QR code. Keep this desktop tab open until you approve the connection.</p>
+               <div className="live-qr"><QRCodeSVG value={pairing} size={208} level="M" marginSize={4} title="WalletConnect pairing QR code"/></div>
+               <p><strong>Already browsing on your phone?</strong> Use the button below to open the wallet app directly.</p>
+               <button type="button" className="live-native-open" onClick={openVarial}><SiteIcon name="wallet" size={20}/><span>Open Varial Wallet on this phone</span><SiteIcon name="external" size={17}/></button>
                <details className="live-pairing-fallback">
-                 <summary>Scan QR or copy pairing link instead</summary>
-                 <div className="live-qr"><QRCodeSVG value={pairing} size={208} level="M" marginSize={4} title="WalletConnect pairing QR code"/></div>
+                 <summary>Copy pairing URI (alternative)</summary>
                  <button type="button" className="live-secondary" onClick={copyPairing}><SiteIcon name="copy" size={17}/> Copy pairing link</button>
                  <input aria-label="WalletConnect pairing URI" readOnly value={pairing} onFocus={e=>e.target.select()} spellCheck={false}/>
-                 <p>Use the QR on another device or paste the temporary link into a compatible wallet. Never share the pairing link.</p>
+                 <p>Paste this temporary URI into a compatible wallet if QR scanning is unavailable. Never share the pairing link.</p>
                </details>
              </>}
              <button type="button" className="live-secondary" onClick={()=>connection.current?.abort()}><SiteIcon name="close" size={17}/> Cancel connection</button>
