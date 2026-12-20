@@ -106,31 +106,6 @@
     linear-gradient(0deg, #0b0b0ce6, transparent 30%),
     linear-gradient(180deg, #0b0b0c9e, transparent 18%);
 }
-.hero-orbit {
-  position: absolute;
-  width: 31%;
-  aspect-ratio: 1;
-  top: 24%;
-  left: 38%;
-  border: 1px dashed #f9b17e3b;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.hero-orbit-inner {
-  width: 25%;
-  top: 28%;
-  left: 41%;
-  border-style: solid;
-  border-right-color: #cf8e55;
-}
-.cinematic-playing .hero-orbit {
-  animation: circuit-turn 24s linear infinite;
-  transform-origin: center;
-}
-.cinematic-playing .hero-orbit-inner {
-  animation-direction: reverse;
-  animation-duration: 14s;
-}
 .hero-sweep {
   position: absolute;
   top: 20%;

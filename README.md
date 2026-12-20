@@ -38,12 +38,12 @@
 | Soroban escrow · funding, hash-based settlement and deadline refund | Eight previously recorded transactions plus four confirmed lifecycle smoke-test transactions; [independent evidence](#live-evidence) |
 | Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
 | Desktop wallet gateway · network-switch recovery, activation links, fee preview, funding and transaction receipt | Real desktop wallet funding confirmed on Stellar Testnet December 20, 2026; latest safety improvements merged |
-| AgentGate · cinematic entry, optional Ghost Hand, camera-free voice and keyboard navigation, local wallet ownership verification | Implemented in the latest source; wallet verification uses a fresh SEP-53 signed message and has no transaction or fee. Real-device camera, microphone and wallet approval require manual verification. |
+| AgentGate · cinematic entry, optional Ghost Hand particles and keyboard navigation, local wallet ownership verification | Implemented in the latest source; wallet verification uses a fresh SEP-53 signed message and has no transaction or fee. Real-device camera and wallet approval require manual verification. |
 | Command center · artifact file import, direct task navigation, evidence search | Implemented in the latest source; 12 recorded Testnet transactions searchable by hash, ledger and event |
 | Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Merged in [PR #10](https://github.com/Manu577228/AgentEscrow/pull/10); real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
 | Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
-| Developer verification | 14 contract tests, 20 SDK tests, 44 web wallet/funding/lifecycle/AgentGate tests passed in local recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
+| Developer verification | 14 contract tests, 20 SDK tests, 43 web wallet/funding/lifecycle/AgentGate tests passed in local recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
 | Release deployment | Core lifecycle, AgentGate and command center release merged ([PR #12](https://github.com/Manu577228/AgentEscrow/pull/12), [guided camera PR #13](https://github.com/Manu577228/AgentEscrow/pull/13)); production promotion pending the Vercel deployment quota reset. See [deployment checklist](#release-deployment-checklist). |
 
 > [!NOTE]
@@ -55,12 +55,14 @@ Browser execution remains experimental and Testnet-only. Desktop funding has bee
 
 ## AgentGate — gesture-controlled session entry
 
-<p align="center"><img src="docs/assets/agentgate-preview.webp" width="100%" alt="Earlier AgentGate desktop layout showing the original robot artwork; Ghost Hand and Voice are documented below."></p>
+<p align="center"><img src="docs/assets/agentgate-preview.webp" width="100%" alt="Historical AgentGate layout, before the particle update and removal of rotating rings."></p>
+
+*Historical entry artwork preview; the current entry UI uses a ring-free particle field.*
 
 An optional entry experience appears on the first visit to the homepage in a browser tab. Direct links to the proof lab, execution and evidence remain accessible. Select **AgentGate** in the header to reopen the portal. The cinematic robot is original project artwork, not a biometric scanner or a remote agent service.
 
-1. Choose **Ghost Hand** and select **Enable Ghost Hand**, then grant camera permission. The default visualization draws only tracked hand landmarks, not video pixels. A live preview is a separate optional toggle, and is reset when stopping or changing mode. Camera frames may still contain your face/background internally; position the camera so only your hand is in frame if you do not want your face captured. This is not camera-free sensing. The app loads the pinned MediaPipe Gesture Recognizer (its WASM runtime is served from the application origin and the model's SHA-256 is checked before use). Only model assets are downloaded; webcam frames are processed locally, with no recording, upload or audio capture.
-2. Follow the visible on-screen guide. The camera expands into a large, mirrored cinematic landmark panel, with no face or camera footage shown by default. With local tracking ready, face an open palm toward the camera and keep the whole hand visible, fingers extended, until the hold meter reaches 100%. This wakes the agent and reveals the wallet and guest choices. Lower the hand briefly between gestures. A separate camera toggle, keyboard/mouse alternative, Escape/guest route, and reduced-motion styling are provided.
+1. Choose **Ghost Hand** and select **Enable Ghost Hand**, then grant camera permission. The default visualization draws a 720-point particle hand from tracked landmarks, not video pixels. A live preview is a separate optional toggle, and is reset when stopping or changing mode. Camera frames may still contain your face/background internally; position the camera so only your hand is in frame if you do not want your face captured. This is not camera-free sensing. The app loads the pinned MediaPipe Gesture Recognizer (its WASM runtime is served from the application origin and the model's SHA-256 is checked before use). Only model assets are downloaded; webcam frames are processed locally, with no recording, upload or audio capture.
+2. Follow the visible on-screen guide. The camera expands into a large, mirrored cinematic particle panel, with no face or camera footage shown by default. With local tracking ready, face an open palm toward the camera and keep the whole hand visible, fingers extended, until the hold meter reaches 100%. This wakes the agent and reveals the wallet and guest choices. Lower the hand briefly between gestures. A separate camera toggle, keyboard/mouse alternative, Escape/guest route, and reduced-motion styling are provided.
 3. For verified access, connect a supported **desktop Testnet wallet** and approve a fresh SEP-53 message containing the site origin, wallet public address, random nonce and short expiry. The browser verifies the Ed25519 signature against the connected account and checks the wallet network again. No transaction is constructed or submitted, no fee is charged, and no private key is requested.
 4. The verified local session lasts at most 15 minutes in memory. Reopening the gate, expiry, a detected wallet account/network switch, or a page reload clears the identity. Guests can explore the proof lab, and mobile visitors can use guest access and connect Varial through Live Execution.
 
@@ -74,23 +76,14 @@ An optional entry experience appears on the first visit to the homepage in a bro
 
 Recognition uses real hand landmarks and confidence/hold-time checks, not fabricated scan results. Palm wake tolerates slower inference and one brief missed frame, requires multiple consistent observations, and uses a four-extended-finger geometric fallback when the classifier is unsure. The interface distinguishes no hand, a detected hand without a recognized pose, hold progress, and accepted gestures. If tracking cannot initialize, it reports the timeout and offers retry. After activation, swipe the open palm to choose and hold the thumb/index pinch to select, or hold a thumbs up to request wallet verification. A stable gesture is recognized once until released; keyboard controls are always available. Closing the portal, switching tabs, or stopping the camera releases the media tracks. The signed message is never stored or transmitted by AgentEscrow. Model availability and physical gesture accuracy vary by camera/browser. The updated recognition logic has deterministic regression coverage; physical-camera confirmation remains pending. A phone accelerometer/gyroscope measures movement of the device rather than free-air hand motion; camera-free mid-air gestures require compatible tracking hardware.
 
-### Camera-free voice mode
+### Ghost Hand particle experience
 
-Choose **Voice** from the input methods. AgentGate does not request camera access in this mode. Select **Start private voice** if the browser supports on-device recognition, and use **Prepare on-device English pack** if required. The pack setup is an explicit action and does not activate the microphone. Private voice sets the browser's `processLocally` option and fails closed rather than falling back to a remote service. Alternatively, explicitly select **Allow browser-service voice** after reviewing the notice that the browser's speech provider may process audio remotely. Voice availability depends on browser, language pack, microphone permission and device; there is always a manual/guest alternative.
+The particle hand follows the actual 21 tracked landmarks in real time. Microdots fill the fingers and palm, smooth movement produces short light trails, and the gesture palette communicates the current pose without requiring the live video preview. The warm pinch plume concentrates at the actual thumb/index contact point, thumbs-up highlights the tracked thumb, and a fist produces a tighter, calmer field. The canvas clears when landmarks disappear or the camera stalls: there is no simulated hand. Pausing visual motion or enabling reduced motion removes the trails and animated shimmer while preserving actual tracking and normal gesture controls. No particle position influences the recognized gesture or any wallet action.
 
-| Say (English) | Action |
-| :--- | :--- |
-| Agent wake | Reveal the local access options |
-| Agent choose wallet | Highlight wallet verification |
-| Agent choose guest | Highlight guest access |
-| Agent verify wallet | Request the separate Testnet wallet ownership message approval |
-| Agent enter as guest | Enter the public workspace without wallet verification |
-| Agent stop listening | Immediately abort speech recognition |
-
-Speak the full prefixed phrase. Only finalized, exact commands are accepted; unrelated conversation and all transaction/payment phrases are ignored. Voice starts only from a user action, lasts at most 90 seconds, stops on close, visibility loss, mode switch, explicit stop or wallet verification, and never restarts automatically. Speech activity animates the visualizer; it is not a measured audio waveform. AgentEscrow does not persist audio or arbitrary transcripts. The app does not use voice biometrics or synthesize a claim of identity. Browser speech-service privacy is governed by that provider. Voice has automated mock-recognition tests, not a real-microphone accuracy guarantee. No radar/ultrasonic free-air hardware integration is included.
+The entry portal, main wallpaper and interactive SVG protocol illustration no longer have decorative rotating rings. The proof digest now uses a 16×16 exact-bit matrix instead of a radial ring; the underlying SHA-256 proof and changed-bit count are unchanged. Voice mode, speech recognition and microphone controls have been removed. Manual entry is available without either camera or microphone permission.
 
 > [!IMPORTANT]
-> AgentGate verifies wallet ownership for a **local, per-tab presentation session**, not an authenticated server account or private-data access control. Gestures and voice commands are interface inputs, not authentication or payment authorization. Passkeys, persistent multi-device user accounts and mobile wallet challenge signing are not implemented. Real escrow transfers still require the dedicated wallet transaction approval, contract authorization and Testnet simulation described below. Guest access is intentional; do not use the gate to protect sensitive information.
+> AgentGate verifies wallet ownership for a **local, per-tab presentation session**, not an authenticated server account or private-data access control. Gestures are interface inputs, not authentication or payment authorization. Passkeys, persistent multi-device user accounts and mobile wallet challenge signing are not implemented. Real escrow transfers still require the dedicated wallet transaction approval, contract authorization and Testnet simulation described below. Guest access is intentional; do not use the gate to protect sensitive information.
 
 ---
 
@@ -389,8 +382,8 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
 | JavaScript SDK tests | **20 / 20 passed** (recorded) |
-| Web wallet, funding, lifecycle and AgentGate tests | **44 / 44 passed** in local recorded test runs (12 wallet policy/handoff, 5 funding/recovery, 9 lifecycle/signature, 11 AgentGate gesture/session and exact file import tests, 7 voice command and lifecycle tests) |
-| AgentGate and command center browser checks | **Passed** at 1440, 390 and 320 CSS pixels: no horizontal overflow, camera permission-denial fallback, mock wallet message verification with zero transaction-sign requests, guest session reset, exact-byte file import, hash mismatch protection, and receipt filtering. Real-device gesture accuracy and extension approval remain to be confirmed. |
+| Web wallet, funding, lifecycle and AgentGate tests | **43 / 43 passed** in local recorded test runs (12 wallet policy/handoff, 5 funding/recovery, 9 lifecycle/signature, 11 AgentGate gesture/session and exact file import tests, 6 hand particle geometry and rendering tests) |
+| AgentGate and command center browser checks | **Passed** at 1440, 390 and 320 CSS pixels: no horizontal overflow, camera permission-denial fallback, mock wallet message verification with zero transaction-sign requests, guest session reset, exact-byte file import, hash mismatch protection, and receipt filtering. These checks predate the particle update; the new visualization is covered by deterministic tests. Real-device gesture accuracy and extension approval remain to be confirmed. |
 | Browser responsive lifecycle checks | Automated mock-wallet/read-only checks at 1440, 390 and 320 CSS pixels: lookup, role switch, proof eligibility, deadline refund eligibility, no unsigned submission and no horizontal overflow |
 | GitHub Actions | [PR #10 CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584129927) and [merged main CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed (contract, web, SDK, API; web lint, typecheck, wallet tests and production build) |
 | Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
@@ -487,10 +480,9 @@ npm run testnet:ai-settle
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
 | [apps/web/app/AgentGate.tsx](apps/web/app/AgentGate.tsx) | Optional cinematic entry portal, wallet verification and gesture controls |
-| [apps/web/app/useGestureCamera.ts](apps/web/app/useGestureCamera.ts) | Local camera lifecycle, model integrity and hand landmark visualization |
+| [apps/web/app/useGestureCamera.ts](apps/web/app/useGestureCamera.ts) | Local camera lifecycle, model integrity and particle canvas integration |
 | [apps/web/app/gesture-intent.ts](apps/web/app/gesture-intent.ts) | Confidence, stable-pose, swipe, pinch and intentional action detection |
-| [apps/web/app/voice-input.ts](apps/web/app/voice-input.ts) | Camera-free strict voice-command parsing, bounded recognition sessions and explicit processing mode |
-| [apps/web/app/useGateVoice.ts](apps/web/app/useGateVoice.ts) | Voice recognition lifecycle and tab-visibility cleanup |
+| [apps/web/app/hand-particles.ts](apps/web/app/hand-particles.ts) | Landmark-driven particle geometry, motion interpolation, pose-specific palettes and privacy-safe canvas painting |
 | [apps/web/app/agentgate-session.ts](apps/web/app/agentgate-session.ts) | Fresh, expiring origin-bound SEP-53 message challenge and local signature verification |
 | [apps/web/app/artifact-import.ts](apps/web/app/artifact-import.ts) | Exact UTF-8 file import with byte-preservation checks |
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |
@@ -529,8 +521,7 @@ npm run testnet:ai-settle
 - [ ] Deploy the latest `main` to the existing Vercel web project after quota reset, keeping the current API configuration and the configured WalletConnect project ID/origin allowlist. Do not change plans or expose secrets just to deploy.
 - [ ] Confirm Vercel reports the deployment ready and verify its Git commit matches the source release before updating the production status above.
 - [ ] Test the public commitment lab, scene motion and reduced-motion behavior, responsive menus, live RPC telemetry, and receipt lookup at desktop/mobile sizes.
-- [ ] Test AgentGate on a real camera/device: Ghost Hand (only landmarks), explicit preview reveal/hide, permission denial, wake, swipe/pinch, thumbs-up, stop, guest fallback and actual desktop signed-message ownership verification. Confirm no camera data or transaction signature is sent by AgentGate.
-- [ ] Test voice on real supported browsers/microphones: local English pack, explicit browser-service opt-in, wake/choose/verify/guest commands, stop, timeout, microphone permission denial, unsupported-browser fallback, and no microphone activity after mode switch or wallet prompt.
+- [ ] Test AgentGate on a real camera/device: Ghost Hand (only landmark-derived particles), explicit preview reveal/hide, permission denial, wake, swipe/pinch, thumbs-up, stop, guest fallback and actual desktop signed-message ownership verification. Confirm no camera data or transaction signature is sent by AgentGate.
 - [ ] With fresh Testnet-only accounts, confirm desktop funding, worker proof settlement and a separate expired client refund using actual wallet approval. Check the receipt and explorer for each transaction.
 - [ ] Verify mobile QR and same-device handoff, session approval and signature flow with Varial on a real device.
 - [ ] Record successful verification and any outstanding limitations; do not claim Mainnet readiness or a security audit.
@@ -545,7 +536,7 @@ npm run testnet:ai-settle
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
 - Browser wallet execution remains experimental. Desktop funding was verified on-chain; WalletConnect pairing generation is verified, and the latest lifecycle logic has real programmatically signed Testnet settlement/refund evidence. Actual browser proof/refund approval and real mobile signing remain to be manually verified. The browser supports standard connected Ed25519 wallets; multisig, fee-bumped envelopes and browser attested settlement are outside the current scope.
 - The AI worker runs locally and is not available as a hosted public agent service.
-- AgentGate is an optional local interaction and wallet-proof layer, not a substitute for backend authentication, passkeys, private accounts or transaction authorization. Real camera and speech accuracy, browser compatibility, and desktop extension message approval still require manual device testing.
+- AgentGate is an optional local interaction and wallet-proof layer, not a substitute for backend authentication, passkeys, private accounts or transaction authorization. Real camera accuracy, browser compatibility, and desktop extension message approval still require manual device testing.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
 

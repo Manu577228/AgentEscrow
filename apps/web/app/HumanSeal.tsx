@@ -9,57 +9,62 @@ const hash = async (s: string) =>
   );
 const hex = (a: Uint8Array) =>
   Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
-const ringAngles = Array.from({ length: 128 }, (_, i) => (i * 360) / 128);
-function Ring({ bytes, label }: { bytes: Uint8Array | null; label: string }) {
+const bitPositions = Array.from({ length: 256 }, (_, bit) => bit);
+function BitField({
+  bytes,
+  against,
+  label,
+}: {
+  bytes: Uint8Array | null;
+  against?: Uint8Array | null;
+  label: string;
+}) {
   return (
-    <div className="fracture-ring">
+    <div className="fracture-bitfield">
       <svg
-        viewBox="0 0 200 200"
+        viewBox="0 0 176 176"
         role="img"
-        aria-label={label + " digest visualization"}
+        aria-label={label + " 256-bit digest matrix"}
       >
-        <circle
-          cx="100"
-          cy="100"
-          r="94"
-          fill="none"
-          stroke="#f9773d"
-          strokeDasharray="1 5"
+        <rect
+          x="1"
+          y="1"
+          width="174"
+          height="174"
+          rx="5"
+          fill="#101214"
+          stroke="#8d6348"
+          strokeOpacity=".5"
         />
-        <circle
-          cx="100"
-          cy="100"
-          r="79"
-          fill="none"
-          stroke="#f9773d"
-          opacity=".3"
-        />
-        {ringAngles.map((angle, i) => {
-          const v = bytes ? (bytes[i >> 2] >> (6 - 2 * (i % 4))) & 3 : 0;
+        {bitPositions.map((bit) => {
+          const set = bytes ? (bytes[bit >> 3] >> (7 - (bit % 8))) & 1 : 0;
+          const changed = Boolean(
+            bytes &&
+              against &&
+              ((bytes[bit >> 3] ^ against[bit >> 3]) >> (7 - (bit % 8))) & 1,
+          );
           return (
-            <path
-              key={angle}
-              d={`M100 13v${5 + v * 12}`}
-              transform={`rotate(${angle} 100 100)`}
-              stroke={v === 3 ? "#f5eee4" : "#ff9b5d"}
-              opacity={bytes ? 0.35 + v * 0.2 : 0.15}
-              strokeWidth="2"
+            <rect
+              key={bit}
+              x={8 + (bit % 16) * 10}
+              y={8 + Math.floor(bit / 16) * 10}
+              width="7.4"
+              height="7.4"
+              rx=".8"
+              fill={set ? "#ffbc8d" : "#292521"}
+              stroke={changed ? "#6af3d4" : "none"}
+              strokeWidth={changed ? 1.15 : 0}
+              opacity={bytes ? 1 : 0.52}
             />
           );
         })}
-        <path
-          d="M100 73 123 86v28l-23 13-23-13V86Z"
-          fill="#171512"
-          stroke="#f9773d"
-        />
-        <path
-          d="M91 95h18M91 105h18m-5-17-5 24m10-24-5 24"
-          stroke="#ffba85"
-          strokeWidth="1.45"
-          opacity=".9"
-        />
       </svg>
       <code>{bytes ? hex(bytes) : "Awaiting computation"}</code>
+      {bytes && against && (
+        <small className="fracture-bit-legend">
+          <i /> Outline indicates a changed bit
+        </small>
+      )}
     </div>
   );
 }
@@ -121,7 +126,7 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
             <span>Original artifact</span>
             <span>SHA-256</span>
           </div>
-          <Ring bytes={a} label="Original" />
+          <BitField bytes={a} label="Original" />
           <code className="fracture-sample">{original}</code>
         </div>
         <div className="fracture-axis">
@@ -132,7 +137,7 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
             <span>Mutated artifact</span>
             <span>SHA-256</span>
           </div>
-          <Ring bytes={b} label="Mutated" />
+          <BitField bytes={b} against={a} label="Mutated" />
           <code className="fracture-sample">
             {original.slice(0, -1)}
             <b>{mutated ? "!" : "."}</b>

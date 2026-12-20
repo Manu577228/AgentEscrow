@@ -400,8 +400,6 @@ export default function Home() {
           </div>
           <div className="hero-art-frame" aria-hidden="true">
             <div key={scene} className="hero-art" />
-            <div className="hero-orbit hero-orbit-outer" />
-            <div className="hero-orbit hero-orbit-inner" />
             <div className="hero-sweep" />
             <span className="hero-art-corner hero-art-corner-top" />
             <span className="hero-art-corner hero-art-corner-bottom" />
