@@ -32,17 +32,17 @@
 
 | Area | Verified status |
 | :--- | :--- |
-| Cinematic interface · five scenes, manual playback and responsive proof lab | Deployed; refreshed agent-economy artwork included in repository, pending production publication |
+| Cinematic interface · five project-specific wallpapers, manual playback, responsive proof lab | Five refreshed wallpapers verified in production; latest repository adds a complete typography and interface refinement |
 | SHA-256 commit / verify · Proof Fracture avalanche visualization | Deployed; local browser computation |
 | Soroban escrow · funding, hash-based settlement and deadline refund | Recorded successful Testnet transactions (8 total) |
 | Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
 | Desktop wallet gateway · optional funding and transaction receipt | Deployed; wallet-signed funding confirmation pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
-| Same-device **Open Varial Wallet** / native app handoff | Implemented and merged; production deployment and phone approval test pending |
+| Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
 | Developer verification | 14 contract tests and 20 SDK tests passed in recorded runs; 7 wallet-policy and handoff-URL tests passed locally; latest frontend build and TypeScript check passed |
 
 > [!NOTE]
-> **Release snapshot · December 20, 2026 (IST).** The public frontend was last verified on [`f6fa854`](https://github.com/Manu577228/AgentEscrow/commit/f6fa854eba8b6732a2942edb2e2fc004b7cfc364). The same-device mobile improvement is merged in [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4); Vercel has not yet published it because of its daily deployment quota. Until the new button appears, use the live QR/copy pairing path or the read-only lab. The production WalletConnect project ID is configured; no new project ID is required for visitors.
+> **Release snapshot · December 20, 2026 (IST).** The five project-specific JPEG wallpapers and the native wallet handoff from [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4) were deployed in [`5fcda09`](https://github.com/Manu577228/AgentEscrow/commit/5fcda09030677287a968037c1eba0a23eaa3e834). The latest repository also includes a cohesive final visual pass: self-hosted fonts, responsive navigation, a clearer proof engine and wallet switch, accessible controls, and explorer-ready evidence panels. The production WalletConnect project ID is configured; no project ID is required for visitors. The desktop/mobile signing flow still requires real-wallet confirmation.
 
 The browser funding flow is experimental and Testnet-only. Successful CLI transactions and verified pairing-request generation do **not** establish a new wallet-signed on-chain transaction.
 
@@ -52,9 +52,9 @@ The browser funding flow is experimental and Testnet-only. Successful CLI transa
 
 <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> **[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
 
-The interface uses AgentEscrow's copper, charcoal and off-white identity, oversized editorial typography, and a dedicated cryptographic workspace rather than a conventional crypto dashboard. Five original cinematic scenes visualize the agent economy, immutable commitment, escrow custody, exact-byte proof and settlement. The JPEG wallpapers are upscaled to 3840×2160 for desktop, with optimized 1440×810 versions for mobile.
+The interface uses AgentEscrow's copper, charcoal and warm ivory identity, self-hosted Space Grotesk and Manrope typography, consistent geometric line icons, and a dedicated cryptographic workspace rather than a conventional crypto dashboard. Sticky navigation and the mobile-friendly execution switch keep the proof, ledger and wallet tools accessible. Five original cinematic scenes visualize the agent economy, immutable commitment, escrow custody, exact-byte proof and settlement. The JPEG wallpapers are upscaled to 3840×2160 for desktop, with optimized 1440×810 versions for mobile.
 
-1. Paste the exact public artifact text into the input.
+1. Paste the exact public artifact text into the input, or select **Use sample** to load `abc`.
 2. Select **Generate commitment** to compute SHA-256 using the browser's Web Crypto API.
 3. Copy the 64-character hexadecimal hash.
 4. Switch to **VERIFY**, paste the expected hash and the original artifact, then select **Verify exact bytes**. The result is MATCH or MISMATCH.
@@ -93,7 +93,7 @@ For a quick reproducible check, enter `abc` (exactly three bytes, no newline). S
 | <img src="docs/assets/readme-icons/scan-check.svg" width="19" height="19" align="absmiddle" alt=""> Human-readable transaction explorer links | Implemented |
 | <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Desktop wallet signing | Implemented; end-to-end signing test pending |
 | <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Mobile WalletConnect gateway | Production pairing-request generation verified; phone session approval pending |
-| <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Same-device native wallet handoff | Merged; production release pending; QR/copy fallback retained |
+| <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Same-device native wallet handoff | Deployed; actual phone approval pending; QR/copy fallback retained |
 | <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected escrow funding | Implemented; live wallet confirmation pending |
 | <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Browser proof settlement / expiry refund | Not implemented; contract and CLI evidence available |
 
@@ -395,6 +395,8 @@ npm run testnet:ai-settle
 | [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
 | [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five original cinematic wallpapers · 4K upscaled JPEGs and lightweight mobile variants |
+| [apps/web/public/fonts/](apps/web/public/fonts/) | Self-hosted Space Grotesk and Manrope · SIL Open Font License |
+| [apps/web/app/SiteIcon.tsx](apps/web/app/SiteIcon.tsx) | Consistent interface icon system |
 | [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
 | [contracts/escrow/](contracts/escrow/) | Soroban contract and native tests |
 | [packages/sdk/](packages/sdk/) | SDK, artifact preparation, Testnet runners and tests |
@@ -416,7 +418,7 @@ npm run testnet:ai-settle
 
 - **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
-- Browser wallet funding remains experimental. WalletConnect is configured on production and pairing generation has been verified; native handoff deployment, real-device approval and wallet-signed on-chain funding remain unverified. Browser settlement/refund actions are not implemented.
+- Browser wallet funding remains experimental. WalletConnect is configured on production and pairing generation has been verified; real-device approval and wallet-signed on-chain funding remain unverified. Browser settlement/refund actions are not implemented.
 - The AI worker runs locally and is not available as a hosted public agent service.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.

@@ -1,62 +1,86 @@
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
 import HumanSeal from "./HumanSeal";
 import LiveExecution from "./LiveExecution";
+import SiteIcon,{type IconName} from "./SiteIcon";
 
-const CONTRACT = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
-const stages = ["AGREE", "LOCK", "PROVE", "RELEASE"];
-const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), n => n.toString(16).padStart(2, "0")).join("");
+const CONTRACT="CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
+const stages:{title:string;detail:string;icon:IconName}[]=[
+  {title:"Agree",detail:"Commit exact bytes",icon:"hash"},
+  {title:"Lock",detail:"Fund escrow",icon:"lock"},
+  {title:"Prove",detail:"Match the artifact",icon:"proof"},
+  {title:"Release",detail:"Settle or refund",icon:"release"},
+];
+const hex=(buffer:ArrayBuffer)=>Array.from(new Uint8Array(buffer),n=>n.toString(16).padStart(2,"0")).join("");
 
-export default function ProofToPayStudio() {
-  const [artifact, setArtifact] = useState("");
-  const [mode, setMode] = useState<"generate" | "verify">("generate");
-  const [expected, setExpected] = useState("");
-  const [digest, setDigest] = useState("");
-  const match = !!digest && digest === expected.trim().toLowerCase();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+export default function ProofToPayStudio(){
+  const [artifact,setArtifact]=useState("");
+  const [mode,setMode]=useState<"generate"|"verify">("generate");
+  const [expected,setExpected]=useState("");
+  const [digest,setDigest]=useState("");
+  const match=!!digest&&digest===expected.trim().toLowerCase();
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState("");
+  const [copyFeedback,setCopyFeedback]=useState(false);
+  const byteCount=new TextEncoder().encode(artifact).length;
 
-  async function prepare() {
-    setBusy(true);
-    setMessage("");
-    try {
-      const bytes = new TextEncoder().encode(artifact);
-      if (!bytes.length) throw new Error("Enter your public deliverable first.");
-      if (bytes.length > 65536) throw new Error("Maximum artifact size is 64 KiB.");
-      if (mode === "verify" && !/^[a-fA-F0-9]{64}$/.test(expected.trim())) throw new Error("Enter a valid 64-character SHA-256 commitment.");
-      setDigest(hex(await crypto.subtle.digest("SHA-256", bytes)));
-      setMessage(mode === "verify" ? "Comparison performed locally. No on-chain proof has been submitted." : "Commitment generated locally. No wallet transaction has been submitted.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to generate commitment.");
-    } finally { setBusy(false); }
+  function invalidate(){setDigest("");setMessage("");setCopyFeedback(false);}
+  async function prepare(){
+    setBusy(true);setMessage("");setCopyFeedback(false);
+    try{
+      const bytes=new TextEncoder().encode(artifact);
+      if(!bytes.length)throw new Error("Enter your public deliverable first.");
+      if(bytes.length>65536)throw new Error("Maximum artifact size is 64 KiB.");
+      if(mode==="verify"&&!/^[a-fA-F0-9]{64}$/.test(expected.trim()))throw new Error("Enter a valid 64-character SHA-256 commitment.");
+      setDigest(hex(await crypto.subtle.digest("SHA-256",bytes)));
+      setMessage(mode==="verify"?"Compared locally. No on-chain proof submitted.":"Generated locally. No wallet transaction submitted.");
+    }catch(error){setMessage(error instanceof Error?error.message:"Unable to generate commitment.");}
+    finally{setBusy(false);}
+  }
+  async function copyDigest(){
+    try{await navigator.clipboard.writeText(digest);setCopyFeedback(true);setMessage("SHA-256 commitment copied.");}
+    catch{setMessage("Clipboard unavailable. Select and copy the hash manually.");}
   }
 
   return <section id="proof-to-pay" className="proof-studio" aria-labelledby="proof-title">
-    <div className="proof-masthead"><span>AGENTESCROW® / PROTOCOL EXPERIMENT 001</span><span>STELLAR TESTNET <b>●</b> EXPERIMENTAL</span></div>
     <div className="proof-headline">
-      <div className="proof-index">[ THE NEW PAYMENT PRIMITIVE ]<span>01—04</span></div>
-      <h2 id="proof-title">WORK.<br/><span>PROVEN.</span><br/><em>PAID.</em></h2>
-      <div className="proof-intro"><svg className="proof-asterisk" width="76" height="76" viewBox="0 0 76 76" fill="none" aria-hidden="true" style={{display:"block",color:"#ff5b20",maxWidth:"100%",flexShrink:0}}><path d="M38 3 73 23v30L38 73 3 53V23L38 3Z" stroke="currentColor" strokeWidth="1.6"/><path d="M38 13 63 27v22L38 63 13 49V27L38 13Z" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 4"/><path d="M24 38l10 10 19-21" stroke="currentColor" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter"/><path d="M38 3v10M73 23l-10 4M3 53l10-4M38 63v10" stroke="currentColor" strokeWidth="1.6"/></svg><p>Payment should follow evidence.<br/>Not reputation. Not promises.<br/><strong>Proof-to-Pay turns exact-byte commitments into enforceable conditions.</strong></p><a href={`https://stellar.expert/explorer/testnet/contract/${CONTRACT}`} target="_blank" rel="noreferrer">VIEW DEPLOYED CONTRACT <span aria-hidden="true">↗</span></a></div>
-    </div>
-    <div className="proof-track" aria-label="Escrow protocol stages">{stages.map((stage,i)=><div className="proof-track-item" key={stage}><span>0{i+1} /</span><strong>{stage}</strong><span aria-hidden="true">{i===3?"■":"↗"}</span></div>)}</div>
-    <div className="proof-lab">
-      <div className="proof-lab-intro"><span className="proof-section-number">/ 01</span><h3>Make it<br/><i>verifiable.</i></h3><p>Every agreement begins with a precise commitment. Type the exact public deliverable and create its cryptographic hash. The bytes never leave your browser.</p><div className="proof-bracket">SHA—256<br/>LOCAL COMPUTATION<br/>NO CUSTODY / NO TRANSFER</div></div>
-      <div className="proof-terminal">
-        <div className="proof-terminal-top"><span><i /> PROOF ENGINE</span><span>CLIENT SIDE / ACTIVE</span></div>
-        <div className="proof-mode" role="group" aria-label="Proof engine mode">{(["generate","verify"] as const).map((m,i)=><button key={m} type="button" disabled={busy} aria-pressed={mode===m} onClick={()=>{setMode(m);setDigest("");setMessage("");}}><small>0{i+1} /</small><strong>{m==="generate"?"COMMIT":"VERIFY"}</strong><span>{m==="generate"?"Create hash":"Compare evidence"}</span></button>)}</div>
-        {mode==="verify" && <div className="proof-expected"><label htmlFor="proof-expected">00 / EXPECTED SHA-256 COMMITMENT</label><input id="proof-expected" value={expected} disabled={busy} onChange={e=>{setExpected(e.target.value);setDigest("");setMessage("");}} placeholder="Paste the 64-character commitment" spellCheck={false} autoComplete="off" /><small>{expected.trim().length} / 64 CHARACTERS</small></div>}
-        <label htmlFor="proof-artifact">01 / PUBLIC DELIVERABLE INPUT</label>
-        <textarea id="proof-artifact" rows={6} disabled={busy} value={artifact} onChange={e=>{setArtifact(e.target.value);setDigest("");setMessage("");}} placeholder="Enter the exact artifact text to commit…" spellCheck={false}/>
-        <div className="proof-input-foot"><span>UTF-8 · MAX 64 KiB</span><span>{new TextEncoder().encode(artifact).length.toLocaleString()} BYTES</span></div>
-        <button className="proof-generate" type="button" disabled={busy || !artifact.length || (mode==="verify" && !/^[a-fA-F0-9]{64}$/.test(expected.trim()))} onClick={prepare}><span>{busy?"COMPUTING…":mode==="verify"?"VERIFY EXACT BYTES":"GENERATE COMMITMENT"}</span><span aria-hidden="true">↗</span></button>
-        <div className="proof-result"><div className="proof-result-label"><span>02 / CRYPTOGRAPHIC HASH</span><span>{digest?(mode==="verify"?"COMPARISON COMPLETE":"COMMITMENT GENERATED"):"AWAITING INPUT"}</span></div><code>{digest || "————————————————————————————————————————————————————————————————"}</code>{digest && <button type="button" onClick={()=>navigator.clipboard.writeText(digest)}>COPY HASH ↗</button>}</div>
-        {mode==="verify" && digest && <div className={`proof-verdict ${match?"is-match":"is-mismatch"}`} role="status"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 2 42 13v18L22 42 2 31V13Z" stroke="currentColor" strokeWidth="1.5"/>{match?<path d="m12 22 7 7 13-14" stroke="currentColor" strokeWidth="3"/>:<path d="m15 15 14 14m0-14L15 29" stroke="currentColor" strokeWidth="3"/>}</svg><div><small>LOCAL / EXACT-BYTE COMPARISON</small><strong>{match?"MATCH.":"MISMATCH."}</strong><p>{match?"The artifact matches the supplied commitment.":"The artifact does not match the supplied commitment."}</p></div></div>}
-        {message && <p className="proof-message" role="status">{message}</p>}
+      <div className="proof-heading-block"><p className="eyebrow"><SiteIcon name="proof" size={17}/> The payment primitive</p><h2 id="proof-title">Work.<br/><span>Proven.</span><br/>Paid.</h2></div>
+      <div className="proof-intro"><div className="proof-seal" aria-hidden="true"><SiteIcon name="proof" size={48}/></div>
+        <h3>Payment follows evidence.</h3>
+        <p>Proof-to-Pay turns exact-byte commitments into enforceable conditions. Explore the cryptography without connecting a wallet.</p>
+        <a className="text-link" href={`https://stellar.expert/explorer/testnet/contract/${CONTRACT}`} target="_blank" rel="noreferrer">View deployed contract <SiteIcon name="external" size={17}/></a>
       </div>
     </div>
-    <HumanSeal key={mode==="verify" && match ? digest : "unverified"} digest={mode==="verify" && match ? digest : ""}/>
+    <div className="proof-track" aria-label="Escrow protocol stages">{stages.map((stage,i)=><div className="proof-track-item" key={stage.title}>
+      <div className="stage-icon"><SiteIcon name={stage.icon} size={25}/></div><div><strong>{stage.title}</strong><span>{stage.detail}</span></div>{i<3&&<SiteIcon className="stage-next" name="right" size={17}/>}
+    </div>)}</div>
+    <div id="proof-lab" className="proof-lab">
+      <div className="proof-lab-intro">
+        <p className="dark-eyebrow"><SiteIcon name="hash" size={18}/> Commitment lab</p>
+        <h3>Make it<br/><i>verifiable.</i></h3>
+        <p>Hash the exact artifact. Then compare it against an agreed commitment. Your input stays in the browser.</p>
+        <div className="proof-attributes"><span><SiteIcon name="terminal" size={19}/> Local SHA-256</span><span><SiteIcon name="lock" size={19}/> No custody or transfer</span><span><SiteIcon name="proof" size={19}/> Exact-byte comparison</span></div>
+      </div>
+      <div className="proof-terminal">
+        <div className="proof-terminal-top"><span><SiteIcon name="terminal" size={18}/> Proof engine</span><span className="local-status"><i/> Browser-side</span></div>
+        <div className="proof-mode" role="group" aria-label="Proof engine mode">{(["generate","verify"] as const).map(m=><button key={m} type="button" disabled={busy} aria-pressed={mode===m} onClick={()=>{setMode(m);invalidate();}}><SiteIcon name={m==="generate"?"hash":"compare"} size={23}/><div><strong>{m==="generate"?"Commit":"Verify"}</strong><span>{m==="generate"?"Create hash":"Compare evidence"}</span></div></button>)}</div>
+        {mode==="verify"&&<div className="proof-expected"><label htmlFor="proof-expected">Expected SHA-256 commitment</label><input id="proof-expected" value={expected} disabled={busy} onChange={e=>{setExpected(e.target.value);invalidate();}} placeholder="Paste the 64-character commitment" spellCheck={false} autoComplete="off"/><small>{expected.trim().length} / 64 characters</small></div>}
+        <div className="proof-input-label"><label htmlFor="proof-artifact">Public artifact text</label><button type="button" disabled={busy} className="sample-button" onClick={()=>{setArtifact("abc");invalidate();}}>Use sample <SiteIcon name="arrow" size={15}/></button></div>
+        <textarea id="proof-artifact" rows={5} disabled={busy} value={artifact} onChange={e=>{setArtifact(e.target.value);invalidate();}} placeholder="Enter the exact artifact text to commit…" spellCheck={false}/>
+        <div className="proof-input-foot"><span>UTF-8 · Max 64 KiB</span><span>{byteCount.toLocaleString()} bytes</span></div>
+        <button className="proof-generate" type="button" disabled={busy||!artifact.length||byteCount>65536||(mode==="verify"&&!/^[a-fA-F0-9]{64}$/.test(expected.trim()))} onClick={prepare}><span><SiteIcon name={mode==="verify"?"compare":"hash"} size={20}/>{busy?"Computing…":mode==="verify"?"Verify exact bytes":"Generate commitment"}</span><SiteIcon name="arrow" size={20}/></button>
+        {byteCount>65536&&<p className="proof-message" role="alert">Maximum artifact size is 64 KiB.</p>}
+        <div className="proof-result">
+          <div className="proof-result-label"><span>SHA-256 digest</span><span>{digest?(mode==="verify"?"Comparison complete":"Commitment generated"):"Awaiting input"}</span></div>
+          {digest?<><code>{digest}</code><button type="button" className="proof-copy" onClick={copyDigest}><SiteIcon name={copyFeedback?"check":"copy"} size={17}/>{copyFeedback?"Copied":"Copy hash"}</button></>:<p className="proof-empty">The 64-character digest will appear here.</p>}
+        </div>
+        {mode==="verify"&&digest&&<div className={`proof-verdict ${match?"is-match":"is-mismatch"}`} role="status"><SiteIcon name={match?"proof":"close"} size={38}/><div><small>Local comparison</small><strong>{match?"Match":"Mismatch"}</strong><p>{match?"The artifact matches the supplied commitment.":"The artifact does not match the supplied commitment."}</p></div></div>}
+        {message&&<p className="proof-message" role="status">{message}</p>}
+      </div>
+    </div>
+    <HumanSeal key={mode==="verify"&&match?digest:"unverified"} digest={mode==="verify"&&match?digest:""}/>
     <LiveExecution digest={digest} artifact={artifact}/>
-    <div className="proof-colophon"><span>DESIGNED FOR AUTONOMOUS COMMERCE.</span><span>NOT A SIMULATED PAYMENT. REAL LOCAL CRYPTOGRAPHY.</span><span>© AGENTESCROW</span></div>
+    <p className="proof-colophon"><SiteIcon name="info" size={16}/> Local proof demonstrates byte equality, not a payment or proof of work quality. Testnet execution is optional.</p>
   </section>;
 }

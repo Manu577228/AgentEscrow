@@ -2,6 +2,7 @@
 
 import {useState,useRef,useEffect} from "react";
 import { QRCodeSVG } from "qrcode.react";
+import SiteIcon from "./SiteIcon";
 import {connectDesktop,connectMobile,mobileConfigured,varialPairingLink,VARIAL_APP_LINK,type ExecutionWallet} from "./execution-wallet";
 const ID="CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
 const RPC="https://soroban-testnet.stellar.org";
@@ -45,7 +46,7 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
    catch(e){setStatus(e instanceof Error?e.message:"Could not open Varial.");}
  }
  async function copyPairing(){
-   try{await navigator.clipboard.writeText(pairing);setStatus("Pairing link copied. Open Varial, switch to Testnet, then paste it into the QR scanner.");}
+   try{await navigator.clipboard.writeText(pairing);setStatus("Pairing link copied. Use it in a compatible wallet, or scan the QR on another device.");}
    catch{setStatus("Select and copy the pairing link below manually.");}
  }
  async function fund(){if(lock.current||receipt||!enabled)return;lock.current=true;setBusy(true);setStatus("Validating agreement…");try{
@@ -67,64 +68,71 @@ export default function LiveExecution({digest,artifact}:{digest:string;artifact:
  setStatus("Submitted. Waiting for ledger confirmation…");for(let i=0;i<45;i++){const result=await server.getTransaction(hash);if(result.status==="SUCCESS"){setReceipt({...pending,confirmed:true});setStatus("FUNDED / confirmed on ledger "+result.ledger);return}if(result.status==="FAILED")throw Error("Transaction failed on-chain.");await new Promise(r=>setTimeout(r,2000))}setStatus("Confirmation pending. Inspect the transaction in StellarExpert.");
  }catch(e){setStatus(e instanceof Error?e.message:"Funding failed.");}finally{setSigningMobile(false);lock.current=false;setBusy(false)}}
  return (
-   <section className="live-execution" id="live-execution">
-     <div className="hs-top"><span>EXECUTION / 004</span><span>STELLAR TESTNET ONLY</span></div>
+   <section className="live-execution" id="live-execution" aria-labelledby="execution-title">
      <div className="live-grid">
-       <div>
-         <svg viewBox="0 0 200 200" className={"live-vault "+(busy?"live-busy":"")} fill="none" aria-hidden="true"><circle cx="100" cy="100" r="90" stroke="currentColor" strokeDasharray="2 7"/><ellipse cx="100" cy="100" rx="85" ry="35" stroke="currentColor" transform="rotate(30 100 100)"/><ellipse cx="100" cy="100" rx="85" ry="35" stroke="currentColor" transform="rotate(-30 100 100)"/><path d="M100 45 148 72v56l-48 27-48-27V72Z M100 45v55l48 28M100 100l-48 28M52 72l48 28 48-28" stroke="currentColor" strokeWidth="2"/></svg>
-         <h3>REAL WORK.<br/><em>REAL EXECUTION.</em></h3>
+       <div className="live-intro">
+         <div className="live-visual" aria-hidden="true"><span><SiteIcon name="lock" size={16}/> Conditional custody</span></div>
+         <p className="dark-eyebrow"><SiteIcon name="wallet" size={19}/> Optional Testnet execution</p>
+         <h3 id="execution-title">Real work.<br/><em>Real execution.</em></h3>
+         <p>Connect a Testnet wallet and fund an agreement against your exact artifact commitment. The read-only proof lab stays available.</p>
+         <div className="live-terms"><span><SiteIcon name="wallet" size={18}/> <strong>0.1 XLM</strong> Testnet</span><span><SiteIcon name="clock" size={18}/> <strong>10 min</strong> deadline</span></div>
        </div>
        <div className="live-controls">
-         <label className="live-toggle"><input type="checkbox" checked={enabled} disabled={busy} onChange={e=>setEnabled(e.target.checked)}/> Enable optional Testnet execution</label>
-         <p>Read-only lab remains available. No Mainnet support. Funding is experimental.</p>
+         <label className="live-toggle">
+           <input type="checkbox" role="switch" aria-label="Enable optional Testnet execution" checked={enabled} disabled={busy} onChange={e=>setEnabled(e.target.checked)}/>
+           <span className="toggle-copy"><strong>Enable Testnet execution</strong><small>{enabled?"Wallet connection available":"Read-only mode"}</small></span>
+           <span className="switch-track" aria-hidden="true"><span/></span>
+         </label>
+         <p className="live-safety"><SiteIcon name="info" size={17}/> Testnet only. No Mainnet support. Funding is experimental.</p>
          {enabled&&<>
            <div className="live-wallet-grid" aria-label="Wallet providers">
              <button type="button" className="live-wallet-option" disabled={busy||!!receipt} onClick={()=>connect("desktop")}>
-               <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="21" height="15" rx="2"/><path d="M10 24h8m-4-5v5M8 11l4 3 7-6"/></svg>
-               <span><strong>Desktop wallet</strong><small>Freighter / Varial extension</small></span><span className="live-wallet-arrow" aria-hidden="true">↗</span>
+               <SiteIcon name="desktop" size={25}/>
+               <span><strong>Desktop wallet</strong><small>Freighter / Varial extension</small></span><SiteIcon name="external" size={16} className="live-wallet-arrow"/>
              </button>
              <button type="button" className="live-wallet-option" disabled={!mobileConfigured||busy||!!receipt} onClick={()=>connect("mobile")}>
-               <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="8" y="3" width="12" height="22" rx="2.5"/><path d="M12 6h4m-3 16h2M3 10l3 3-3 3m22-6-3 3 3 3"/></svg>
-               <span><strong>Mobile wallet</strong><small>{mobileConfigured?"WalletConnect / Varial":"Configuration required"}</small></span><span className="live-wallet-arrow" aria-hidden="true">↗</span>
+               <SiteIcon name="mobile" size={25}/>
+               <span><strong>Mobile wallet</strong><small>{mobileConfigured?"WalletConnect / Varial":"Configuration required"}</small></span><SiteIcon name="external" size={16} className="live-wallet-arrow"/>
              </button>
            </div>
            {!mobileConfigured&&<p className="live-wallet-note">Mobile pairing is not configured on this deployment. Desktop signing and read-only verification remain available.</p>}
-           {mobileConfigured&&<p className="live-wallet-note">On iPhone or Android, switch Varial to Testnet. Pair directly on your phone — no second device needed. Keep this page open.</p>}
+           {mobileConfigured&&<p className="live-wallet-note">On iPhone or Android, switch Varial to Testnet. Pair directly on your phone; keep this page open.</p>}
            {connectingMobile&&<div className="live-pairing">
-             <div className="live-pairing-head"><strong>SECURE PAIRING</strong><span>TESTNET</span></div>
+             <div className="live-pairing-head"><strong><SiteIcon name="lock" size={17}/> Secure pairing</strong><span>Testnet</span></div>
              {pairing&&<>
-               <button type="button" className="live-native-open" onClick={openVarial}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8V6a2 2 0 0 1 2-2h10m-2 10h8m-3.5 0h.1M14 1l4 4m0-4v4h-4"/></svg><span>OPEN VARIAL WALLET</span><span aria-hidden="true">↗</span></button>
+               <button type="button" className="live-native-open" onClick={openVarial}><SiteIcon name="wallet" size={20}/><span>Open Varial Wallet</span><SiteIcon name="external" size={17}/></button>
                <p>Approve the request in the wallet app, then switch back to AgentEscrow. If the app is not installed, <a href="https://varialwallet.com/" target="_blank" rel="noreferrer">get Varial</a>.</p>
                <details className="live-pairing-fallback">
                  <summary>Scan QR or copy pairing link instead</summary>
                  <div className="live-qr"><QRCodeSVG value={pairing} size={208} level="M" marginSize={4} title="WalletConnect pairing QR code"/></div>
-                 <button type="button" onClick={copyPairing}>COPY PAIRING LINK</button>
+                 <button type="button" className="live-secondary" onClick={copyPairing}><SiteIcon name="copy" size={17}/> Copy pairing link</button>
                  <input aria-label="WalletConnect pairing URI" readOnly value={pairing} onFocus={e=>e.target.select()} spellCheck={false}/>
                  <p>Use the QR on another device or paste the temporary link into a compatible wallet. Never share the pairing link.</p>
                </details>
              </>}
-             <button type="button" className="live-secondary" onClick={()=>connection.current?.abort()}>CANCEL CONNECTION</button>
+             <button type="button" className="live-secondary" onClick={()=>connection.current?.abort()}><SiteIcon name="close" size={17}/> Cancel connection</button>
            </div>}
-           <div className="live-connected"><span>{client?(kind==="mobile"?"WALLETCONNECT / TESTNET":"FREIGHTER / TESTNET"):"NO WALLET CONNECTED"}</span>{client&&<><code>{client}</code><button className="live-secondary" type="button" disabled={busy} onClick={disconnect}>DISCONNECT</button></>}</div>
-           <label htmlFor="live-worker">Worker public G-address (different wallet)</label>
+           <div className="live-connected"><span><SiteIcon name={client?"check":"wallet"} size={17}/>{client?(kind==="mobile"?"WalletConnect / Testnet":"Freighter / Testnet"):"No wallet connected"}</span>{client&&<><code>{client}</code><button className="live-secondary" type="button" disabled={busy} onClick={disconnect}>Disconnect</button></>}</div>
+           <label htmlFor="live-worker">Worker public G-address <small>(different wallet)</small></label>
            <input id="live-worker" value={worker} disabled={busy||!!receipt} onChange={e=>setWorker(e.target.value)} placeholder="G…" spellCheck={false} autoCapitalize="characters" autoCorrect="off"/>
-           <code>COMMITMENT: {digest||"Generate in proof lab above"}</code>
+           <div className="live-commitment"><span><SiteIcon name="hash" size={17}/> Artifact commitment</span><code>{digest||"Generate in the proof lab above"}</code></div>
            <p>Locks 0.1 Testnet XLM + network fees. Deadline: 10 minutes after current ledger time. Refund after expiry requires a separate contract call; not automatic.</p>
-           <button type="button" disabled={busy||!client||!worker||!digest||!!receipt} onClick={fund}>SIMULATE &amp; FUND ESCROW</button>
-           {signingMobile&&<button type="button" className="live-native-open" onClick={()=>{window.location.href=VARIAL_APP_LINK;}}>OPEN VARIAL TO APPROVE <span aria-hidden="true">↗</span></button>}
-           <div className="live-wallet-links"><a href="https://www.freighter.app/" target="_blank" rel="noreferrer">Get desktop wallet</a><a href="https://varialwallet.com/" target="_blank" rel="noreferrer">Get mobile wallet</a></div>
+           <button type="button" className="live-fund" disabled={busy||!client||!worker||!digest||!!receipt} onClick={fund}><SiteIcon name="lock" size={19}/> Simulate &amp; fund escrow <SiteIcon name="arrow" size={19}/></button>
+           {signingMobile&&<button type="button" className="live-native-open" onClick={()=>{window.location.href=VARIAL_APP_LINK;}}>Open Varial to approve <SiteIcon name="external" size={17}/></button>}
+           <div className="live-wallet-links"><a href="https://www.freighter.app/" target="_blank" rel="noreferrer">Get desktop wallet <SiteIcon name="external" size={14}/></a><a href="https://varialwallet.com/" target="_blank" rel="noreferrer">Get mobile wallet <SiteIcon name="external" size={14}/></a></div>
          </>}
-         <p role="status" aria-live="polite">{status}</p>
+         {status&&<p className="live-status" role="status" aria-live="polite">{status}</p>}
          {receipt&&<div className="live-receipt">
-           <strong>{receipt.confirmed?"CONFIRMED FUNDING":"TRANSACTION / CHECK STATUS"}</strong>
+           <strong><SiteIcon name={receipt.confirmed?"proof":"clock"} size={19}/>{receipt.confirmed?"Confirmed funding":"Transaction / check status"}</strong>
            <code>{receipt.hash}</code>
-           <a href={"https://stellar.expert/explorer/testnet/tx/"+receipt.hash} target="_blank" rel="noreferrer">VIEW ON STELLAREXPERT</a>
+           <a href={"https://stellar.expert/explorer/testnet/tx/"+receipt.hash} target="_blank" rel="noreferrer">View on StellarExpert <SiteIcon name="external" size={17}/></a>
            <code>Escrow ID: {receipt.id}</code><code>Client: {receipt.client}</code><code>Worker: {receipt.worker}</code><code>Commitment: {receipt.commitment}</code>
            <p>Expiry: {new Date(receipt.deadline*1000).toISOString()}</p>
-           <button type="button" onClick={()=>{const blob=new Blob([JSON.stringify(receipt,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="agentescrow-testnet-receipt.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}>DOWNLOAD RECEIPT</button>
+           <button type="button" className="live-secondary" onClick={()=>{const blob=new Blob([JSON.stringify(receipt,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="agentescrow-testnet-receipt.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}><SiteIcon name="download" size={17}/> Download receipt</button>
          </div>}
        </div>
      </div>
    </section>
- )
+ );
 }
+
