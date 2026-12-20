@@ -29,8 +29,7 @@ The initial Soroban escrow implements both hash-match and attested settlement.
 Only byte equality is verified in hash mode; attested settlement trusts the
 selected verifier. See [protocol](CONTRACT_PROTOCOL.md) for deadlines, asset
 assumptions, public artifact size, archival handling and unsupported scenarios.
-Desktop Testnet wallet execution is implemented; mobile wallet approval still
-requires real-device testing. No production audit is claimed. Independent security
+Desktop and mobile Testnet wallet execution have been tested end to end on real devices by the project author. This is developer-reported verification, not an independent security assessment. No production audit is claimed. Independent security
 review is required before use with real funds.
 
 ## AgentGate local session
