@@ -532,10 +532,10 @@
   }
 }
 .gate-form h2 {
-  font-size: clamp(42px, 4.1vw, 62px);
+  font-size: clamp(34px, 3.5vw, 51px);
   line-height: 0.98;
   letter-spacing: -0.075em;
-  max-width: 380px;
+  max-width: 100%;
 }
 .gate-form h2 em {
   color: var(--gate-copper);
@@ -547,28 +547,36 @@
   font-size: 14px;
   line-height: 1.65;
 }
-.gate-steps {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  padding: 13px 0;
-  border-block: 1px solid var(--gate-line);
-  color: #a29d96;
+.gate-login-guide {
+  padding: 12px 14px;
+  border: 1px solid #72533e;
+  border-radius: 10px;
+  background: #1b1714;
 }
-.gate-steps > span {
+.gate-login-guide h3,
+.gate-guide-heading h3 {
   display: flex;
   align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #ffcfaa;
+  margin: 0 0 8px;
+}
+.gate-login-guide ol {
+  display: grid;
   gap: 5px;
-  font-size: 11px;
+  padding-left: 18px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #d9cfc6;
+}
+.gate-login-guide li::marker {
+  color: var(--gate-copper);
   font-weight: 700;
-  white-space: nowrap;
 }
-.gate-step-active {
-  color: #f9c69f;
-}
-.gate-step-done {
-  color: var(--gate-mint);
+.gate-login-guide strong {
+  color: #fff0e5;
 }
 .gate-action-stack {
   display: grid;
@@ -618,8 +626,6 @@
   opacity: 0.7;
   cursor: wait;
 }
-.gate-guest,
-.gate-gesture-link,
 .gate-camera-controls button {
   width: fit-content;
   display: inline-flex;
@@ -681,6 +687,40 @@
   font-weight: 700;
   color: #f2faf3;
 }
+.gate-guide-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.gate-guide-heading h3 {
+  margin: 0;
+  color: var(--gate-mint);
+}
+.gate-guide-heading > span {
+  color: #c0d1c9;
+  font-size: 11px;
+}
+.gate-enable-hand {
+  margin-top: 12px;
+  border-color: #83edcc75;
+  color: #a3f4db;
+  background: #142925;
+}
+.gate-tutorial .gate-guide-state {
+  padding: 8px 10px;
+  margin: 8px 0 10px;
+  background: #1b302b;
+  border-left: 2px solid var(--gate-mint);
+  color: #ccf7e7;
+  font-weight: 600;
+  font-size: 12px;
+}
+.gate-tutorial .gate-gesture-release {
+  margin: 9px 0 0;
+  font-size: 12px;
+}
 .gate-tutorial p {
   margin: 0 0 10px;
   font-size: 11px;
@@ -713,12 +753,12 @@
 .gate-tutorial strong,
 .gate-tutorial small {
   display: block;
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.5;
 }
 .gate-tutorial strong {
   color: #e6f7f0;
-  font-size: 12px;
+  font-size: 13px;
 }
 .gate-tutorial small {
   color: #b3c8be;
@@ -793,6 +833,11 @@
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
+  .gate-shell:not(.gate-shell-tracking) .gate-panel {
+    grid-row: 1;
+    border-top: 0;
+    border-bottom: 1px solid #6e503d;
+  }
   .gate-visual {
     min-height: 230px;
     padding: 15px;
@@ -855,15 +900,12 @@
     padding-top: 4px;
   }
   .gate-form h2 {
-    font-size: clamp(38px, 11vw, 55px);
+    font-size: clamp(34px, 9vw, 46px);
     max-width: 100%;
   }
   .gate-lead {
     font-size: 13px;
     line-height: 1.5;
-  }
-  .gate-steps {
-    padding: 10px 0;
   }
   .gate-primary,
   .gate-secondary {
