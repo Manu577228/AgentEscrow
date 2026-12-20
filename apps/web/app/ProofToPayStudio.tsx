@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DigestMatrix from "./DigestMatrix";
 import HumanSeal from "./HumanSeal";
 import LiveExecution from "./LiveExecution";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -150,6 +151,7 @@ export default function ProofToPayStudio() {
               <SiteIcon name="proof" size={19} /> Exact-byte comparison
             </span>
           </div>
+          <DigestMatrix digest={digest} />
         </div>
         <div className="proof-terminal">
           <div className="proof-terminal-top">

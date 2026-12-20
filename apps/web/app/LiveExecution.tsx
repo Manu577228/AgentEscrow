@@ -372,6 +372,20 @@ export default function LiveExecution({
       <div className="live-grid">
         <div className="live-intro">
           <div className="live-visual" aria-hidden="true">
+            <div
+              className={`custody-focus ${busy ? "is-submitting" : receipt?.fundingStatus === "confirmed" ? "is-confirmed" : receipt?.fundingStatus === "failed" ? "is-failed" : ""}`}
+            >
+              <SiteIcon
+                name={
+                  receipt?.fundingStatus === "confirmed"
+                    ? "proof"
+                    : receipt?.fundingStatus === "failed"
+                      ? "close"
+                      : "lock"
+                }
+                size={34}
+              />
+            </div>
             <span>
               <SiteIcon name="lock" size={16} /> Conditional custody
             </span>

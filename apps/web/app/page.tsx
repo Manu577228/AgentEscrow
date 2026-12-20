@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import AgentCircuit from "./AgentCircuit";
 import aiEvidence from "./ai-settlement-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -226,25 +227,28 @@ export default function Home() {
           </span>
           <span>Stellar Hacks · Full Orbit 2026</span>
         </div>
-        <div className="wallpaper-body" key={scene}>
-          <p className="wallpaper-kicker">
-            <span />
-            {selected.kicker}
-          </p>
-          <h1>
-            {selected.first}
-            <br />
-            <i>{selected.accent}</i>
-          </h1>
-          <p className="wallpaper-description">{selected.description}</p>
-          <div className="wallpaper-actions">
-            <a href="#proof-to-pay" className="wallpaper-primary">
-              Try Proof-to-Pay <SiteIcon name="arrow" size={20} />
-            </a>
-            <a href="#evidence" className="wallpaper-secondary">
-              On-chain evidence <SiteIcon name="external" size={18} />
-            </a>
+        <div className="hero-content">
+          <div className="wallpaper-body" key={scene}>
+            <p className="wallpaper-kicker">
+              <span />
+              {selected.kicker}
+            </p>
+            <h1>
+              {selected.first}
+              <br />
+              <i>{selected.accent}</i>
+            </h1>
+            <p className="wallpaper-description">{selected.description}</p>
+            <div className="wallpaper-actions">
+              <a href="#proof-to-pay" className="wallpaper-primary">
+                Try Proof-to-Pay <SiteIcon name="arrow" size={20} />
+              </a>
+              <a href="#evidence" className="wallpaper-secondary">
+                On-chain evidence <SiteIcon name="external" size={18} />
+              </a>
+            </div>
           </div>
+          <AgentCircuit scene={scene} playing={playing && pageVisible} />
         </div>
         <div className="wallpaper-footer">
           <fieldset
