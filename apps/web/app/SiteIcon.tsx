@@ -33,6 +33,9 @@ export type IconName =
   | "download"
   | "info"
   | "fracture"
+  | "mic"
+  | "eye"
+  | "eye-off"
   | "scan";
 
 const shapes: Record<IconName, ReactNode> = {
@@ -99,6 +102,23 @@ const shapes: Record<IconName, ReactNode> = {
   ),
   activity: <path d="M2 12h5l3-8 4 16 3-8h5" />,
   check: <path d="m5 12 4 4L19 6" />,
+  mic: (
+    <>
+      <rect x="9" y="2.5" width="6" height="12" rx="3" />
+      <path d="M5.5 10v2a6.5 6.5 0 0 0 13 0v-2M12 18.5v3M9 21.5h6" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </>
+  ),
+  "eye-off": (
+    <>
+      <path d="m3 3 18 18M9.7 5.8A11 11 0 0 1 12 5.5C18.5 5.5 22 12 22 12a15 15 0 0 1-3.3 3.8M6.1 7.3A17 17 0 0 0 2 12s3.5 6.5 10 6.5a11 11 0 0 0 3.1-.4" />
+    </>
+  ),
   scan: (
     <>
       <path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4" />

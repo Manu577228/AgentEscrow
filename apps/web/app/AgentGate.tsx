@@ -5,7 +5,9 @@ import type { GateSession } from "./agentgate-session";
 import { connectDesktop } from "./execution-wallet";
 import type { GestureAction, HandPose } from "./gesture-intent";
 import SiteIcon from "./SiteIcon";
+import { useGateVoice } from "./useGateVoice";
 import { useGestureCamera } from "./useGestureCamera";
+import { VOICE_PHRASES, type VoiceCommand } from "./voice-input";
 
 const poseLabels: Record<HandPose, string> = {
   none: "No hand detected",
@@ -16,6 +18,7 @@ const poseLabels: Record<HandPose, string> = {
 };
 const shorten = (address: string) =>
   `${address.slice(0, 7)}…${address.slice(-6)}`;
+const voiceBars = Array.from({ length: 23 }, (_, index) => `wave-${index}`);
 
 export default function AgentGate({
   onGuest,
@@ -28,7 +31,11 @@ export default function AgentGate({
   const alive = useRef(true);
   const signing = useRef(false);
   const [awake, setAwake] = useState(false);
+  const [inputMode, setInputMode] = useState<"ghost" | "voice" | "manual">(
+    "ghost",
+  );
   const [cameraEnabled, setCameraEnabled] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const [chosen, setChosen] = useState<"wallet" | "guest">("wallet");
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -58,6 +65,8 @@ export default function AgentGate({
     setBusy(true);
     setAwake(true);
     setCameraEnabled(false);
+    setShowPreview(false);
+    voice.stop();
     setNotice("Connect your Testnet desktop wallet to verify ownership.");
     try {
       const [
@@ -114,6 +123,21 @@ export default function AgentGate({
       "Choose wallet verification or guest access. No transaction will be signed.",
     );
   }
+  function leaveAsGuest() {
+    voice.stop();
+    setCameraEnabled(false);
+    setShowPreview(false);
+    onGuest();
+  }
+  function chooseInput(mode: "ghost" | "voice" | "manual") {
+    if (mode === inputMode) return;
+    voice.stop();
+    setCameraEnabled(false);
+    setShowPreview(false);
+    setInputMode(mode);
+    setNotice("");
+    if (mode === "manual") wake();
+  }
   function selectOption(option: "wallet" | "guest") {
     setChosen(option);
     if (option === "wallet") verifyButton.current?.focus();
@@ -123,6 +147,7 @@ export default function AgentGate({
     if (action === "lock") {
       setAwake(false);
       setCameraEnabled(false);
+      setShowPreview(false);
       setNotice("Gesture control stopped. The entry screen is reset.");
       return;
     }
@@ -132,16 +157,36 @@ export default function AgentGate({
     else if (action === "previous") selectOption("wallet");
     else if (action === "confirm") void verifyWallet();
     else if (action === "select") {
-      if (chosen === "guest") onGuest();
+      if (chosen === "guest") leaveAsGuest();
       else void verifyWallet();
     }
   }
+  function onVoice(command: VoiceCommand) {
+    if (!alive.current || inputMode !== "voice" || busy || verified) return;
+    if (command === "wake") {
+      wake();
+      return;
+    }
+    if (!awake) {
+      setNotice('Say "Agent wake" first.');
+      return;
+    }
+    if (command === "wallet") selectOption("wallet");
+    else if (command === "guest") selectOption("guest");
+    else if (command === "enter-guest") leaveAsGuest();
+    else if (command === "verify") void verifyWallet();
+  }
+  const voice = useGateVoice(onVoice);
+  const voiceActive =
+    voice.state.phase === "listening" || voice.state.phase === "starting";
+  const voicePreparing = voice.state.phase === "preparing";
   const camera = useGestureCamera({
-    active: cameraEnabled && !busy && !verified,
+    active: inputMode === "ghost" && cameraEnabled && !busy && !verified,
     awake,
     onAction: onGesture,
     onStop: () => {
       setCameraEnabled(false);
+      setShowPreview(false);
       setNotice(
         "Camera paused while the tab was hidden. Enable it again to continue.",
       );
@@ -170,12 +215,12 @@ export default function AgentGate({
       aria-labelledby="gate-title"
       onCancel={(e) => {
         e.preventDefault();
-        onGuest();
+        leaveAsGuest();
       }}
     >
       <div className="gate-shell">
         <div
-          className={`gate-visual ${cameraEnabled ? "gate-visual-camera-mode" : ""}`}
+          className={`gate-visual ${cameraEnabled || inputMode === "voice" ? "gate-visual-camera-mode" : ""}`}
         >
           <div className="gate-robot-image" aria-hidden="true" />
           <div className="gate-rings" aria-hidden="true">
@@ -199,79 +244,163 @@ export default function AgentGate({
               <SiteIcon name={paused ? "play" : "pause"} size={17} />
             </button>
           </div>
-          <div
-            className={`gate-camera ${cameraEnabled ? "gate-camera-active" : ""} ${cameraLive ? "gate-camera-live" : ""}`}
-          >
-            {cameraEnabled && (
+          {inputMode === "voice" ? (
+            <div
+              className={`gate-voice-visual ${voiceActive ? "is-listening" : ""} ${voice.state.speaking ? "is-speaking" : ""}`}
+            >
               <div className="gate-camera-heading">
-                <SiteIcon name="scan" size={18} />
-                <span>Live gesture view</span>
-                <small>ON-DEVICE</small>
+                <SiteIcon name="mic" size={18} />
+                <span>Voice interface</span>
+                <small>CAMERA OFF</small>
               </div>
-            )}
-            <div className="gate-camera-frame">
-              {/* A silent, local preview; no recording or transmission. */}
-              <video
-                ref={camera.video}
-                muted
-                playsInline
-                autoPlay
-                aria-label="Local camera preview"
-                className={cameraEnabled ? "" : "gate-video-hidden"}
-              />
-              <canvas
-                ref={camera.canvas}
-                aria-label="Hand landmark visualization"
-              />
-              {!cameraEnabled && (
-                <span className="gate-camera-off">
-                  <SiteIcon name="scan" size={33} />
-                  <span>Camera off</span>
-                </span>
-              )}
-              <div className="gate-viewfinder" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
+              <div className="gate-voice-stage">
+                <div className="gate-voice-orb" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <SiteIcon name="mic" size={44} />
+                </div>
+                <div className="gate-voice-bars" aria-hidden="true">
+                  {voiceBars.map((bar) => (
+                    <i key={bar} />
+                  ))}
+                </div>
+                <strong>
+                  {voice.state.speaking
+                    ? "Speech detected"
+                    : voice.state.phase === "listening"
+                      ? "Listening for your command"
+                      : voice.state.phase === "starting"
+                        ? "Requesting microphone"
+                        : "Microphone off"}
+                </strong>
+                <small>
+                  {voiceActive
+                    ? voice.state.mode === "local"
+                      ? "On-device speech recognition"
+                      : "Browser speech service"
+                    : "No camera or microphone until you enable voice"}
+                </small>
               </div>
-              <span className="gate-preview-indicator">
-                <i />
-                {cameraLive
-                  ? "LOCAL TRACKING"
-                  : camera.phase === "error"
-                    ? "UNAVAILABLE"
-                    : cameraEnabled
-                      ? "INITIALIZING"
-                      : "PRIVACY MODE"}
-              </span>
-              {cameraLive && !camera.handVisible && (
-                <div className="gate-hand-target" aria-hidden="true">
-                  <span>✋</span>
-                  <small>Place your hand in view</small>
+              <div className="gate-camera-caption">
+                <SiteIcon name="activity" size={16} />
+                <span>{voice.state.message}</span>
+              </div>
+              {voice.state.lastCommand && (
+                <div className="gate-voice-command">
+                  <span>Last recognized command</span>
+                  <strong>{VOICE_PHRASES[voice.state.lastCommand]}</strong>
                 </div>
               )}
             </div>
-            <div className="gate-camera-caption">
-              <SiteIcon name={cameraLive ? "activity" : "lock"} size={16} />
-              <span>
-                {cameraLive
-                  ? trackingHint
-                  : cameraEnabled
-                    ? camera.message || "Starting…"
-                    : "Camera starts only with permission."}
-              </span>
-            </div>
-            {holding && (
-              <div className="gate-hold-meter">
-                <progress
-                  aria-label="Gesture hold progress"
-                  value={camera.progress}
-                  max={100}
+          ) : (
+            <div
+              className={`gate-camera ${cameraEnabled ? "gate-camera-active" : ""} ${cameraLive ? "gate-camera-live" : ""}`}
+            >
+              {cameraEnabled && (
+                <div className="gate-camera-heading">
+                  <SiteIcon name="scan" size={18} />
+                  <span>
+                    {showPreview
+                      ? "Live camera preview"
+                      : "Ghost Hand · landmark view"}
+                  </span>
+                  <small>ON-DEVICE</small>
+                </div>
+              )}
+              <div
+                className={`gate-camera-frame ${cameraEnabled && !showPreview ? "gate-ghost-frame" : ""}`}
+              >
+                {/* Default: no camera pixels are visible, only detected landmarks. */}
+                <video
+                  ref={camera.video}
+                  muted
+                  playsInline
+                  autoPlay
+                  aria-label="Optional local camera preview"
+                  aria-hidden={!cameraEnabled || !showPreview}
+                  className={
+                    cameraEnabled && showPreview ? "" : "gate-video-private"
+                  }
                 />
+                <canvas
+                  ref={camera.canvas}
+                  aria-label="Hand landmark visualization"
+                />
+                {!cameraEnabled && (
+                  <span className="gate-camera-off">
+                    <SiteIcon name="scan" size={33} />
+                    <span>Camera off</span>
+                  </span>
+                )}
+                <div className="gate-viewfinder" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <span className="gate-preview-indicator">
+                  <i />
+                  {cameraLive
+                    ? "LOCAL TRACKING"
+                    : camera.phase === "error"
+                      ? "UNAVAILABLE"
+                      : cameraEnabled
+                        ? "INITIALIZING"
+                        : "PRIVACY MODE"}
+                </span>
+                {cameraLive && !camera.handVisible && (
+                  <div className="gate-hand-target" aria-hidden="true">
+                    <span>✋</span>
+                    <small>Raise your hand in the camera's view</small>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+              <div className="gate-camera-caption">
+                <SiteIcon name={cameraLive ? "activity" : "lock"} size={16} />
+                <span>
+                  {cameraLive
+                    ? trackingHint
+                    : cameraEnabled
+                      ? camera.message || "Starting…"
+                      : "Camera starts only with permission."}
+                </span>
+              </div>
+              {holding && (
+                <div className="gate-hold-meter">
+                  <progress
+                    aria-label="Gesture hold progress"
+                    value={camera.progress}
+                    max={100}
+                  />
+                </div>
+              )}
+              {cameraEnabled && (
+                <div className="gate-ghost-controls">
+                  <button
+                    type="button"
+                    className="gate-preview-toggle"
+                    disabled={!cameraLive}
+                    aria-pressed={showPreview}
+                    onClick={() => setShowPreview((value) => !value)}
+                  >
+                    <SiteIcon
+                      name={showPreview ? "eye-off" : "eye"}
+                      size={16}
+                    />
+                    {showPreview
+                      ? "Hide live preview"
+                      : "Show live preview (optional)"}
+                  </button>
+                  <small>
+                    {showPreview
+                      ? "Live preview can show your face and surroundings. It stays on this device."
+                      : "Only hand landmarks are displayed. Camera frames are processed locally and may contain your face."}
+                  </small>
+                </div>
+              )}
+            </div>
+          )}
           <div className="gate-visual-foot">
             <span>Agent interface</span>
             <span>Illustration · not biometric identity</span>
@@ -290,7 +419,7 @@ export default function AgentGate({
             type="button"
             className="gate-dismiss"
             aria-label="Continue as guest and close AgentGate"
-            onClick={onGuest}
+            onClick={leaveAsGuest}
           >
             <SiteIcon name="close" size={21} />
           </button>
@@ -325,8 +454,8 @@ export default function AgentGate({
               {verified
                 ? `Welcome, ${shorten(verified.address)}. Enter your local Testnet workspace.`
                 : awake
-                  ? "Select how to enter. Your wallet, never a gesture, establishes your identity."
-                  : "Raise an open palm to awaken your agent, or continue using the controls."}
+                  ? "Choose how to enter. Your wallet, never a gesture or voice, establishes ownership."
+                  : "Use your hand, voice, or keyboard. No camera footage appears by default."}
             </p>
             <fieldset className="gate-steps" aria-label="Session entry steps">
               <span className={!awake ? "gate-step-active" : "gate-step-done"}>
@@ -347,6 +476,137 @@ export default function AgentGate({
               </span>
             </fieldset>
             {!verified && !busy && (
+              <fieldset
+                className="gate-input-modes"
+                aria-label="Choose interaction method"
+              >
+                <button
+                  type="button"
+                  aria-pressed={inputMode === "ghost"}
+                  onClick={() => chooseInput("ghost")}
+                >
+                  <SiteIcon name="scan" size={21} />
+                  <strong>Ghost Hand</strong>
+                  <small>Landmarks only</small>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={inputMode === "voice"}
+                  onClick={() => chooseInput("voice")}
+                >
+                  <SiteIcon name="mic" size={21} />
+                  <strong>Voice</strong>
+                  <small>Camera-free</small>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={inputMode === "manual"}
+                  onClick={() => chooseInput("manual")}
+                >
+                  <SiteIcon name="terminal" size={21} />
+                  <strong>Manual</strong>
+                  <small>No sensors</small>
+                </button>
+              </fieldset>
+            )}
+            {!verified && !busy && inputMode === "voice" && (
+              <section
+                className="gate-tutorial gate-voice-tutorial"
+                aria-label="Voice commands"
+              >
+                <h3>
+                  {voiceActive
+                    ? "Say one of these commands"
+                    : "Hands-free voice control"}
+                </h3>
+                <p>
+                  Say the full English phrase. Your microphone is used only
+                  after you choose a listening mode.
+                </p>
+                <p className="gate-voice-status" role="status">
+                  {voice.state.message}
+                </p>
+                <div className="gate-voice-phrases">
+                  {(awake
+                    ? ([
+                        "wallet",
+                        "guest",
+                        "verify",
+                        "enter-guest",
+                        "stop",
+                      ] as const)
+                    : (["wake", "stop"] as const)
+                  ).map((command) => (
+                    <div key={command}>
+                      <SiteIcon name="mic" size={13} />
+                      <strong>“{VOICE_PHRASES[command]}”</strong>
+                    </div>
+                  ))}
+                </div>
+                {voiceActive ? (
+                  <button
+                    className="gate-secondary"
+                    type="button"
+                    onClick={() => voice.stop()}
+                  >
+                    <SiteIcon name="close" size={18} /> Stop listening
+                  </button>
+                ) : (
+                  <div className="gate-voice-options">
+                    <button
+                      className="gate-primary"
+                      type="button"
+                      disabled={!voice.support.local || voicePreparing}
+                      onClick={() => voice.start("local")}
+                    >
+                      <SiteIcon name="lock" size={18} /> Start private voice
+                    </button>
+                    {!voice.support.local && (
+                      <small>
+                        On-device speech recognition is not supported by this
+                        browser.
+                      </small>
+                    )}
+                    {voice.support.local && voice.support.pack && (
+                      <button
+                        className="gate-gesture-link"
+                        type="button"
+                        disabled={voicePreparing}
+                        onClick={() => void voice.prepareLocal()}
+                      >
+                        {voicePreparing
+                          ? "Preparing English pack…"
+                          : "Prepare on-device English pack"}
+                      </button>
+                    )}
+                    <small>
+                      The browser speech service may process audio remotely. Use
+                      private voice to require on-device recognition.
+                    </small>
+                    <button
+                      className="gate-secondary"
+                      type="button"
+                      disabled={!voice.support.recognition || voicePreparing}
+                      onClick={() => voice.start("browser")}
+                    >
+                      <SiteIcon name="mic" size={18} /> Allow browser-service
+                      voice
+                    </button>
+                    <small>
+                      AgentEscrow does not save audio or transcripts. No
+                      automatic fallback.
+                    </small>
+                    {!voice.support.recognition && (
+                      <small>
+                        Voice recognition is unavailable. Choose Ghost Hand or
+                        Manual.
+                      </small>
+                    )}
+                  </div>
+                )}
+              </section>
+            )}
+            {!verified && !busy && inputMode === "ghost" && (
               <section
                 className="gate-tutorial"
                 aria-label="How to use hand gestures"
@@ -358,7 +618,10 @@ export default function AgentGate({
                       <span aria-hidden="true">📷</span>
                       <div>
                         <strong>1. Enable camera</strong>
-                        <small>Allow access, wait for live tracking.</small>
+                        <small>
+                          Allow camera access. Only a hand skeleton will be
+                          displayed.
+                        </small>
                       </div>
                     </li>
                     <li>
@@ -427,13 +690,14 @@ export default function AgentGate({
               </button>
             ) : (
               <>
-                {!awake && (
+                {!awake && inputMode === "ghost" && (
                   <div className="gate-action-stack">
                     <button
                       className="gate-primary"
                       type="button"
                       onClick={() => {
                         setNotice("");
+                        setShowPreview(false);
                         setCameraEnabled(true);
                       }}
                       disabled={cameraEnabled || busy}
@@ -445,13 +709,13 @@ export default function AgentGate({
                             ? `Hold palm · ${camera.progress}%`
                             : "Show your open palm"
                           : "Starting camera…"
-                        : "Enable gesture control"}
+                        : "Enable Ghost Hand"}
                       <SiteIcon name="arrow" size={19} />
                     </button>
                     <button
                       className="gate-secondary"
                       type="button"
-                      onClick={wake}
+                      onClick={() => chooseInput("manual")}
                     >
                       <SiteIcon name="terminal" size={19} /> Use buttons or
                       keyboard <SiteIcon name="right" size={17} />
@@ -479,7 +743,7 @@ export default function AgentGate({
                       type="button"
                       className={`gate-secondary ${chosen === "guest" ? "gate-option-selected" : ""}`}
                       onFocus={() => setChosen("guest")}
-                      onClick={onGuest}
+                      onClick={leaveAsGuest}
                     >
                       <SiteIcon name="right" size={20} /> Continue as guest
                     </button>
@@ -494,7 +758,7 @@ export default function AgentGate({
                   <button
                     type="button"
                     className="gate-guest"
-                    onClick={onGuest}
+                    onClick={leaveAsGuest}
                   >
                     Skip and explore as guest{" "}
                     <SiteIcon name="arrow" size={15} />
@@ -504,7 +768,10 @@ export default function AgentGate({
                   <div className="gate-camera-controls">
                     <button
                       type="button"
-                      onClick={() => setCameraEnabled(false)}
+                      onClick={() => {
+                        setCameraEnabled(false);
+                        setShowPreview(false);
+                      }}
                     >
                       <SiteIcon name="close" size={15} /> Stop camera
                     </button>
@@ -513,6 +780,7 @@ export default function AgentGate({
                         type="button"
                         onClick={() => {
                           setCameraEnabled(false);
+                          setShowPreview(false);
                           setTimeout(() => {
                             if (alive.current) setCameraEnabled(true);
                           }, 100);
@@ -523,13 +791,13 @@ export default function AgentGate({
                     )}
                   </div>
                 )}
-                {awake && !cameraEnabled && !busy && (
+                {inputMode === "ghost" && awake && !cameraEnabled && !busy && (
                   <button
                     type="button"
                     className="gate-gesture-link"
                     onClick={() => setCameraEnabled(true)}
                   >
-                    Activate gesture controls <SiteIcon name="scan" size={15} />
+                    Activate Ghost Hand <SiteIcon name="scan" size={15} />
                   </button>
                 )}
               </>
@@ -545,9 +813,11 @@ export default function AgentGate({
           <div className="gate-privacy">
             <SiteIcon name="lock" size={17} />
             <p>
-              Camera frames stay on-device. Gesture recognition is optional and
-              does not authenticate or authorize transactions. Wallet
-              verification is local to this tab, not a server account login.
+              Camera frames stay on-device, with no camera pixels shown by
+              default. Voice is optional; browser-service voice may process
+              audio remotely. Neither gesture nor voice authenticates a person
+              or authorizes transactions. Wallet verification is local to this
+              tab.
             </p>
           </div>
         </div>
