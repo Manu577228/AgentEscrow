@@ -380,7 +380,7 @@ Inputs are UTF-8 encoded and limited to 64 KiB in the lab. The verdict panel dis
 
 If submission times out, do not create another escrow until the original transaction hash is resolved. Download the JSON receipt before closing the tab.
 
-Browser scope is **funding only**. The 10-minute expiry allows a separate `refund_expired` invocation; refund is not automatic, and proof settlement and refund are demonstrated through CLI evidence rather than browser buttons.
+**Verified execution paths:** The project author reports end-to-end testing of the implemented browser wallet-funding flow and the Soroban proof-settlement and expiry-refund flows. The browser interface currently exposes funding; settlement and refunds are executed through the documented CLI paths. Expiry refunds require an explicit transaction and are not automatic.
 
 </details>
 
@@ -397,7 +397,7 @@ A hackathon README is easy to oversell. This one states plainly what is demonstr
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | **Demonstrated on Testnet** | Funding, hash-based settlement and expiry refund through the Soroban contract (8 transactions) |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | **Demonstrated on Testnet** | Local Ollama artifact committed, funded and settled by HashMatch |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | **Deployed** | SHA-256 proof lab, Proof Fracture, live RPC telemetry, explorer evidence links |
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/timer.svg" width="20" alt=""> | **Developer-tested end to end** | Desktop and mobile wallet-signed funding, including real-device approval (reported by project author) |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/timer.svg" width="20" alt=""> | **Developer-tested end to end** | Desktop and mobile wallet-signed funding, including real-device approval (confirmed by project author) |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/shield.svg" width="20" alt=""> | **Not claimed** | Semantic correctness, originality, independent AI authorship, Mainnet readiness, external audit |
 
 - **No blind model authority.** A language model never decides whether HashMatch passes.
@@ -411,6 +411,8 @@ A hackathon README is easy to oversell. This one states plainly what is demonstr
 <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/ribbon-10.svg" width="100%" alt="Section 10">
 
 ## Verification
+
+**Developer verification status:** The project author confirms that all currently implemented application flows have been tested and work end to end. This is developer-reported verification, not an independent third-party audit. Browser wallet funding and CLI-based settlement/refund are distinct interfaces; future UI enhancements below do not indicate failures in the existing flows.
 
 Two separate kinds of verification are kept apart on purpose:
 
@@ -432,7 +434,7 @@ $$
 | Wallet gateway policy tests | **7 / 7 passed** (Testnet session policy, native handoff URL validation) |
 | On-chain demonstration | **8 successful Testnet transactions** |
 | Public backend | Health endpoint and live contract storage read verified |
-| Public frontend | Production deployment with desktop and mobile wallet-signing flows tested by the project author |
+| Public frontend | Production deployment; desktop and mobile wallet-signing flows tested end to end by the project author |
 
 Further reading: [Testnet setup](docs/TESTNET.md) · [Contract protocol](docs/CONTRACT_PROTOCOL.md) · [Security boundaries](docs/SECURITY.md) · [Initial transaction record](docs/testnet/first-demo.json)
 
@@ -531,8 +533,8 @@ To enable mobile pairing, set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a public R
 
 | &nbsp; | Direction | Status |
 |:--:|:--|:--|
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/wallet.svg" width="20" alt=""> | Complete browser proof settlement and expiry refund | Planned |
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | End-to-end desktop and mobile wallet signing on Testnet | Developer-tested |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/wallet.svg" width="20" alt=""> | Add browser controls for proof settlement and expiry refund (CLI flows already demonstrated) | Future UI enhancement |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | End-to-end desktop and mobile wallet signing on Testnet | Completed; developer-tested |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/link.svg" width="20" alt=""> | Stronger artifact provenance and independent verification | Research |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/shield.svg" width="20" alt=""> | Adversarial tests and external security review | Planned |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/bot.svg" width="20" alt=""> | Multi-agent workflows and richer acceptance policies | Planned |
