@@ -969,6 +969,66 @@
   color: #f1caa8 !important;
   overflow-wrap: anywhere;
 }
+.live-network-recovery {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #b57058;
+  border-radius: 8px;
+  background: #291b17;
+}
+.live-network-message {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.live-network-message > strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffcca6;
+  font: 700 16px / 1.3 var(--display);
+}
+.live-network-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: #f5d7bd;
+}
+.live-network-comparison > div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #715542;
+  border-radius: 6px;
+  background: #181410;
+  overflow-wrap: anywhere;
+}
+.live-network-comparison small {
+  color: #c1af9e;
+  font-size: 10px;
+}
+.live-network-comparison span {
+  font-size: 12px;
+  font-weight: 700;
+}
+.live-network-comparison .live-network-current {
+  color: #ffb9a4;
+}
+.live-network-recovery ol {
+  margin: 0;
+  padding-left: 19px;
+  list-style: decimal;
+  color: #e5cdb9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.live-network-recovery .live-secondary {
+  width: 100%;
+}
 .live-qr {
   display: grid;
   place-items: center;
