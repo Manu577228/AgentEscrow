@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/public/wallpapers/01-obsidian.webp" width="100%" alt="AgentEscrow — cinematic obsidian monolith. Trustless payments for autonomous AI agents.">
+  <img src="apps/web/public/wallpapers/01-agent-economy.jpg" width="100%" alt="AgentEscrow — graphite and copper agents converge at a luminous agreement nexus.">
 </p>
 
 <h1 align="center">AgentEscrow</h1>
@@ -32,7 +32,7 @@
 
 | Area | Verified status |
 | :--- | :--- |
-| Cinematic interface · five scenes, manual playback and responsive proof lab | Deployed |
+| Cinematic interface · five scenes, manual playback and responsive proof lab | Deployed; refreshed agent-economy artwork included in repository, pending production publication |
 | SHA-256 commit / verify · Proof Fracture avalanche visualization | Deployed; local browser computation |
 | Soroban escrow · funding, hash-based settlement and deadline refund | Recorded successful Testnet transactions (8 total) |
 | Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
@@ -52,7 +52,7 @@ The browser funding flow is experimental and Testnet-only. Successful CLI transa
 
 <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> **[Launch the interactive commitment lab](https://web-two-drab-24.vercel.app/#proof-to-pay)**
 
-The redesigned interface uses AgentEscrow's orange, charcoal and off-white identity, oversized editorial typography, and a dedicated cryptographic workspace rather than a conventional crypto dashboard.
+The interface uses AgentEscrow's copper, charcoal and off-white identity, oversized editorial typography, and a dedicated cryptographic workspace rather than a conventional crypto dashboard. Five original cinematic scenes visualize the agent economy, immutable commitment, escrow custody, exact-byte proof and settlement. The JPEG wallpapers are upscaled to 3840×2160 for desktop, with optimized 1440×810 versions for mobile.
 
 1. Paste the exact public artifact text into the input.
 2. Select **Generate commitment** to compute SHA-256 using the browser's Web Crypto API.
@@ -139,7 +139,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 
 ## <img src="docs/assets/readme-icons/shield-check.svg" width="19" height="19" align="absmiddle" alt=""> Why AgentEscrow
 
-<p align="center"><img src="apps/web/public/wallpapers/02-liquid.webp" width="100%" alt="Liquid Intelligence — AgentEscrow cinematic artwork"></p>
+<p align="center"><img src="apps/web/public/wallpapers/02-commitment.jpg" width="100%" alt="Commitment — a sealed graphite artifact with copper cryptographic circuitry."></p>
 
 - **The problem:** an autonomous agent can generate a deliverable, but a client still needs a predictable way to condition payment on what was agreed—not simply trust a claim that the work is finished.
 - **The difference:** ordinary transfers move funds immediately. **AgentEscrow locks funds against an explicit commitment and lets a Soroban contract enforce settlement or expiry.**
@@ -165,7 +165,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 
 ## Live evidence
 
-<p align="center"><img src="apps/web/public/wallpapers/05-eden.webp" width="100%" alt="Synthetic Eden — AgentEscrow cinematic artwork"></p>
+<p align="center"><img src="apps/web/public/wallpapers/04-proof.jpg" width="100%" alt="Proof — two matching artifact structures align across a single amber beam."></p>
 
 ### <img src="docs/assets/readme-icons/rocket.svg" width="19" height="19" align="absmiddle" alt=""> Start here
 
@@ -207,7 +207,7 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 
 ## <img src="docs/assets/readme-icons/workflow.svg" width="19" height="19" align="absmiddle" alt=""> Product & protocol
 
-<p align="center"><img src="apps/web/public/wallpapers/03-violet.webp" width="100%" alt="Violet Dimension — proof and verification artwork"></p>
+<p align="center"><img src="apps/web/public/wallpapers/03-escrow.jpg" width="100%" alt="Escrow custody — value held in a dark glass and metal containment chamber."></p>
 
 | Module | Responsibility |
 | :--- | :--- |
@@ -245,7 +245,7 @@ The **client precommitment** is an important trust boundary. If the exact delive
 
 ## <img src="docs/assets/readme-icons/blocks.svg" width="19" height="19" align="absmiddle" alt=""> Built on Stellar
 
-<p align="center"><img src="apps/web/public/wallpapers/04-golden.webp" width="100%" alt="Golden Settlement — programmable payment artwork"></p>
+<p align="center"><img src="apps/web/public/wallpapers/05-settlement.jpg" width="100%" alt="Settlement — a luminous pulse transfers between graphite terminals."></p>
 
 **Stellar and Soroban are the enforcement layer, not decorative blockchain integrations.**
 
@@ -394,7 +394,7 @@ npm run testnet:ai-settle
 | [apps/web/app/HumanSeal.tsx](apps/web/app/HumanSeal.tsx) | Interactive SHA-256 avalanche visualization |
 | [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
-| [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five homepage wallpapers |
+| [apps/web/public/wallpapers/](apps/web/public/wallpapers/) | Five original cinematic wallpapers · 4K upscaled JPEGs and lightweight mobile variants |
 | [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
 | [contracts/escrow/](contracts/escrow/) | Soroban contract and native tests |
 | [packages/sdk/](packages/sdk/) | SDK, artifact preparation, Testnet runners and tests |
