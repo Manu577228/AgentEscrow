@@ -33,22 +33,22 @@
 
 | Area | Verified status |
 | :--- | :--- |
-| Cinematic interface · five project-specific wallpapers, animated agents, actual digest visualization, responsive proof lab | Five refreshed wallpapers verified in production; latest repository includes typography, navigation, animation, and responsive interface refinements |
+| Cinematic interface · five project-specific wallpapers, animated agents, actual digest visualization, responsive proof lab | Deployed; five refreshed wallpapers, typography, motion, and responsive navigation refinements, with a discreet GitHub link in the footer |
 | SHA-256 commit / verify · Proof Fracture avalanche visualization | Deployed; local browser computation |
 | Soroban escrow · funding, hash-based settlement and deadline refund | Eight previously recorded transactions plus four confirmed lifecycle smoke-test transactions; [independent evidence](#live-evidence) |
 | Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
-| Desktop wallet gateway · network-switch recovery, activation links, fee preview, funding and transaction receipt | Real desktop wallet funding confirmed on Stellar Testnet December 20, 2026; latest safety improvements merged |
-| AgentGate · cinematic entry, optional Ghost Hand particles and keyboard navigation, local wallet ownership verification | Implemented in the latest source; wallet verification uses a fresh SEP-53 signed message and has no transaction or fee. Real-device camera and wallet approval require manual verification. |
-| Command center · artifact file import, direct task navigation, evidence search | Implemented in the latest source; 12 recorded Testnet transactions searchable by hash, ledger and event |
-| Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Merged in [PR #10](https://github.com/Manu577228/AgentEscrow/pull/10); real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
+| Desktop wallet gateway · network-switch recovery, activation links, fee preview, funding and transaction receipt | Real desktop wallet funding confirmed on Stellar Testnet December 20, 2026; latest safety improvements deployed |
+| AgentGate · cinematic entry, optional Ghost Hand particles and keyboard navigation, local wallet ownership verification | Deployed; wallet verification uses a fresh SEP-53 signed message and has no transaction or fee. Real-device camera and wallet approval require manual verification. |
+| Command center · artifact file import, direct task navigation, evidence search | Deployed; 12 recorded Testnet transactions searchable by hash, ledger and event |
+| Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Deployed; real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
 | Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
 | Public PostgreSQL recovery index | **Deployed and verified**: client/worker search, independent live re-read, idempotent upsert and matching transaction hashes; no signing secrets or artifact bytes stored |
-| Developer verification | 49 web tests and 25 API unit tests passed locally; [GitHub quality checks](https://github.com/Manu577228/AgentEscrow/actions/runs/50644730698) passed including real PostgreSQL integration, contract, SDK, web lint, TypeScript and build |
-| Release deployment | **Production web and API READY** on [merge commit `3d88889`](https://github.com/Manu577228/AgentEscrow/commit/3d888894a929257391c4c31c274fde5d4c46a960), including [PR #18](https://github.com/Manu577228/AgentEscrow/pull/18). Verified public UI, API write/read and fresh Stellar lookup. |
+| Developer verification | **109 tests passed in CI** (49 web, 26 API including PostgreSQL integration, 20 SDK, 14 Soroban); [GitHub quality checks](https://github.com/Manu577228/AgentEscrow/actions/runs/50646256698) also passed lint, formatting, TypeScript and production build |
+| Release deployment | **Production web and API READY** at verified [application commit `123e26c`](https://github.com/Manu577228/AgentEscrow/commit/123e26c20c5c2d7ef7b3c8f1deb9dfd6e69027ce), including [durable index PR #18](https://github.com/Manu577228/AgentEscrow/pull/18) and the navigation refinement. Public UI, API write/read and fresh Stellar lookup have been verified. |
 
 > [!NOTE]
-> **Release snapshot · December 20, 2026 (IST).** Both Vercel production projects are READY for [`3d88889`](https://github.com/Manu577228/AgentEscrow/commit/3d888894a929257391c4c31c274fde5d4c46a960). A real recorded Ollama escrow was independently re-read and its funding and proof hashes matched to the Testnet contract. Production API returned HTTP 200 for a verified write and recovery by both parties. The live public workspace successfully searched the index, loaded the settled agreement on Stellar, and saved the refreshed record without wallet signing. The production WalletConnect project ID is configured. Physical camera, browser proof/refund approval and mobile wallet signing still require real-device confirmation; the demo recording is pending. See the [demo runbook](docs/DEMO_RUNBOOK.md).
+> **Release snapshot · December 20, 2026 (IST).** Both Vercel production projects were verified READY at [application commit `123e26c`](https://github.com/Manu577228/AgentEscrow/commit/123e26c20c5c2d7ef7b3c8f1deb9dfd6e69027ce) before this documentation refresh. The live homepage returned HTTP 200, the API health endpoint returned OK, and the public index returned the recorded settled agreement. During the index release, a real recorded Ollama escrow was independently re-read and its funding and proof hashes matched to the Testnet contract. Production API returned HTTP 200 for a verified write and recovery by both parties. The live public workspace successfully searched the index, loaded the settled agreement on Stellar, and saved the refreshed record without wallet signing. The production WalletConnect project ID is configured. Physical camera, browser proof/refund approval and mobile wallet signing still require real-device confirmation; the demo recording is pending. See the [demo runbook](docs/DEMO_RUNBOOK.md).
 
 Browser execution remains experimental and Testnet-only. Desktop funding has been verified using a real wallet; CLI settlement tests or pairing request generation do not verify an actual mobile or browser settlement signature.
 
@@ -145,7 +145,8 @@ For a quick reproducible check, enter `abc` (exactly three bytes, no newline). S
 | <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> Mobile WalletConnect gateway | Production pairing-request generation verified; phone session approval pending |
 | <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Same-device native wallet handoff | Deployed; actual phone approval pending; QR/copy fallback retained |
 | <img src="docs/assets/readme-icons/lock-keyhole.svg" width="19" height="19" align="absmiddle" alt=""> Wallet-connected escrow funding | Real desktop funding confirmed; mobile confirmation pending |
-| <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Browser proof settlement / expiry refund | Implemented in latest repository; real wallet settlement/refund signing still needs confirmation |
+| <img src="docs/assets/readme-icons/arrow-left-right.svg" width="19" height="19" align="absmiddle" alt=""> Browser proof settlement / expiry refund | Deployed; real wallet settlement/refund signing still needs confirmation |
+| Persistent public recovery index | Deployed and verified against the recorded Testnet agreement; read-only search and fresh on-chain lookup |
 
 ---
 
@@ -153,7 +154,7 @@ For a quick reproducible check, enter `abc` (exactly three bytes, no newline). S
 
 <img src="docs/assets/readme-icons/wallet.svg" width="19" height="19" align="absmiddle" alt=""> **[Open Live Execution](https://web-two-drab-24.vercel.app/#live-execution)** · optional · Testnet only
 
-The wallet gateway keeps the original public commitment lab and recorded evidence available without an account. Desktop and mobile signing share the same Soroban funding implementation, with the user reviewing and approving the transaction in their own wallet. The table below describes the repository's latest interface; see [Release status](#release-status) for the distinction between merged and deployed features.
+The wallet gateway keeps the original public commitment lab and recorded evidence available without an account. Desktop and mobile signing share the same Soroban funding implementation, with the user reviewing and approving the transaction in their own wallet. The table below describes the deployed interface; see [Release status](#release-status) for verified versus pending real-device behavior.
 
 | Platform | Wallet | How to connect |
 | :--- | :--- | :--- |
@@ -220,10 +221,10 @@ The index stores exact integer stroops, commitments, parties, status observation
 transaction hashes. It never stores artifact bytes, wallet signatures, seed phrases or AgentGate sessions.
 
 In the escrow workspace, search **Public agreement index** by client or worker G-address.
-Select **Read live state** to load the current contract record. Results may be stale and do not authorize
+Select **Search history**, then **Read live state** to load the current contract record. Results may be stale and do not authorize
 transactions. A failed index write does not block direct ledger lookup, funding, proving or refunding.
-Only observed agreements appear; this is not a full historical network event index and it cannot recover
-a transaction never confirmed/observed by the API. Pending receipts remain in session storage and must be
+Only observed agreements appear; this is not a full historical network event index. If an agreement has not
+been indexed, use its original client address and escrow ID to read the live ledger and save the observation. Pending receipts remain in session storage and must be
 downloaded for recovery.
 
 **Database setup (optional):**
@@ -241,12 +242,15 @@ downloaded for recovery.
 Without a database, the index reports unavailable and the rest of AgentEscrow remains usable.
 The development and production branches contain the already-recorded Ollama agreement and its two
 independently checked Testnet transaction hashes. The production API read/write and browser recovery
-flow were confirmed on December 20, 2026.
+flow were confirmed on December 20, 2026. For a no-wallet demonstration, use the public client or worker
+address from the [recorded evidence fallback](docs/DEMO_RUNBOOK.md#recorded-evidence-fallback-not-a-new-wallet-execution)
+in the [escrow workspace](https://web-two-drab-24.vercel.app/#escrow-lifecycle). The index returns the saved
+Settled agreement, and Read live state independently checks the contract.
 
 
 ## Proof Fracture — SHA-256 avalanche experiment
 
-One click changes the final ASCII byte of a fixed public sample from `.` to `!`. The browser computes both SHA-256 digests, renders their actual bits as radial hash visualizations, and reports the exact Hamming distance out of 256 bits. No device permissions, account, wallet or backend required. This demonstrates integrity sensitivity, not on-chain authorization.
+One click changes the final ASCII byte of a fixed public sample from `.` to `!`. The browser computes both SHA-256 digests, renders both digests as 16×16 exact-bit matrices with changed bits outlined, and reports the exact Hamming distance out of 256 bits. No device permissions, account, wallet or backend required. This demonstrates integrity sensitivity, not on-chain authorization.
 
 ---
 
@@ -285,7 +289,7 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 - **[Open the AgentEscrow website](https://web-two-drab-24.vercel.app/)**
 - Explore the five automatically changing cinematic scenes, then scroll to the protocol metrics, live contract state, and transaction evidence.
 - No wallet connection or Ollama installation is needed to **inspect** the public evidence.
-- The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Optional wallet-connected funding, exact-byte worker settlement, and expiry recovery are implemented in the latest repository; mobile pairing requires the configured WalletConnect project ID.
+- The website combines an interactive browser-side Proof-to-Pay commitment lab with live read-only contract telemetry and recorded on-chain evidence. Optional wallet-connected funding, exact-byte worker settlement, expiry recovery, and a persistent public agreement index are deployed; mobile pairing requires the configured WalletConnect project ID.
 - The latest evidence panel contains all 12 recorded successful transactions (initial contract deployment and lifecycle, Ollama settlement, and final test lifecycle) and supports searching by transaction hash, ledger or event name, with funding/settlement/refund filters. These are recorded receipts, not a live event feed.
 
 ### <img src="docs/assets/readme-icons/receipt-text.svg" width="19" height="19" align="absmiddle" alt=""> On-chain verification record
@@ -343,8 +347,9 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 | **Authorized attestation mode** | Support a separate verifier-attested evidence commitment path; locally tested, not part of the demonstrated live AI settlement. |
 | **Stellar JavaScript SDK** | Prepare and verify commitments, manage client approval, and execute Testnet demonstration flows. |
 | **Ollama worker adapter** | Generate a local AI deliverable without requiring a hosted model API key. |
-| **FastAPI service** | Expose health and read-only Stellar contract state using Testnet RPC. |
-| **Next.js dashboard** | Present the five-scene product story, animated agent network and actual digest visualization, interactive SHA-256 commitment lab, contract telemetry, independent transaction evidence, optional desktop/mobile funding, and the live escrow lifecycle workspace. |
+| **FastAPI service** | Expose health, live Stellar contract state, independently verified public agreement observations, and address-based recovery search. |
+| **PostgreSQL (Neon)** | Persist public observed agreements and independently matched transaction hashes; a cached read model, never the settlement authority. |
+| **Next.js dashboard** | Present the five-scene product story, animated agent network and actual digest visualization, interactive SHA-256 commitment lab, contract telemetry, independent transaction evidence, optional desktop/mobile funding, and the live escrow lifecycle workspace with public recovery search. |
 
 ### <img src="docs/assets/readme-icons/git-branch.svg" width="19" height="19" align="absmiddle" alt=""> How the agreement flows
 
@@ -381,7 +386,7 @@ The **client precommitment** is an important trust boundary. If the exact delive
 | **Soroban smart contract** | Enforce agreement states, settlement, and refunds | [Contract source](contracts/escrow/) |
 | **Stellar Testnet** | Execute real test-asset transactions | [First live demonstration](docs/testnet/first-demo.json) |
 | **Stellar SDK** | Build, sign, submit, and inspect contract interactions | [SDK](packages/sdk/) |
-| **Stellar RPC** | Read deployed contract instance storage | [API source](apps/api/app/main.py) |
+| **Stellar RPC** | Read deployed contract storage and verify agreement/transaction observations | [API source](apps/api/app/main.py) · [recovery index](apps/api/app/escrow_index.py) |
 | **StellarExpert** | Independently inspect successful transaction records | [AI settlement](https://stellar.expert/explorer/testnet/tx/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c) |
 
 **Deployed Testnet contract**
@@ -426,18 +431,19 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | Evidence | Recorded result |
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
-| JavaScript SDK tests | **20 / 20 passed** (recorded) |
-| Web wallet, funding, lifecycle and AgentGate tests | **47 / 47 passed** in local recorded test runs (12 wallet policy/handoff, 5 funding/recovery, 9 lifecycle/signature, 11 AgentGate gesture/session and exact file import tests, 6 hand particle geometry and rendering tests, 4 MediaPipe runtime logging tests) |
+| JavaScript SDK tests | **20 / 20 passed** |
+| Web wallet, funding, lifecycle, AgentGate and recovery index tests | **49 / 49 passed** |
+| FastAPI and PostgreSQL tests | **26 / 26 passed** (including the real PostgreSQL integration test) |
 | AgentGate and command center browser checks | **Passed** at 1440, 390 and 320 CSS pixels: no horizontal overflow, camera permission-denial fallback, mock wallet message verification with zero transaction-sign requests, guest session reset, exact-byte file import, hash mismatch protection, and receipt filtering. These checks predate the particle update; the new visualization is covered by deterministic tests. Real-device gesture accuracy and extension approval remain to be confirmed. |
 | Browser responsive lifecycle checks | Automated mock-wallet/read-only checks at 1440, 390 and 320 CSS pixels: lookup, role switch, proof eligibility, deadline refund eligibility, no unsigned submission and no horizontal overflow |
-| GitHub Actions | [PR #10 CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584129927) and [merged main CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed (contract, web, SDK, API; web lint, typecheck, wallet tests and production build) |
+| GitHub Actions | [GitHub quality checks](https://github.com/Manu577228/AgentEscrow/actions/runs/50646256698) passed on the verified application commit `123e26c`: all 109 tests, lint, typecheck, contract formatting and web production build |
 | Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
 | AI-worker settlement | **2 additional successful Testnet transactions**: funding and proof-based settlement |
 | Final lifecycle smoke test | **4 additional confirmed Testnet transactions**: fund, prove/settle, fund, refund; [public transaction evidence](#final-lifecycle-smoke-test--december-20-2026) |
 | AI settlement result | **Settled**, with 0.1 Testnet XLM in the demonstrated agreement |
 | Contract locked total | **0 stroops** at the previously observed Testnet ledger |
-| Public backend | FastAPI health endpoint and live contract instance storage read verified |
-| Public frontend | Next.js production deployment with cinematic wallpapers, transaction evidence and WalletConnect pairing-request generation verified |
+| Public backend | FastAPI health, live contract read, independently verified observation write and address-based recovery read verified |
+| Public frontend | Next.js production deployment with cinematic wallpapers, transaction evidence, WalletConnect pairing-request generation and public agreement search verified |
 | Native app handoff | Merged code and handoff URL validation; deployed handoff UI, with real-device approval pending |
 
 **Primary verification resources**
@@ -458,7 +464,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 - **Frontend:** Next.js · React · TypeScript · CSS
 - **Wallets:** Freighter / Varial extension · WalletConnect Sign Client · native app handoff · QR fallback
 - **AgentGate:** [MediaPipe Tasks Vision](https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer) (Apache-2.0, pinned WebAssembly runtime, integrity-checked gesture model) · browser camera APIs · Stellar SEP-53 signed messages · in-memory wallet session
-- **Backend:** Python · FastAPI
+- **Backend:** Python · FastAPI · PostgreSQL (Neon production; optional local Docker Compose)
 - **Deployment:** Vercel
 - **Testing:** Rust contract tests · Node.js test runner · Python API checks
 
@@ -535,6 +541,7 @@ npm run testnet:ai-settle
 | [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Testnet funding gateway, account activation, fee preview and recoverable transaction receipts |
 | [apps/web/app/execution-wallet.ts](apps/web/app/execution-wallet.ts) | Testnet-only desktop and WalletConnect signer adapters |
 | [apps/web/app/EscrowLifecycle.tsx](apps/web/app/EscrowLifecycle.tsx) | Live agreement lookup, receipt import, worker proof, expiry refund and action receipts |
+| [apps/web/app/EscrowHistory.tsx](apps/web/app/EscrowHistory.tsx) · [escrow-history.ts](apps/web/app/escrow-history.ts) | Public agreement search and verified observation API client |
 | [apps/web/app/escrow-lifecycle.ts](apps/web/app/escrow-lifecycle.ts) | Exact ledger-key lookup, deadline and role rules, transaction simulation and Ed25519 signature verification |
 | [apps/web/tests/](apps/web/tests/) | Wallet policy, funding recovery and full lifecycle unit tests |
 | [apps/web/app/HumanSeal.tsx](apps/web/app/HumanSeal.tsx) | Interactive SHA-256 avalanche visualization |
@@ -545,6 +552,8 @@ npm run testnet:ai-settle
 | [apps/web/app/SiteIcon.tsx](apps/web/app/SiteIcon.tsx) | Consistent interface icon system |
 | [apps/web/public/agentgate/](apps/web/public/agentgate/) | Original optimized robot hero; runtime WASM is copied from the installed pinned npm package before development/build |
 | [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
+| [apps/api/app/escrow_index.py](apps/api/app/escrow_index.py) | Independent Stellar verification and public PostgreSQL recovery index |
+| [apps/api/migrations/001_escrow_index.sql](apps/api/migrations/001_escrow_index.sql) | Additive schema for public agreements, status observations and transaction hashes |
 | [contracts/escrow/](contracts/escrow/) | Soroban contract and native tests |
 | [packages/sdk/](packages/sdk/) | SDK, artifact preparation, Testnet runners and tests |
 | [docs/](docs/) | Protocol, roadmap, security, and Testnet documentation |
@@ -567,7 +576,7 @@ npm run testnet:ai-settle
 
 - [x] Confirm the release commit and successful GitHub quality checks, including the AgentGate, command center and database index release.
 - [x] Deploy the verified release to the existing Vercel web and API projects; retain WalletConnect configuration and scope database credentials server-side.
-- [x] Confirm Vercel reports both production deployments READY at commit `3d88889`.
+- [x] Confirm Vercel reports both production deployments READY for verified application commit `123e26c` and the public homepage and recovery API respond successfully.
 - [x] Verify public production index search, live agreement lookup and independent database write/read against the actual Testnet record.
 - [ ] Verify the full physical desktop/mobile demo flow, scene motion and responsive menus on the recording devices.
 - [ ] Test AgentGate on a real camera/device: Ghost Hand (only landmark-derived particles), explicit preview reveal/hide, permission denial, wake, swipe/pinch, thumbs-up, stop, guest fallback and actual desktop signed-message ownership verification. Confirm no camera data or transaction signature is sent by AgentGate.
