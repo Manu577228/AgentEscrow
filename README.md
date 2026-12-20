@@ -32,18 +32,19 @@
 
 | Area | Verified status |
 | :--- | :--- |
-| Cinematic interface · five project-specific wallpapers, manual playback, responsive proof lab | Five refreshed wallpapers verified in production; latest repository adds a complete typography and interface refinement |
+| Cinematic interface · five project-specific wallpapers, animated agents, actual digest visualization, responsive proof lab | Five refreshed wallpapers verified in production; latest repository includes typography, navigation, animation, and responsive interface refinements |
 | SHA-256 commit / verify · Proof Fracture avalanche visualization | Deployed; local browser computation |
-| Soroban escrow · funding, hash-based settlement and deadline refund | Recorded successful Testnet transactions (8 total) |
+| Soroban escrow · funding, hash-based settlement and deadline refund | Eight previously recorded transactions plus four confirmed lifecycle smoke-test transactions; [independent evidence](#live-evidence) |
 | Live RPC contract telemetry · explorer links · recorded Ollama AI artifact settlement | Deployed; RPC availability can vary |
-| Desktop wallet gateway · optional funding and transaction receipt | Deployed; real desktop wallet funding confirmed on Stellar Testnet December 20, 2026 |
-| Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Implemented in latest repository; browser signing requires a compatible Testnet wallet and the latest deployment |
+| Desktop wallet gateway · network-switch recovery, activation links, fee preview, funding and transaction receipt | Real desktop wallet funding confirmed on Stellar Testnet December 20, 2026; latest safety improvements merged |
+| Escrow workspace · receipt import, live agreement state, worker proof and expiry refund | Merged in [PR #10](https://github.com/Manu577228/AgentEscrow/pull/10); real Testnet proof and refund verified via temporary programmatically signed wallets; real browser wallet approval pending |
 | Mobile WalletConnect QR / copy pairing | Deployed; pairing request generation verified on production |
 | Same-device **Open Varial Wallet** / native app handoff | Deployed in production; real-device pairing approval and wallet-signed funding test pending |
-| Developer verification | 14 contract tests and 20 SDK tests passed in recorded runs; 7 wallet-policy and handoff-URL tests passed locally; latest frontend build and TypeScript check passed |
+| Developer verification | 14 contract tests, 20 SDK tests, 26 web wallet/funding/lifecycle tests passed in recorded runs; lint, TypeScript, production build and [main-branch CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed |
+| Release deployment | Latest feature code merged into `main`; production promotion pending the Vercel deployment quota reset. See [deployment checklist](#release-deployment-checklist). |
 
 > [!NOTE]
-> **Release snapshot · December 20, 2026 (IST).** The five project-specific JPEG wallpapers and the native wallet handoff from [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4) were deployed in [`5fcda09`](https://github.com/Manu577228/AgentEscrow/commit/5fcda09030677287a968037c1eba0a23eaa3e834). The latest repository also includes a cohesive final visual pass: self-hosted fonts, responsive navigation, a clearer proof engine and wallet switch, accessible controls, and explorer-ready evidence panels. The production WalletConnect project ID is configured; no project ID is required for visitors. Desktop wallet funding has now been confirmed on-chain; mobile wallet funding and browser proof/refund signing still require real-device confirmation.
+> **Release snapshot · December 20, 2026 (IST).** The five project-specific JPEG wallpapers and native wallet handoff from [PR #4](https://github.com/Manu577228/AgentEscrow/pull/4) were deployed in [`5fcda09`](https://github.com/Manu577228/AgentEscrow/commit/5fcda09030677287a968037c1eba0a23eaa3e834). The latest core Testnet lifecycle release is merged in [`0eb5d49`](https://github.com/Manu577228/AgentEscrow/commit/0eb5d49d82e6ab1d42d5956dd9e43e9ac04fae0c). The last verified production deployment was [`61b6401`](https://github.com/Manu577228/AgentEscrow/commit/61b6401d32024b5322892fabedccbd125c69cbd1); the public URL does not yet demonstrate every latest feature. The production WalletConnect project ID is configured, so visitors do not need their own. Deployment verification is deferred until the quota resets; real mobile wallet funding and browser proof/refund signatures still require device confirmation.
 
 Browser execution remains experimental and Testnet-only. Desktop funding has been verified using a real wallet; CLI settlement tests or pairing request generation do not verify an actual mobile or browser settlement signature.
 
@@ -126,6 +127,8 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 5. Approve the exact transaction in your wallet. On mobile, tap **Open Varial to Approve**, approve the signing request in Varial, and switch back to the site.
 6. The app checks that the signed transaction matches the simulated transaction, submits it to the Testnet RPC, and polls for confirmation.
 
+The browser verifies both client and worker account activation, the worker's address checksum, the contract's native Testnet XLM asset, and the artifact commitment before signing. It derives the ten-minute deadline from the latest ledger close time (not a device clock). The fee displayed after simulation is the maximum transaction fee, not a guaranteed final charge. Only a signature from the connected standard Ed25519 wallet over the reviewed Testnet transaction is accepted; unsigned, changed, Mainnet or fee-bumped envelopes are rejected. Wallet identity and network are rechecked before submission.
+
 | Output | Meaning |
 | :--- | :--- |
 | Transaction hash + StellarExpert link | Inspect the submission independently. A hash alone does not establish success. |
@@ -134,6 +137,18 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 
 If submission times out or the RPC cannot find the hash, do not create another escrow until the original transaction is resolved. The original public receipt is saved in the browser tab before submission and restored as pending after a reload. Download the receipt before closing the tab; storage is not shared with other devices. A ledger-confirmed failure or success allows an explicit new agreement.
 
+### Wallet troubleshooting
+
+| Message or issue | What to do |
+| :--- | :--- |
+| `Desktop wallet network mismatch` / `PUBLIC` | Switch the wallet itself to Stellar Testnet and click **Recheck & connect**. Keep Mainnet disconnected. |
+| `Enter a distinct valid worker G-address` | Enter the full public G-address of a different, checksum-valid Testnet account. Do not enter a secret key, a contract address, or the connected client's address. |
+| `Account not found` / account not activated | Use **Fund connected Testnet wallet via Friendbot** for the client or **Activate worker on Testnet with Friendbot** for the worker. Wait for Testnet activation and retry. |
+| Insufficient XLM or transaction fee | Check the client's Testnet balance, including its reserve, the 0.1 XLM escrow amount, and the simulated maximum fee. Use the Testnet faucet if needed; do not buy or transfer Mainnet XLM. |
+| No mobile session / approval | Select Testnet in Varial, use the desktop QR or native handoff, approve in the wallet, then return to the original tab. A pairing request is not a confirmed wallet connection. |
+| `Pending` / unavailable ledger result | Save the receipt and recheck the original transaction hash. Never assume `NOT_FOUND` means a failed submission or sign another payment while the result is unresolved. |
+| Agreement not found during lookup | Check the original client address and escrow ID. An archived entry or unavailable Testnet RPC may also prevent lookup. No payment is submitted by a lookup. |
+
 ### Complete or recover an agreement
 
 After confirming funding, download the JSON receipt. Open **Escrow workspace → Load funding receipt**, or import a downloaded receipt (including legacy receipts), or supply the original client public address and escrow ID. Lookup is read-only and uses the deployed contract's persistent ledger entry directly. Cached receipt status is not trusted.
@@ -141,6 +156,8 @@ After confirming funding, download the JSON receipt. Open **Escrow workspace →
 - **Prove & settle:** before expiry, switch your extension to the named worker account (or pair the worker's Testnet wallet), reconnect in the wallet gateway, and generate the same exact public artifact commitment in the proof lab. The workspace only enables proof for the named worker when the digest matches. It re-reads the ledger, hashes 1–4096 original public UTF-8 bytes, simulates `prove`, shows the maximum fee, and requests the worker's signature. The original bytes are public on-chain; never submit secrets. A successful invocation immediately releases the locked amount to the worker.
 - **Refund expired escrow:** at or after expiry, refresh the live ledger record and reconnect the original client. Select **Refund expired escrow** and review the fee in your wallet. Although the contract itself permits permissionless refund, the browser requires the original client wallet to avoid accidental fee spending. The recipient is fixed by the contract. Refund is not automatic.
 - **Recover an interrupted action:** a public settlement/refund hash is saved to the browser tab before submission. Recheck the original hash rather than signing again. Finality is based on ledger confirmation; missing or unavailable results remain pending. Download the final action receipt before clearing it.
+
+The agreement workspace displays the observed ledger, actual contract state, integer-stroop amount rendered as XLM, parties, commitment and on-chain deadlines. It validates returned ledger keys, re-simulates the selected transition against current state, verifies the expected amount and terminal outcome, and rejects duplicate terminal actions. Before the deadline, only the named worker with matching bytes can prove; at the deadline or later, proof is disabled and expiry recovery becomes eligible. Opening or importing a receipt never authorizes a transaction. Lookup works without a connected wallet; recoverable receipt storage is required for signing.
 
 > **Scope:** the browser creates and settles HashMatch agreements. Attested agreement lookup and expiry recovery are supported, but creation, evidence submission, and verifier-authorized resolution remain SDK/CLI operations. Desktop funding was manually confirmed on-chain; mobile and browser proof/refund signing remain experimental until real-device tests complete. No Mainnet or real-money support.
 
@@ -198,6 +215,19 @@ One click changes the final ASCII byte of a fixed public sample from `.` to `!`.
 | Expiry refund | [Successful Testnet transaction](https://stellar.expert/explorer/testnet/tx/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324) |
 | Live contract state | The backend reads contract instance storage from Stellar Testnet RPC; the dashboard displays the observed ledger and locked amount. |
 
+#### Final lifecycle smoke test · December 20, 2026
+
+The latest browser lifecycle preparation and signature-validation logic was exercised against the deployed Testnet contract using separate temporary wallets with programmatic signatures. Each agreement locked **0.1 Testnet XLM (1,000,000 stroops)**. Wrong-wallet and mismatched-byte preflight attempts were blocked. These are public test transactions, not a claim of real extension/mobile approval.
+
+| Test transaction | Confirmed ledger | Result |
+| :--- | ---: | :--- |
+| [Fund proof agreement](https://stellar.expert/explorer/testnet/tx/f69f1fddbd8a4cf9471307f63517359e4e552b9f464dd9196e0a8091354738d1) | 6343889 | Funded |
+| [Worker proof and settlement](https://stellar.expert/explorer/testnet/tx/42d3445fef33089c716daf5913bf10eaced29418695180fa01720766e4e34d75) | 6343895 | Settled · paid to worker |
+| [Fund separate refund agreement](https://stellar.expert/explorer/testnet/tx/d10e8e3643b2d92b9a0806c240724b396c7a3b7a2666f4279255a842d43dc1e3) | 6343899 | Funded |
+| [Expiry refund](https://stellar.expert/explorer/testnet/tx/bf3801a4112ed816c639ee40a2a85cfb47593830151b906047f0784403b6669e) | 6343908 | Expired · refunded to client |
+
+One initial temporary smoke-test attempt encountered a harness transaction-hash polling error and was not counted as verified; the corrected rerun confirmed both terminal paths above. Testnet history can be reset by the network. Personal demo wallet addresses and receipts are intentionally not published here.
+
 The AI-worker demonstration used a **local Ollama `llama3.2:3b` model** to prepare a 2,072-byte public text artifact. Its SHA-256 commitment was:
 
 ```text
@@ -231,7 +261,7 @@ The artifact was **generated and reviewed before escrow funding**. This demonstr
 | **Stellar JavaScript SDK** | Prepare and verify commitments, manage client approval, and execute Testnet demonstration flows. |
 | **Ollama worker adapter** | Generate a local AI deliverable without requiring a hosted model API key. |
 | **FastAPI service** | Expose health and read-only Stellar contract state using Testnet RPC. |
-| **Next.js dashboard** | Present the five-scene product story, interactive SHA-256 commitment lab, contract telemetry, and human-readable StellarExpert transaction evidence, and optional desktop/mobile Testnet funding. |
+| **Next.js dashboard** | Present the five-scene product story, animated agent network and actual digest visualization, interactive SHA-256 commitment lab, contract telemetry, independent transaction evidence, optional desktop/mobile funding, and the live escrow lifecycle workspace. |
 
 ### <img src="docs/assets/readme-icons/git-branch.svg" width="19" height="19" align="absmiddle" alt=""> How the agreement flows
 
@@ -286,6 +316,8 @@ The dashboard reports **contract version 2** as known deployment metadata; its *
 - **Client approval matters:** the commitment must be reviewed before funds are locked.
 - **Explicit chain state:** transactions and escrow transitions are executed on Testnet, not simulated as real balances.
 - **Local commitment lab and read-only chain telemetry:** visiting the site does not sign transactions or spend funds.
+- **Explicit wallet signing:** check Testnet, signer identity, reviewed XDR and signature; re-read live agreement state and simulate each payment or refund. Browser recovery stores only public transaction references, not signing secrets.
+- **Terminal-state protection:** receipt reconciliation and the contract's authorization/state rules prevent a pending or terminal transaction from becoming an unchecked repeat payment.
 - **Local AI execution:** Ollama runs on the developer's machine; it is not a public hosted inference service.
 
 ---
@@ -312,14 +344,17 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 | :--- | :--- |
 | Soroban native tests | **14 / 14 passed** |
 | JavaScript SDK tests | **20 / 20 passed** (recorded) |
-| Wallet gateway policy tests | **7 / 7 passed** (local Testnet session policies and native handoff URL validation) |
+| Web wallet, funding, lifecycle tests | **26 / 26 passed** (12 wallet policy/handoff tests, 5 funding/recovery tests, 9 lifecycle/signature tests) |
+| Browser responsive lifecycle checks | Automated mock-wallet/read-only checks at 1440, 390 and 320 CSS pixels: lookup, role switch, proof eligibility, deadline refund eligibility, no unsigned submission and no horizontal overflow |
+| GitHub Actions | [PR #10 CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584129927) and [merged main CI](https://github.com/Manu577228/AgentEscrow/actions/runs/50584202633) passed (contract, web, SDK, API; web lint, typecheck, wallet tests and production build) |
 | Initial on-chain demonstration | **6 successful Testnet transactions**: upload, deploy, two funding transactions, proof settlement, expiry refund |
 | AI-worker settlement | **2 additional successful Testnet transactions**: funding and proof-based settlement |
+| Final lifecycle smoke test | **4 additional confirmed Testnet transactions**: fund, prove/settle, fund, refund; [public transaction evidence](#final-lifecycle-smoke-test--december-20-2026) |
 | AI settlement result | **Settled**, with 0.1 Testnet XLM in the demonstrated agreement |
 | Contract locked total | **0 stroops** at the previously observed Testnet ledger |
 | Public backend | FastAPI health endpoint and live contract instance storage read verified |
 | Public frontend | Next.js production deployment with cinematic wallpapers, transaction evidence and WalletConnect pairing-request generation verified |
-| Native app handoff | Merged code, successful local Next.js build and 7 wallet tests; production and real-device approval pending |
+| Native app handoff | Merged code and handoff URL validation; deployed handoff UI, with real-device approval pending |
 
 **Primary verification resources**
 
@@ -328,6 +363,7 @@ HashMatch succeeds iff SHA256(submitted bytes) == commitment
 - [Security boundaries](docs/SECURITY.md)
 - [Initial transaction record](docs/testnet/first-demo.json)
 - [Frontend evidence data](apps/web/app/ai-settlement-evidence.json)
+- [Web lifecycle tests](apps/web/tests/escrow-lifecycle.test.mjs) · [wallet tests](apps/web/tests/execution-wallet.test.mjs) · [funding recovery tests](apps/web/tests/funding-status.test.mjs)
 
 ### <img src="docs/assets/readme-icons/cpu.svg" width="19" height="19" align="absmiddle" alt=""> Technology
 
@@ -377,6 +413,7 @@ make check
 make stellar-check
 make contract-check
 (cd apps/web && npm run test:wallet)
+(cd apps/web && npm run lint && npm run typecheck && npm run build)
 (cd packages/sdk && npm test)
 ```
 
@@ -403,8 +440,11 @@ npm run testnet:ai-settle
 | :--- | :--- |
 | [apps/web/app/page.tsx](apps/web/app/page.tsx) | Homepage and live evidence dashboard |
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Interactive browser-side commitment and verification engine |
-| [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Optional Testnet funding gateway and transaction receipts |
+| [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Testnet funding gateway, account activation, fee preview and recoverable transaction receipts |
 | [apps/web/app/execution-wallet.ts](apps/web/app/execution-wallet.ts) | Testnet-only desktop and WalletConnect signer adapters |
+| [apps/web/app/EscrowLifecycle.tsx](apps/web/app/EscrowLifecycle.tsx) | Live agreement lookup, receipt import, worker proof, expiry refund and action receipts |
+| [apps/web/app/escrow-lifecycle.ts](apps/web/app/escrow-lifecycle.ts) | Exact ledger-key lookup, deadline and role rules, transaction simulation and Ed25519 signature verification |
+| [apps/web/tests/](apps/web/tests/) | Wallet policy, funding recovery and full lifecycle unit tests |
 | [apps/web/app/HumanSeal.tsx](apps/web/app/HumanSeal.tsx) | Interactive SHA-256 avalanche visualization |
 | [apps/web/app/proof-studio.css](apps/web/app/proof-studio.css) | Radical editorial protocol interface |
 | [apps/web/app/globals.css](apps/web/app/globals.css) | Cinematic presentation and scene styling |
@@ -426,21 +466,35 @@ npm run testnet:ai-settle
 
 ---
 
+## Release deployment checklist
+
+**Pending production promotion; source and CI are complete for the core Testnet demo.** On December 20, 2026, the Vercel deployment quota prevented promotion of the latest merged release. Leave the existing production deployment intact; resume after the quota resets (planned for December 21, subject to reset timing).
+
+- [ ] Confirm the latest `main` commit and successful GitHub quality checks.
+- [ ] Deploy the latest `main` to the existing Vercel web project after quota reset, keeping the current API configuration and the configured WalletConnect project ID/origin allowlist. Do not change plans or expose secrets just to deploy.
+- [ ] Confirm Vercel reports the deployment ready and verify its Git commit matches the source release before updating the production status above.
+- [ ] Test the public commitment lab, scene motion and reduced-motion behavior, responsive menus, live RPC telemetry, and receipt lookup at desktop/mobile sizes.
+- [ ] With fresh Testnet-only accounts, confirm desktop funding, worker proof settlement and a separate expired client refund using actual wallet approval. Check the receipt and explorer for each transaction.
+- [ ] Verify mobile QR and same-device handoff, session approval and signature flow with Varial on a real device.
+- [ ] Record successful verification and any outstanding limitations; do not claim Mainnet readiness or a security audit.
+
+---
+
 ## <img src="docs/assets/readme-icons/flag.svg" width="19" height="19" align="absmiddle" alt=""> Limits & what's next
 
 ### <img src="docs/assets/readme-icons/shield-alert.svg" width="19" height="19" align="absmiddle" alt=""> Limitations
 
 - **HashMatch is not a general-purpose oracle.** It cannot independently assess whether a response is useful, accurate, original, or produced after funding.
 - The attested verification path has local test coverage but is **not** the demonstrated live AI settlement.
-- Browser wallet execution remains experimental. Desktop funding was verified on-chain; WalletConnect pairing generation is verified, but real mobile signing and actual browser proof/refund approval still need confirmation. The latest repository includes live lookup, HashMatch settlement, and expiry recovery.
+- Browser wallet execution remains experimental. Desktop funding was verified on-chain; WalletConnect pairing generation is verified, and the latest lifecycle logic has real programmatically signed Testnet settlement/refund evidence. Actual browser proof/refund approval and real mobile signing remain to be manually verified. The browser supports standard connected Ed25519 wallets; multisig, fee-bumped envelopes and browser attested settlement are outside the current scope.
 - The AI worker runs locally and is not available as a hosted public agent service.
 - Testnet assets have no real monetary value. Mainnet readiness, production security, and independent audit are **not claimed**.
 - Public RPC endpoints and Vercel deployments can change availability.
 
 ### <img src="docs/assets/readme-icons/telescope.svg" width="19" height="19" align="absmiddle" alt=""> Future directions (not shipped)
 
-- Verify real-device desktop/mobile proof settlement and expiry recovery, and consider an independently reviewed browser attested workflow
-- Verify desktop and mobile wallet signing end to end against Stellar Testnet
+- Complete the [release deployment checklist](#release-deployment-checklist) and real-device wallet verification before the demo.
+- Consider an independently reviewed browser attested workflow.
 - Stronger artifact provenance and independent verification
 - Expanded adversarial tests and external security review
 - Multi-agent workflows and richer acceptance policies
