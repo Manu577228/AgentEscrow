@@ -108,7 +108,8 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 | Platform | Wallet | How to connect |
 | :--- | :--- | :--- |
 | Desktop | Freighter / Varial extension | Open the site in a supported browser; select **Desktop wallet**, switch the wallet to Testnet, and approve access. |
-| Desktop browser → iOS / Android wallet | Varial Mobile via WalletConnect | On the desktop site, select **Mobile wallet**. Once the pairing request is ready, **scan the visible QR code with Varial on your phone**, switch Varial to Testnet, and approve. Keep the desktop tab open. |\n| Same-device iOS / Android browser | Varial Mobile via WalletConnect | Select **Mobile wallet → Open Varial Wallet on this phone** to attempt a native app handoff. If the handoff is unsupported, use the pairing URI with a compatible wallet or open the site on desktop and scan the QR. |
+| Desktop browser → iOS / Android wallet | Varial Mobile via WalletConnect | On the desktop site, select **Mobile wallet**. Once the pairing request is ready, **scan the visible QR code with Varial on your phone**, switch Varial to Testnet, and approve. Keep the desktop tab open. |
+| Same-device iOS / Android browser | Varial Mobile via WalletConnect | Select **Mobile wallet → Open Varial Wallet on this phone** to attempt a native app handoff. If the handoff is unsupported, use the pairing URI with a compatible wallet or open the site on desktop and scan the QR. |
 | No wallet | Read-only mode | Keep execution disabled and use Proof-to-Pay, Proof Fracture, contract telemetry, and recorded receipts. |
 
 **Self-hosting requirement:** configure a [Reown WalletConnect project](https://dashboard.reown.com/) with the site's origin in its allowlist, then set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` for the frontend build. Without a valid ID, mobile pairing is disabled with an explanatory status, while the desktop and read-only paths remain available. Install [Varial Mobile](https://varialwallet.com/) separately. WalletConnect pairing and signing are restricted to `stellar:testnet`; secret keys are never requested by AgentEscrow.
@@ -126,7 +127,9 @@ The wallet gateway keeps the original public commitment lab and recorded evidenc
 | :--- | :--- |
 | Transaction hash + StellarExpert link | Inspect the submission independently. A hash alone does not establish success. |
 | Escrow ID + commitment + parties | Identify the funded agreement and exact expected artifact. |
-| Ledger confirmation + JSON receipt | Save confirmed funding evidence; pending receipts must be checked in the explorer. |
+| Ledger confirmation + JSON receipt | Save confirmed funding evidence; pending receipts can be rechecked against the original transaction hash in the UI or independently in the explorer. |
+
+If submission times out or the RPC cannot find the hash, do not create another escrow until the original transaction is resolved. The original public receipt is saved in the browser tab before submission and restored as pending after a reload. Download the receipt before closing the tab; storage is not shared with other devices. A ledger-confirmed failure or success allows an explicit new agreement.
 
 > **Scope:** funding only in the browser. The 10-minute expiry permits a separate contract `refund_expired` invocation; refund is not automatic. Proof settlement and refund are demonstrated in the CLI evidence but aren't browser buttons. The wallet integration is experimental: actual desktop/mobile wallet-signed funding must still be verified end to end. No Mainnet support or real-money transactions.
 

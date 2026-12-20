@@ -6,9 +6,9 @@ import logging
 import os
 import struct
 import urllib.error
-import socket
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException
 
@@ -74,7 +74,7 @@ class XDR:
     def take(self, n: int) -> bytes:
         if n < 0 or self.pos + n > len(self.data):
             raise ValueError("Truncated Stellar XDR")
-        result = self.data[self.pos:self.pos + n]
+        result = self.data[self.pos : self.pos + n]
         self.pos += n
         return result
 
@@ -156,41 +156,51 @@ def read_instance() -> tuple[int, int, str]:
         + u32(SCV_INSTANCE_KEY)
         + u32(PERSISTENT)
     )
-    payload = json.dumps({
-        "jsonrpc": "2.0", "id": 1, "method": "getLedgerEntries",
-        "params": {"keys": [base64.b64encode(key).decode("ascii")]},
-    }).encode()
-    endpoints = [os.environ["STELLAR_RPC_URL"]] if os.environ.get("STELLAR_RPC_URL") else list(RPC_URLS)
-    errors = []
-    body = None
-    provider = None
+    payload = json.dumps(
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getLedgerEntries",
+            "params": {"keys": [base64.b64encode(key).decode("ascii")]},
+        }
+    ).encode()
+    endpoints = (
+        [os.environ["STELLAR_RPC_URL"]] if os.environ.get("STELLAR_RPC_URL") else list(RPC_URLS)
+    )
     for endpoint in endpoints:
-        request = urllib.request.Request(
-            endpoint, data=payload,
-            headers={"Content-Type": "application/json", "Accept": "application/json",
-                     "User-Agent": "AgentEscrow-Testnet-ReadOnly/1.0"},
-            method="POST",
-        )
+        # Do not expose configured RPC credentials or query parameters.
+        provider = "configured RPC"
         try:
+            provider = urlsplit(endpoint).hostname or provider
+            request = urllib.request.Request(
+                endpoint,
+                data=payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "User-Agent": "AgentEscrow-Testnet-ReadOnly/1.0",
+                },
+                method="POST",
+            )
             with urllib.request.urlopen(request, timeout=8) as response:
                 candidate = json.load(response)
-            if "error" in candidate or not isinstance(candidate.get("result"), dict):
-                raise ValueError("RPC returned an error or missing result")
-            body = candidate
-            provider = endpoint
-            break
-        except urllib.error.HTTPError as exc:
-            errors.append(f"{endpoint}: HTTP {exc.code}")
-            logger.warning("Stellar RPC provider HTTP failure: %s HTTP %s", endpoint, exc.code)
-        except (urllib.error.URLError, TimeoutError, socket.timeout, ValueError) as exc:
-            errors.append(f"{endpoint}: {type(exc).__name__}")
-            logger.warning("Stellar RPC provider failed: %s (%s)", endpoint, type(exc).__name__)
-    if body is None:
-        raise RuntimeError("All Stellar Testnet RPC providers failed: " + "; ".join(errors))
-    result = body.get("result", {})
+            locked, ledger = parse_instance(candidate)
+            return locked, ledger, provider
+        except (OSError, ValueError, KeyError, TypeError, struct.error, RecursionError) as exc:
+            logger.warning("Stellar RPC provider failed: %s (%s)", provider, type(exc).__name__)
+    raise RuntimeError("All Stellar Testnet RPC providers failed or returned invalid data")
+
+
+def parse_instance(body: object) -> tuple[int, int]:
+    """Validate a complete RPC response before accepting it as a live observation."""
+    if not isinstance(body, dict) or "error" in body or not isinstance(body.get("result"), dict):
+        raise ValueError("RPC returned an error or missing result")
+    result = body["result"]
     entries = result.get("entries", [])
-    if len(entries) != 1:
-        raise RuntimeError("Contract instance ledger entry unavailable")
+    if not isinstance(entries, list) or len(entries) != 1:
+        raise ValueError("Contract instance ledger entry unavailable")
+    if not isinstance(entries[0], dict) or not isinstance(entries[0].get("xdr"), str):
+        raise ValueError("RPC omitted contract instance XDR")
     # LedgerEntryData XDR: discriminant, ContractDataEntry.ext, address,
     # key, durability, value. The instance storage lives inside the value.
     data = XDR(base64.b64decode(entries[0]["xdr"], validate=True))
@@ -200,7 +210,16 @@ def read_instance() -> tuple[int, int, str]:
         raise ValueError("Unexpected contract ledger entry")
     if data.int() != SCV_INSTANCE_KEY or data.int() != PERSISTENT:
         raise ValueError("Unexpected contract storage key")
-    storage = data.scval()
+    if data.int() != SCV_CONTRACT_INSTANCE:
+        raise ValueError("Unexpected contract instance value")
+    executable = data.int()
+    if executable == 0:
+        data.take(32)
+    elif executable != 1:
+        raise ValueError("Unknown contract executable")
+    storage = data.scval_map()
+    if data.pos != len(data.data):
+        raise ValueError("Unexpected trailing contract XDR data")
     if not isinstance(storage, list):
         raise ValueError("Contract instance storage missing")
     locked = None
@@ -210,9 +229,9 @@ def read_instance() -> tuple[int, int, str]:
     if locked is None or locked < 0:
         raise ValueError("Contract Locked storage entry unavailable")
     ledger = result.get("latestLedger")
-    if not isinstance(ledger, int):
+    if type(ledger) is not int or ledger <= 0:
         raise ValueError("Stellar RPC omitted latest ledger")
-    return locked, ledger, provider
+    return locked, ledger
 
 
 @app.get("/stellar/contract", tags=["stellar"])
@@ -221,13 +240,15 @@ def stellar_contract() -> dict[str, str | int]:
     try:
         locked, ledger, provider = read_instance()
     except (RuntimeError, ValueError, KeyError, TypeError, struct.error) as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=503, detail="Stellar Testnet contract state unavailable"
+        ) from exc
     return {
         "network": "testnet",
         "contractId": CONTRACT_ID,
         "version": 2,  # Known deployed contract version, not simulated by this endpoint.
         "lockedTotalStroops": str(locked),
-        "observedAt": datetime.now(timezone.utc).isoformat(),
+        "observedAt": datetime.now(UTC).isoformat(),
         "source": "stellar-rpc-getLedgerEntries-instance-storage",
         "ledger": ledger,
         "rpcProvider": provider,

@@ -20,6 +20,7 @@ api-check:
 web-check:
 	cd apps/web && npm run lint
 	cd apps/web && npm run typecheck
+	cd apps/web && npm run test:wallet
 	cd apps/web && npm run build
 
 data-up:
@@ -37,6 +38,7 @@ contract-check: stellar-check
 	stellar contract build --locked
 
 sdk-check:
+	cd packages/sdk && npm test
 	cd packages/sdk && node --check testnet-demo.mjs && node --check verify-testnet.mjs
 
 testnet-demo: stellar-check
