@@ -368,7 +368,7 @@ A browser-side workspace that computes SHA-256 with the Web Crypto API. Nothing 
 Inputs are UTF-8 encoded and limited to 64 KiB in the lab. The verdict panel distinguishes MATCH from MISMATCH without relying on color alone.
 
 <details>
-<summary><b>Fund a Testnet agreement from the browser (experimental, Testnet only)</b></summary>
+<summary><b>Fund a Testnet agreement from the browser (Testnet only)</b></summary>
 
 <br>
 
@@ -397,7 +397,7 @@ A hackathon README is easy to oversell. This one states plainly what is demonstr
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | **Demonstrated on Testnet** | Funding, hash-based settlement and expiry refund through the Soroban contract (8 transactions) |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | **Demonstrated on Testnet** | Local Ollama artifact committed, funded and settled by HashMatch |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | **Deployed** | SHA-256 proof lab, Proof Fracture, live RPC telemetry, explorer evidence links |
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/timer.svg" width="20" alt=""> | **Implemented, confirmation pending** | Desktop and mobile wallet-signed funding; real-device approval is still to be verified end to end |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/timer.svg" width="20" alt=""> | **Developer-tested end to end** | Desktop and mobile wallet-signed funding, including real-device approval (reported by project author) |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/shield.svg" width="20" alt=""> | **Not claimed** | Semantic correctness, originality, independent AI authorship, Mainnet readiness, external audit |
 
 - **No blind model authority.** A language model never decides whether HashMatch passes.
@@ -432,7 +432,7 @@ $$
 | Wallet gateway policy tests | **7 / 7 passed** (Testnet session policy, native handoff URL validation) |
 | On-chain demonstration | **8 successful Testnet transactions** |
 | Public backend | Health endpoint and live contract storage read verified |
-| Public frontend | Production deployment with WalletConnect pairing-request generation verified |
+| Public frontend | Production deployment with desktop and mobile wallet-signing flows tested by the project author |
 
 Further reading: [Testnet setup](docs/TESTNET.md) · [Contract protocol](docs/CONTRACT_PROTOCOL.md) · [Security boundaries](docs/SECURITY.md) · [Initial transaction record](docs/testnet/first-demo.json)
 
@@ -532,7 +532,7 @@ To enable mobile pairing, set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a public R
 | &nbsp; | Direction | Status |
 |:--:|:--|:--|
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/wallet.svg" width="20" alt=""> | Complete browser proof settlement and expiry refund | Planned |
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | End-to-end desktop and mobile wallet signing on Testnet | Verification pending |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | End-to-end desktop and mobile wallet signing on Testnet | Developer-tested |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/link.svg" width="20" alt=""> | Stronger artifact provenance and independent verification | Research |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/shield.svg" width="20" alt=""> | Adversarial tests and external security review | Planned |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/bot.svg" width="20" alt=""> | Multi-agent workflows and richer acceptance policies | Planned |
