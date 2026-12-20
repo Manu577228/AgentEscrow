@@ -13,7 +13,7 @@
     "start": "next start",
     "lint": "biome check . --error-on-warnings",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:wallet": "node --test tests/execution-wallet.test.mjs"
+    "test:wallet": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
