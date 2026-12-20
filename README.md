@@ -286,8 +286,8 @@ Verify `abc` against that digest for **MATCH**, then verify `abcd` for **MISMATC
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/shield.svg" width="20" alt=""> | **Authorized attestation mode** | Separate verifier-attested evidence path. Locally tested, not part of the live AI settlement. |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/cpu.svg" width="20" alt=""> | **Stellar JavaScript SDK** | Prepare and verify commitments, manage client approval, run Testnet flows. |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/bot.svg" width="20" alt=""> | **Ollama worker adapter** | Generate a deliverable locally, no hosted model API key required. |
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/layers.svg" width="20" alt=""> | **FastAPI service** | Health endpoint and read-only contract state from Testnet RPC. |
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/terminal.svg" width="20" alt=""> | **Next.js dashboard** | Cinematic story, SHA-256 proof lab, live telemetry, explorer evidence, optional wallet funding. |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/layers.svg" width="20" alt=""> | **FastAPI service** | Health, read-only Testnet contract state, and a public escrow observation index backed by chain verification. |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/terminal.svg" width="20" alt=""> | **Next.js dashboard** | Cinematic story, SHA-256 proof lab, live telemetry, explorer evidence, wallet-signed funding, proof settlement, expiry refunds, and escrow history. |
 
 <br>
 
@@ -368,7 +368,7 @@ A browser-side workspace that computes SHA-256 with the Web Crypto API. Nothing 
 Inputs are UTF-8 encoded and limited to 64 KiB in the lab. The verdict panel distinguishes MATCH from MISMATCH without relying on color alone.
 
 <details>
-<summary><b>Fund a Testnet agreement from the browser (Testnet only)</b></summary>
+<summary><b>Run a browser escrow lifecycle (Testnet only)</b></summary>
 
 <br>
 
@@ -377,10 +377,11 @@ Inputs are UTF-8 encoded and limited to 64 KiB in the lab. The verdict panel dis
 3. Enter the worker's distinct public G-address. Use a second Testnet account for a test you control.
 4. Select **Simulate & Fund Escrow**. The app simulates the contract `create` call and requests a signature for **0.1 Testnet XLM plus network fees**.
 5. Approve in your wallet. The app checks that the signed transaction matches the simulated one, submits it and polls for confirmation.
+6. Use the escrow lifecycle panel to look up the funded agreement, then submit matching proof to settle or request an expiry refund when eligible. These actions require wallet approval and produce transaction receipts.
 
 If submission times out, do not create another escrow until the original transaction hash is resolved. Download the JSON receipt before closing the tab.
 
-**Verified execution paths:** The project author reports end-to-end testing of the implemented browser wallet-funding flow and the Soroban proof-settlement and expiry-refund flows. The browser interface currently exposes funding; settlement and refunds are executed through the documented CLI paths. Expiry refunds require an explicit transaction and are not automatic.
+**Developer-tested execution paths:** The project author confirms end-to-end testing of browser wallet funding, browser proof settlement, browser expiry refund, and the corresponding Soroban contract operations. `EscrowLifecycle.tsx` implements browser-side prove/refund actions, wallet signatures, transaction receipts, and agreement lookup. Refunds require an explicit eligible transaction; they are not automatic. CLI demonstrations provide additional reproducible evidence.
 
 </details>
 
@@ -412,7 +413,7 @@ A hackathon README is easy to oversell. This one states plainly what is demonstr
 
 ## Verification
 
-**Developer verification status:** The project author confirms that all currently implemented application flows have been tested and work end to end. This is developer-reported verification, not an independent third-party audit. Browser wallet funding and CLI-based settlement/refund are distinct interfaces; future UI enhancements below do not indicate failures in the existing flows.
+**Developer verification status:** The project author confirms end-to-end testing of all implemented application flows, including desktop/mobile wallet signing and browser-based funding, proof settlement, and eligible expiry refunds. This is developer-reported verification, not an independent third-party audit. The code also contains explicit wallet-signed lifecycle actions and transaction-receipt handling.
 
 Two separate kinds of verification are kept apart on purpose:
 
@@ -434,7 +435,7 @@ $$
 | Wallet gateway policy tests | **7 / 7 passed** (Testnet session policy, native handoff URL validation) |
 | On-chain demonstration | **8 successful Testnet transactions** |
 | Public backend | Health endpoint and live contract storage read verified |
-| Public frontend | Production deployment; desktop and mobile wallet-signing flows tested end to end by the project author |
+| Public frontend | Production deployment; desktop/mobile wallet signing and browser escrow lifecycle tested end to end by the project author |
 
 Further reading: [Testnet setup](docs/TESTNET.md) · [Contract protocol](docs/CONTRACT_PROTOCOL.md) · [Security boundaries](docs/SECURITY.md) · [Initial transaction record](docs/testnet/first-demo.json)
 
@@ -515,7 +516,11 @@ To enable mobile pairing, set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a public R
 | Path | Purpose |
 |:--|:--|
 | [apps/web/app/ProofToPayStudio.tsx](apps/web/app/ProofToPayStudio.tsx) | Browser-side commitment and verification engine |
-| [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Optional Testnet funding gateway and receipts |
+| [apps/web/app/LiveExecution.tsx](apps/web/app/LiveExecution.tsx) | Testnet funding gateway and receipts |
+| [apps/web/app/EscrowLifecycle.tsx](apps/web/app/EscrowLifecycle.tsx) | Browser proof settlement, expiry refund, agreement lookup, transaction receipts |
+| [apps/web/app/escrow-lifecycle.ts](apps/web/app/escrow-lifecycle.ts) | Soroban lifecycle action preparation, validation and state reads |
+| [apps/web/app/EscrowHistory.tsx](apps/web/app/EscrowHistory.tsx) | Escrow history interface |
+| [apps/api/app/escrow_index.py](apps/api/app/escrow_index.py) | Durable public escrow observations backed by verified chain state |
 | [apps/web/app/execution-wallet.ts](apps/web/app/execution-wallet.ts) | Testnet-only desktop and WalletConnect signer adapters |
 | [apps/web/app/HumanSeal.tsx](apps/web/app/HumanSeal.tsx) | SHA-256 avalanche visualization |
 | [apps/api/app/main.py](apps/api/app/main.py) | FastAPI health and Stellar RPC readout |
@@ -533,7 +538,7 @@ To enable mobile pairing, set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (a public R
 
 | &nbsp; | Direction | Status |
 |:--:|:--|:--|
-| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/wallet.svg" width="20" alt=""> | Add browser controls for proof settlement and expiry refund (CLI flows already demonstrated) | Future UI enhancement |
+| <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/wallet.svg" width="20" alt=""> | Browser proof settlement and expiry refund controls | Implemented; developer-tested |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/check.svg" width="20" alt=""> | End-to-end desktop and mobile wallet signing on Testnet | Completed; developer-tested |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/link.svg" width="20" alt=""> | Stronger artifact provenance and independent verification | Research |
 | <img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/icons/shield.svg" width="20" alt=""> | Adversarial tests and external security review | Planned |
