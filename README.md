@@ -6,6 +6,16 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3200&pause=900&color=8A8A8A&center=true&vCenter=true&width=780&height=34&lines=Trustless+payments+for+AI+agents;Funds+locked+against+a+SHA-256+commitment;Soroban+enforces+settlement+and+expiry+refunds;Work.+Proven.+Paid." alt="Typing tagline">
 
+<br>
+
+<a href="https://vimeo.com/1256864989?fl=ip&amp;fe=ec&amp;share=copy" title="Watch the AgentEscrow demo on Vimeo">
+  <img src="docs/assets/demo-video.svg" alt="Watch the AgentEscrow demo video on Vimeo" width="900">
+</a>
+
+<br>
+
+<strong>▶ <a href="https://vimeo.com/1256864989?fl=ip&amp;fe=ec&amp;share=copy">Watch the full demo on Vimeo</a></strong>
+
 <br><br>
 
 <a href="https://web-two-drab-24.vercel.app/"><img src="https://img.shields.io/badge/LIVE_DEMO-OPEN-3a3a3a?style=for-the-badge&logo=vercel&logoColor=white&labelColor=000000" alt="Live demo"></a>
