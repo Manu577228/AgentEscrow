@@ -116,10 +116,31 @@ export function useGestureCamera({
       const ctx = c.getContext("2d");
       if (!ctx) return;
       ctx.clearRect(0, 0, c.width, c.height);
-      if (!points?.length) return;
+      if (
+        points?.length !== 21 ||
+        points.some(
+          (point) => !Number.isFinite(point.x) || !Number.isFinite(point.y),
+        )
+      )
+        return;
+      // Render ONLY geometric hand landmarks; never draw a camera frame to
+      // this canvas. The same canvas works over an optional live preview.
+      const palm = [0, 5, 9, 13, 17];
+      ctx.beginPath();
+      palm.forEach((index, i) => {
+        const p = points[index];
+        if (i === 0) ctx.moveTo(p.x * c.width, p.y * c.height);
+        else ctx.lineTo(p.x * c.width, p.y * c.height);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "#6af3d41b";
+      ctx.fill();
       ctx.strokeStyle = "#6af3d4";
       ctx.fillStyle = "#d3fff1";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = Math.max(2.2, c.width * 0.006);
+      ctx.lineCap = "round";
+      ctx.shadowColor = "#57f9d0";
+      ctx.shadowBlur = 9;
       for (const [a, b] of CONNECTIONS) {
         const pa = points[a],
           pb = points[b];
@@ -131,9 +152,16 @@ export function useGestureCamera({
       }
       for (const p of points) {
         ctx.beginPath();
-        ctx.arc(p.x * c.width, p.y * c.height, 3, 0, Math.PI * 2);
+        ctx.arc(
+          p.x * c.width,
+          p.y * c.height,
+          Math.max(3, c.width * 0.007),
+          0,
+          Math.PI * 2,
+        );
         ctx.fill();
       }
+      ctx.shadowBlur = 0;
     }
     function tick(time: number) {
       if (disposed) return;
