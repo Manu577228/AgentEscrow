@@ -24,7 +24,7 @@
 - Deterministic evidence verifier and explicit dispute/refund behavior.
 - Agent integration SDK and dashboard backed by actual transaction reads.
 - Optional x402/delegated smart-account integration only after feasibility review.
-- Add PostgreSQL/event indexing if necessary; Redis/queue infra only if justified.
+- Add PostgreSQL recovery indexing (implemented for observed public agreements; full event ingestion remains optional); Redis/queue infra only if justified.
 
 ## Completion criteria for final judging
 - Open-source full implementation with current README and one-command demo.

@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/api/health", destination: `${apiBaseUrl}/health` },
       {
+        source: "/api/stellar/escrows",
+        destination: `${apiBaseUrl}/stellar/escrows`,
+      },
+      {
+        source: "/api/stellar/escrows/observe",
+        destination: `${apiBaseUrl}/stellar/escrows/observe`,
+      },
+      {
         source: "/api/stellar/contract",
         destination: `${apiBaseUrl}/stellar/contract`,
       },
