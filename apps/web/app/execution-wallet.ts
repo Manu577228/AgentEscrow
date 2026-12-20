@@ -31,7 +31,11 @@ export async function connectDesktop():Promise<ExecutionWallet>{
   const validate=async()=>{
     const n=await f.getNetworkDetails();
     const current=await f.getAddress();
-    if(n.networkPassphrase!==TESTNET_PASSPHRASE)throw Error("Switch your desktop wallet to Stellar Testnet first.");
+    if(n.networkPassphrase!==TESTNET_PASSPHRASE){
+      const reportedName=typeof n.network==="string"?n.network:"(not provided)";
+      const reportedPassphrase=typeof n.networkPassphrase==="string"?n.networkPassphrase:"(not provided)";
+      throw Error(`Desktop wallet network mismatch. Wallet reports network: ${JSON.stringify(reportedName)}; passphrase: ${JSON.stringify(reportedPassphrase)}. AgentEscrow requires Stellar Testnet. No transaction was signed.`);
+    }
     if(current.error||current.address!==address)throw Error("Wallet account changed. Reconnect.");
   };
   await validate();
