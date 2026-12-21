@@ -29,7 +29,7 @@ function Robot({ x, variant }: { x: number; variant: "client" | "worker" }) {
         />
         <path
           d="M-24 54H24L32 66 23 92H-23L-32 66Z"
-          fill="#131313"
+          fill="#111315"
           stroke="currentColor"
           strokeOpacity=".6"
         />
@@ -54,7 +54,7 @@ function Robot({ x, variant }: { x: number; variant: "client" | "worker" }) {
           <path d="M-45 48h-11l-17 20 7 27 10-2 3-17 10-14Z" />
           <path d="M45 48h11l17 20-7 27-10-2-3-17-10-14Z" />
         </g>
-        <path d="M-15 34V24h30v10" fill="#131313" stroke="currentColor" />
+        <path d="M-15 34V24h30v10" fill="#111315" stroke="currentColor" />
         <path
           d="M-28-28H28L45-13V15L29 31h-58l-16-16v-28Z"
           fill="url(#circuit-metal)"
@@ -63,7 +63,7 @@ function Robot({ x, variant }: { x: number; variant: "client" | "worker" }) {
         />
         <path
           d="M-33-16H33L37-8V12L27 21h-54l-10-9V-8Z"
-          fill="#0b0b0b"
+          fill="#0a0b0d"
           stroke="currentColor"
           strokeOpacity=".6"
         />
@@ -116,14 +116,14 @@ export default function AgentCircuit({
       <svg className="circuit-diagram" viewBox="0 0 520 330" aria-hidden="true">
         <defs>
           <linearGradient id="circuit-metal" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#454545" />
-            <stop offset=".48" stopColor="#191919" />
-            <stop offset="1" stopColor="#232323" />
+            <stop stopColor="#454547" />
+            <stop offset=".48" stopColor="#16191c" />
+            <stop offset="1" stopColor="#29221e" />
           </linearGradient>
           <linearGradient id="circuit-aura" x1="0" y1="0" x2="1" y2="0">
-            <stop stopColor="#8e8e8e" stopOpacity="0" />
-            <stop offset=".5" stopColor="#8e8e8e" stopOpacity=".10" />
-            <stop offset="1" stopColor="#8e8e8e" stopOpacity="0" />
+            <stop stopColor="#f9773d" stopOpacity="0" />
+            <stop offset=".5" stopColor="#f9773d" stopOpacity=".10" />
+            <stop offset="1" stopColor="#f9773d" stopOpacity="0" />
           </linearGradient>
           <pattern
             id="circuit-grid"
@@ -134,7 +134,7 @@ export default function AgentCircuit({
             <path
               d="M26 0H0v26"
               fill="none"
-              stroke="#d6d6d6"
+              stroke="#dfb28c"
               strokeOpacity=".09"
             />
           </pattern>
@@ -149,19 +149,19 @@ export default function AgentCircuit({
         />
         <path
           d="M24 44H64V18m392 26h40V18M24 286h40v26m392-26h40v26"
-          stroke="#b1b1b1"
+          stroke="#d5ab85"
           strokeOpacity=".4"
           fill="none"
         />
         <path
           d="M194 88h-18v34m150-34h18v34M176 200v34h18m150-34v34h-18"
-          stroke="#f0f0f0"
+          stroke="#ffc79b"
           strokeOpacity=".32"
           fill="none"
         />
         <path
           d="M90 128h66l23 24h24M430 128h-66l-23 24h-24M90 217h66l23-24h24M430 217h-66l-23-24h-24"
-          stroke="#737373"
+          stroke="#946c52"
           strokeOpacity=".5"
           strokeWidth="1.6"
           fill="none"
@@ -169,7 +169,7 @@ export default function AgentCircuit({
         <path
           className="circuit-signal circuit-signal-left"
           d="M90 128h66l23 24h24"
-          stroke="#e8e8e8"
+          stroke="#ffb67e"
           strokeWidth="2.5"
           strokeLinecap="round"
           fill="none"
@@ -189,26 +189,26 @@ export default function AgentCircuit({
         <g transform="translate(260 161)" className="circuit-core">
           <path
             d="M0-59 51-30v60L0 59-51 30v-60Z"
-            fill="#111111"
-            stroke="#e8e8e8"
+            fill="#0e1113"
+            stroke="#ffb67e"
             strokeWidth="1.7"
           />
           <path
             d="M0-59 51-30 0 0-51-30Z"
-            fill="#cacaca"
+            fill="#e79356"
             fillOpacity=".13"
-            stroke="#dbdbdb"
+            stroke="#f9a369"
           />
           <path
             d="M0 0v59M-51-30 0 0l51-30"
             fill="none"
-            stroke="#dbdbdb"
+            stroke="#f9a369"
             strokeOpacity=".65"
           />
           <path
             d="M0-43 37-21v42L0 43-37 21v-42Z"
             fill="none"
-            stroke="#eaeaea"
+            stroke="#ffba85"
             strokeDasharray="3 5"
           />
           <rect
@@ -217,13 +217,13 @@ export default function AgentCircuit({
             width="48"
             height="48"
             rx="5"
-            fill="#121212"
-            stroke="#eaeaea"
+            fill="#101214"
+            stroke="#ffba85"
             strokeOpacity=".85"
           />
         </g>
         <g
-          fill="#b6b6b6"
+          fill="#c4b4a5"
           fontFamily="monospace"
           fontSize="10"
           textAnchor="middle"
@@ -240,7 +240,7 @@ export default function AgentCircuit({
         </g>
         <path
           d="M63 310h60m277 0h55m-226 0h62"
-          stroke="#989898"
+          stroke="#bc916e"
           strokeOpacity=".4"
         />
         <g transform="translate(246 147)" className="circuit-core-icon">

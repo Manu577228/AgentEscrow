@@ -86,39 +86,6 @@ const recordedTransactions: Transaction[] = [
 ].sort((a, b) => b.ledger - a.ledger);
 
 export default function Home() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const syncTheme = () => {
-      let stored: string | null = null;
-      try {
-        stored = localStorage.getItem("agentescrow-theme");
-      } catch {
-        /* Storage may be unavailable in private browsing. */
-      }
-      const next =
-        stored === "light" || stored === "dark"
-          ? stored
-          : media.matches
-            ? "dark"
-            : "light";
-      document.documentElement.dataset.theme = next;
-      setTheme(next);
-    };
-    syncTheme();
-    media.addEventListener("change", syncTheme);
-    return () => media.removeEventListener("change", syncTheme);
-  }, []);
-  function toggleTheme() {
-    const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-    try {
-      localStorage.setItem("agentescrow-theme", next);
-    } catch {
-      /* The in-memory preference remains active. */
-    }
-  }
   const [gateOpen, setGateOpen] = useState(false);
   const [gateSession, setGateSession] = useState<GateSession | null>(null);
   const [sessionExpired, setSessionExpired] = useState(false);
@@ -337,38 +304,6 @@ export default function Home() {
         <div className="topbar-actions">
           <button
             type="button"
-            className="theme-toggle"
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            title={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            onClick={toggleTheme}
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              width="19"
-              height="19"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {theme === "dark" ? (
-                <>
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-                </>
-              ) : (
-                <path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" />
-              )}
-            </svg>
-          </button>
-          <button
-            type="button"
             className={`gate-entry-button ${gateSession ? "is-verified" : ""}`}
             title={
               gateSession
@@ -422,7 +357,8 @@ export default function Home() {
               The payment layer for autonomous work
             </p>
             <h1>
-              <span>Work. Proven.</span>
+              Work. Proven.
+              <br />
               <i>Paid.</i>
             </h1>
             <p className="wallpaper-description">

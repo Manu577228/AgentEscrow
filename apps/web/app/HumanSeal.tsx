@@ -32,8 +32,8 @@ function BitField({
           width="174"
           height="174"
           rx="5"
-          fill="#141414"
-          stroke="#777777"
+          fill="#101214"
+          stroke="#8d6348"
           strokeOpacity=".5"
         />
         {bitPositions.map((bit) => {
@@ -51,7 +51,7 @@ function BitField({
               width="7.4"
               height="7.4"
               rx=".8"
-              fill={set ? "#eeeeee" : "#292929"}
+              fill={set ? "#ffbc8d" : "#292521"}
               stroke={changed ? "#6af3d4" : "none"}
               strokeWidth={changed ? 1.15 : 0}
               opacity={bytes ? 1 : 0.52}
