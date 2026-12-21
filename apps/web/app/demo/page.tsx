@@ -98,9 +98,9 @@ export default function JudgeDemo() {
           Payment <em>second.</em>
         </h1>
         <p>
-          An agent buying a known public artifact should not pay for a
-          modified copy. Agree on the digest, lock the payment, and let
-          Soroban enforce exact-byte delivery.
+          An agent buying a known public artifact should not pay for a modified
+          copy. Agree on the digest, lock the payment, and let Soroban enforce
+          exact-byte delivery.
         </p>
         <div className="judge-actions">
           <button
@@ -146,9 +146,7 @@ export default function JudgeDemo() {
                 <code className="code-field">{hashes[0]}</code>
                 <strong
                   className="judge-status"
-                  data-status={
-                    hashes[0] === expected ? "verified" : "mismatch"
-                  }
+                  data-status={hashes[0] === expected ? "verified" : "mismatch"}
                 >
                   {hashes[0] === expected ? "MATCH" : "MISMATCH"}
                 </strong>
@@ -161,17 +159,15 @@ export default function JudgeDemo() {
                 <code className="code-field">{hashes[1]}</code>
                 <strong
                   className="judge-status"
-                  data-status={
-                    hashes[1] !== expected ? "verified" : "mismatch"
-                  }
+                  data-status={hashes[1] !== expected ? "verified" : "mismatch"}
                 >
-                  {hashes[1] !== expected ? "MISMATCH — rejected locally" : "Unexpected match"}
+                  {hashes[1] !== expected
+                    ? "MISMATCH — rejected locally"
+                    : "Unexpected match"}
                 </strong>
               </>
             )}
-            {hashError && (
-              <p role="alert">Browser cryptography unavailable.</p>
-            )}
+            {hashError && <p role="alert">Browser cryptography unavailable.</p>}
           </div>
           <Link className="text-link" href="/#proof-lab">
             Try your own artifact <SiteIcon name="arrow" size={17} />
@@ -184,8 +180,8 @@ export default function JudgeDemo() {
           </div>
           <p className="panel-copy">
             Separately, a local Ollama worker produced a 2,072-byte public
-            artifact, committed before funding. A matching proof settled
-            0.1 Testnet XLM on the current deployed contract.
+            artifact, committed before funding. A matching proof settled 0.1
+            Testnet XLM on the current deployed contract.
           </p>
           <p className="field-caption">Recorded agreement ID</p>
           <code className="code-field">{aiEvidence.requestId}</code>
@@ -236,8 +232,8 @@ export default function JudgeDemo() {
         </div>
         <p className="panel-copy">
           Recorded transactions include the AI escrow funding, proof payment,
-          and a separate expiry refund. These are historical receipts, not
-          new payments.
+          and a separate expiry refund. These are historical receipts, not new
+          payments.
         </p>
         <div className="judge-receipt-grid">
           {receipts.map((tx) => (
@@ -272,9 +268,9 @@ export default function JudgeDemo() {
           <SiteIcon name="code" size={25} />
         </div>
         <p className="panel-copy">
-          Developers can use the SDK to prepare an immutable offer, retrieve
-          the public bytes and reject a modified delivery before approval.
-          The runnable example uses a local fixture, without funding.
+          Developers can use the SDK to prepare an immutable offer, retrieve the
+          public bytes and reject a modified delivery before approval. The
+          runnable example uses a local fixture, without funding.
         </p>
         <code className="code-field">
           cd packages/sdk &amp;&amp; npm ci &amp;&amp; node demo-handoff.mjs
@@ -289,9 +285,9 @@ export default function JudgeDemo() {
         </a>
       </section>
       <p className="judge-disclaimer">
-        Hash equality does not prove correctness, originality or independent
-        AI generation after funding. Testnet prototype; not audited or
-        intended for real funds.
+        Hash equality does not prove correctness, originality or independent AI
+        generation after funding. Testnet prototype; not audited or intended for
+        real funds.
       </p>
     </main>
   );
