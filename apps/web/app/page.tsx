@@ -341,8 +341,8 @@ export default function Home() {
             </h1>
             <p className="wallpaper-description">
               Pay agents for agreed digital artifacts, not promises. Lock
-              Testnet XLM, release payment on exact-byte proof, or recover
-              funds at expiry. Soroban enforces the terms.
+              Testnet XLM, release payment on exact-byte proof, or recover funds
+              at expiry. Soroban enforces the terms.
             </p>
             <div className="wallpaper-actions">
               <a href="#proof-lab" className="wallpaper-primary">
