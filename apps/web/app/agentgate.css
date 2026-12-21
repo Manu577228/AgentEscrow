@@ -2,25 +2,25 @@
 /* biome-ignore-all lint/complexity/noImportantStyles: Reduced-motion and explicit pause controls take precedence. */
 /* AgentGate: optional per-tab wallet verification and on-device gesture input. */
 .agent-gate {
-  --gate-ink: #f7f3ee;
-  --gate-muted: #c3bbb2;
-  --gate-line: #37332f;
-  --gate-copper: #ffb680;
+  --gate-ink: #f8f5ef;
+  --gate-muted: #bbc4cf;
+  --gate-line: #344151;
+  --gate-copper: #c6dcfa;
   --gate-mint: #83edcc;
   width: min(1168px, calc(100vw - 32px));
   max-width: none;
   max-height: calc(100dvh - 32px);
   padding: 0;
   margin: auto;
-  border: 1px solid #6e503d;
+  border: 1px solid #4a5461;
   border-radius: 24px;
   color: var(--gate-ink);
   background: #0b0d0f;
   overflow: auto;
   box-shadow:
     0 48px 150px #000b,
-    0 0 0 1px #dca47a17;
-  scrollbar-color: #685141 #111315;
+    0 0 0 1px #8eaad217;
+  scrollbar-color: #4c535d #111923;
 }
 .agent-gate::backdrop {
   background: #08090be8;
@@ -84,10 +84,10 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid #edaa7a1a;
+  border: 1px solid #9ab4d71a;
   background-image:
-    linear-gradient(#d5bea709 1px, transparent 1px),
-    linear-gradient(90deg, #d5bea709 1px, transparent 1px);
+    linear-gradient(#b3bcc909 1px, transparent 1px),
+    linear-gradient(90deg, #b3bcc909 1px, transparent 1px);
   background-size: 46px 46px;
   pointer-events: none;
   mask-image: linear-gradient(90deg, #000, transparent 60%);
@@ -104,8 +104,8 @@
   position: absolute;
   inset: 12% 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #efb08366, transparent);
-  box-shadow: 0 0 18px #e8a66e55;
+  background: linear-gradient(90deg, transparent, #a2b9da66, transparent);
+  box-shadow: 0 0 18px #8eaad255;
   z-index: -1;
   animation: gate-sweep 9s ease-in-out infinite;
   pointer-events: none;
@@ -137,12 +137,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #f7ddd0;
+  color: #e9eff7;
   font: 700 13px var(--display);
   letter-spacing: 0.04em;
   padding: 7px 12px;
-  border: 1px solid #eac1a45e;
-  background: #17110ca8;
+  border: 1px solid #c4d3e95e;
+  background: #121418a8;
   backdrop-filter: blur(8px);
   border-radius: 99px;
 }
@@ -155,7 +155,7 @@
   display: inline-block;
   border-radius: 50%;
   background: var(--gate-copper);
-  box-shadow: 0 0 10px #ffb68093;
+  box-shadow: 0 0 10px #c6dcfa93;
   flex: none;
 }
 .gate-motion {
@@ -164,19 +164,19 @@
   width: 38px;
   height: 38px;
   color: #f4e6d7;
-  border: 1px solid #d7b79c6b;
+  border: 1px solid #acb7c76b;
   border-radius: 50%;
-  background: #141110b8;
+  background: #131517b8;
 }
 .gate-motion:hover {
-  background: #33271e;
+  background: #262b31;
 }
 .gate-camera {
   width: min(255px, 49%);
   align-self: flex-start;
   margin-top: auto;
   margin-bottom: 23px;
-  border: 1px solid #c497745e;
+  border: 1px solid #799ac95e;
   background: #101315dc;
   border-radius: 14px;
   box-shadow: 0 18px 45px #000a;
@@ -289,7 +289,7 @@
 }
 .gate-ghost-frame[data-pose="pinch"] .gate-viewfinder i,
 .gate-ghost-frame[data-pose="fist"] .gate-viewfinder i {
-  border-color: #ffbc8d;
+  border-color: #bdd6f6;
 }
 .gate-ghost-frame[data-pose="thumb"] .gate-viewfinder i {
   border-color: #c3ffb2;
@@ -395,7 +395,7 @@
   border-radius: 4px;
   font: 9px var(--mono);
   letter-spacing: 0.02em;
-  color: #f7f3ee;
+  color: #f8f5ef;
   background: #0a0e10bd;
 }
 .gate-preview-indicator i {
@@ -435,7 +435,7 @@
 }
 .gate-visual-foot {
   font: 10px / 1.4 var(--mono);
-  color: #cdb5a1;
+  color: #adb5c1;
   text-transform: uppercase;
   letter-spacing: 0.045em;
 }
@@ -447,9 +447,9 @@
   justify-content: center;
   gap: 19px;
   position: relative;
-  border-left: 1px solid #6e503d;
+  border-left: 1px solid #4a5461;
   background:
-    radial-gradient(ellipse at 100% 0%, #20191250, transparent 70%), #101214;
+    radial-gradient(ellipse at 100% 0%, #181c2050, transparent 70%), #101214;
 }
 .gate-panel-top {
   display: flex;
@@ -472,11 +472,11 @@
 }
 .gate-testnet {
   padding: 5px 8px;
-  border: 1px solid #8f705961;
+  border: 1px solid #68728061;
   border-radius: 99px;
   font: 10px var(--mono);
   letter-spacing: 0;
-  color: #f5d2b7;
+  color: #dae3f1;
 }
 .gate-testnet i {
   width: 5px;
@@ -495,8 +495,8 @@
   color: #eee5dd;
 }
 .gate-dismiss:hover {
-  border-color: #bda890;
-  background: #28231f;
+  border-color: #9ca5b1;
+  background: #23262a;
 }
 .gate-form {
   display: grid;
@@ -507,7 +507,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #e7bb95;
+  color: #a9bfdd;
   font: 11px / 1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -549,9 +549,9 @@
 }
 .gate-login-guide {
   padding: 12px 14px;
-  border: 1px solid #72533e;
+  border: 1px solid #4c5664;
   border-radius: 10px;
-  background: #1b1714;
+  background: #181a1d;
 }
 .gate-login-guide h3,
 .gate-guide-heading h3 {
@@ -559,7 +559,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #ffcfaa;
+  color: #d3e1f5;
   margin: 0 0 8px;
 }
 .gate-login-guide ol {
@@ -569,7 +569,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 1.5;
-  color: #d9cfc6;
+  color: #cbcfd4;
 }
 .gate-login-guide li::marker {
   color: var(--gate-copper);
@@ -598,11 +598,11 @@
 .gate-primary {
   background: var(--gate-copper);
   border: 1px solid var(--gate-copper);
-  color: #211307;
-  box-shadow: 0 5px 22px #f3a36e22;
+  color: #11161d;
+  box-shadow: 0 5px 22px #9ebce922;
 }
 .gate-primary:not(:disabled):hover {
-  background: #ffd0ad;
+  background: #e0ebfb;
   transform: translateY(-1px);
 }
 .gate-primary svg:last-child,
@@ -612,14 +612,14 @@
 }
 .gate-secondary {
   background: #171b1e;
-  border: 1px solid #4d4843;
+  border: 1px solid #43474d;
   color: #eee9e3;
 }
 .gate-secondary:hover {
   border-color: var(--gate-copper);
 }
 .gate-option-selected {
-  outline: 2px solid #f8b37c84;
+  outline: 2px solid #a4bbdb84;
   outline-offset: 3px;
 }
 .gate-primary:disabled {
@@ -631,7 +631,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #e1b797;
+  color: #a6bddc;
   font-size: 12px;
   font-weight: 700;
   text-decoration: underline;
@@ -645,16 +645,16 @@
   flex-wrap: wrap;
 }
 .gate-wallet-note {
-  color: #c3b9af;
+  color: #b4b8be;
   font-size: 11px;
   line-height: 1.5;
 }
 .gate-notice {
   padding: 10px 13px;
-  background: #25231f;
-  border: 1px solid #5f5045;
+  background: #222529;
+  border: 1px solid #4c5158;
   border-radius: 8px;
-  color: #ffe5cc;
+  color: #e9eff7;
   font-size: 12px;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -665,7 +665,7 @@
   align-items: flex-start;
   padding: 12px 0 0;
   border-top: 1px solid var(--gate-line);
-  color: #bbb8b1;
+  color: #b1b5bb;
   font-size: 11px;
   line-height: 1.55;
 }
@@ -793,16 +793,16 @@
   gap: 7px;
   min-height: 39px;
   padding: 7px 10px;
-  border: 1px solid #7c6550;
-  color: #fcd5b7;
+  border: 1px solid #5c6470;
+  color: #dfe7f3;
   border-radius: 8px;
   font-weight: 700;
   font-size: 12px;
   white-space: nowrap;
 }
 .gate-entry-button:hover {
-  background: #2e251e;
-  border-color: #f6b98a;
+  background: #25292e;
+  border-color: #acc1de;
 }
 .gate-entry-button.is-verified {
   border-color: #70bbab;
@@ -836,7 +836,7 @@
   .gate-shell:not(.gate-shell-tracking) .gate-panel {
     grid-row: 1;
     border-top: 0;
-    border-bottom: 1px solid #6e503d;
+    border-bottom: 1px solid #4a5461;
   }
   .gate-visual {
     min-height: 230px;
@@ -883,7 +883,7 @@
   .gate-panel {
     padding: 21px 20px 22px;
     border-left: 0;
-    border-top: 1px solid #6e503d;
+    border-top: 1px solid #4a5461;
     gap: 13px;
   }
   .gate-panel-top {
