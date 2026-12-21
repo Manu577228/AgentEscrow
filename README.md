@@ -147,7 +147,7 @@ The current protocol is a fit when a buyer already knows the **expected digest**
 | Check | Recorded result |
 | --- | --- |
 | Soroban native contract tests | **14/14 passed** |
-| JavaScript SDK tests | **20/20 previously recorded passing**; the handoff example adds a regression test |
+| JavaScript SDK tests | **21/21 passed** (including the new handoff regression test) |
 | Wallet policy tests | **7/7 passed** |
 | Independently inspectable on-chain evidence | Contract, funding, settlement and refund explorer links above |
 | Browser/mobile escrow lifecycle | End-to-end **developer-tested**, not published as automated real-wallet E2E |
