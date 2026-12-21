@@ -89,34 +89,12 @@ export default function Home() {
   const [gateOpen, setGateOpen] = useState(false);
   const [gateSession, setGateSession] = useState<GateSession | null>(null);
   const [sessionExpired, setSessionExpired] = useState(false);
-  useEffect(() => {
-    // Deep links and repeat navigation in a guest tab remain uninterrupted.
-    try {
-      if (
-        !location.hash &&
-        sessionStorage.getItem("agentescrow-guest-tab") !== "yes"
-      )
-        setGateOpen(true);
-    } catch {
-      if (!location.hash) setGateOpen(true);
-    }
-  }, []);
   const enterGuest = useCallback(() => {
-    try {
-      sessionStorage.setItem("agentescrow-guest-tab", "yes");
-    } catch {
-      /* Read-only guest mode still works. */
-    }
     setGateSession(null);
     setSessionExpired(false);
     setGateOpen(false);
   }, []);
   const enterVerified = useCallback((session: GateSession) => {
-    try {
-      sessionStorage.removeItem("agentescrow-guest-tab");
-    } catch {
-      /* Never persist session signatures. */
-    }
     setGateSession(session);
     setSessionExpired(false);
     setGateOpen(false);
@@ -362,9 +340,9 @@ export default function Home() {
               <i>Paid.</i>
             </h1>
             <p className="wallpaper-description">
-              Lock Testnet XLM against an exact digital artifact. Verify the
-              bytes, settle the escrow, or recover funds at expiry. The contract
-              enforces the terms.
+              Pay agents for agreed digital artifacts, not promises. Lock
+              Testnet XLM, release payment on exact-byte proof, or recover
+              funds at expiry. Soroban enforces the terms.
             </p>
             <div className="wallpaper-actions">
               <a href="#proof-lab" className="wallpaper-primary">
@@ -384,6 +362,10 @@ export default function Home() {
               <a href="#evidence">
                 <SiteIcon name="activity" size={16} />{" "}
                 {recordedTransactions.length} recorded transactions{" "}
+                <SiteIcon name="external" size={13} />
+              </a>
+              <a href="/demo">
+                <SiteIcon name="play" size={16} /> 60-second judge demo{" "}
                 <SiteIcon name="external" size={13} />
               </a>
             </div>

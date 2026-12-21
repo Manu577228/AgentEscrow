@@ -4,7 +4,7 @@
 
 **Not a mock payment animation.** The application is deployed, wallet transactions are signed on Stellar Testnet, and the contract's settlement and refund paths have public explorer evidence.
 
-[**Launch the live app**](https://web-two-drab-24.vercel.app/) · [**Watch the narrated demo**](https://vimeo.com/1256864989) · [**Inspect the deployed contract**](https://stellar.expert/explorer/testnet/contract/CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO) · [**Run the tests**](#run-it-yourself)
+[**Run the 60-second judge demo (no wallet)**](https://web-two-drab-24.vercel.app/demo) · [**Launch the live app**](https://web-two-drab-24.vercel.app/) · [**Watch the narrated demo**](https://vimeo.com/1256864989) · [**Inspect the deployed contract**](https://stellar.expert/explorer/testnet/contract/CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO) · [**Run the tests**](#run-it-yourself)
 
 <div align="center">
 <a href="https://vimeo.com/1256864989">
@@ -16,8 +16,14 @@
 
 ## Judges: verify it in 60 seconds
 
+1. Open the [read-only judge demo](https://web-two-drab-24.vercel.app/demo) and select **Run verification**. No wallet or camera is needed.
+2. Compare a previously agreed public fixture against a one-byte modification. The browser computes both SHA-256 digests; this is a local check, not an on-chain rejection.
+3. The same action queries the **current deployed Testnet agreement** and retrieves the recorded AI funding, settlement and separate lifecycle refund transactions from Horizon. A mismatch or unavailable historical record is shown explicitly, never marked as verified.
+4. Inspect the independent explorer receipts below or open the full wallet-enabled workspace to execute your own escrow.
+
 | Check | Open | What it establishes |
 | --- | --- | --- |
+| Judge demo | [One-click live verification](https://web-two-drab-24.vercel.app/demo) | Browser-side positive/negative comparison and on-demand Testnet reads. |
 | Live product | [Vercel deployment](https://web-two-drab-24.vercel.app/) | The browser app is deployed, not just screenshots. |
 | Real contract | [Soroban contract on Testnet](https://stellar.expert/explorer/testnet/contract/CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO) | An inspectable deployed contract. |
 | AI artifact funding | [Funding transaction](https://stellar.expert/explorer/testnet/tx/d4aa04aaf70944aa7750d5cc373757dd96f04fbc59d8c5a81dd957a085c02e45) | Testnet assets were actually locked. |
@@ -25,10 +31,11 @@
 | Timeout recovery | [Refund transaction](https://stellar.expert/explorer/testnet/tx/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324) | The expiry-refund path executed on Testnet. |
 | Demo | [Narrated walkthrough](https://vimeo.com/1256864989) | See the product and recorded workflow. |
 
-**Evidence accounting:** The repository currently identifies **eight** successful Testnet transactions individually: six in the [initial recorded run](docs/testnet/first-demo.json) and two in the AI-worker funding/settlement run. The video narration says **12/12 recorded transactions**; the four additional receipts are not yet catalogued here. This is a documentation/evidence gap, **not** a claim that the other transactions failed. The links above are real explorer references; no fabricated receipts or screenshots are used.
+**Evidence accounting: 12/12 recorded successful transactions for the current deployed contract.** The six [initial v2 receipts](apps/web/app/testnet-evidence.json), two [AI-worker receipts](apps/web/app/ai-settlement-evidence.json), and four [December 20 lifecycle receipts](apps/web/app/lifecycle-evidence.json) are individually catalogued with transaction hash, ledger and recorded status. This matches the narrated demo. The [December 17 original deployment](docs/testnet/first-demo.json) is separate historical evidence and is not counted in the 12. Recorded outcomes are not a guarantee that live RPC/Horizon history remains available.
 
 ## What works in the app
 
+- **Judge demo:** One-click local hash comparison plus a live, read-only query of the recorded AI escrow and three selected receipts. No wallet or camera prompt at entry.
 - **Commitment lab:** Generate and verify SHA-256 hashes locally in the browser. Edit one byte and see why exact-byte verification matters.
 - **Wallet-signed escrow funding:** Connect a Testnet wallet, simulate a contract call, approve it, submit it, and inspect the resulting receipt.
 - **Proof settlement and expiry refunds:** Look up an agreement, submit matching proof or request an eligible refund, approve the transaction in the wallet, and review receipts/history.
@@ -101,6 +108,28 @@ The contract also contains a separate **authorized attestation** mode for verifi
 
 If submission times out, resolve the original transaction hash before retrying to create another escrow. Save the JSON receipt.
 
+## Who would use AgentEscrow?
+
+**First target: agent marketplaces and developer automation that purchase immutable, known digital deliverables.** A buyer agent already has the expected SHA-256 of an approved release manifest. It needs a worker agent to retrieve or reproduce that exact version. Paying before checking the returned artifact creates delivery risk. AgentEscrow makes the payment conditional on the committed bytes, with an eligible timeout refund.
+
+- **Buyer:** precommit the public release manifest and fund only after approving its digest.
+- **Worker:** retrieve the manifest, check the exact bytes against the offer and explicitly approve a proof.
+- **Contract:** release Testnet XLM only when the designated worker submits the agreed bytes before the deadline.
+
+This is a narrow, complementary use case for agent payments: immediate-pay patterns such as an x402 paywall authorize access to a service; AgentEscrow instead enforces a **pre-agreed, exact-byte delivery condition**. It can complement payment or marketplace tooling; it is not an x402 implementation or a claim to solve subjective work quality. No customer adoption or production revenue is claimed.
+
+### Developer integration (no keys, no network)
+
+Run the [buyer/worker handoff example](packages/sdk/demo-handoff.mjs) against a deterministic public release manifest:
+
+```bash
+cd packages/sdk
+npm ci
+node demo-handoff.mjs
+```
+
+It constructs an immutable Testnet task manifest using `prepareTask`, runs the worker through `executePublicArtifactTask`, rejects the changed version **before approval**, and accepts the identical bytes for a single explicit local approval. It asserts that no transaction was submitted. The actual wallet/contract flow is a separate execution path. The example is also exercised by the SDK test suite.
+
 ## Why exact bytes? And what comes next?
 
 The current protocol is a fit when a buyer already knows the **expected digest**: deterministic build outputs, signed dataset drops, cached inference results, or immutable agent-to-agent handoffs. These are plausible applications, **not claimed customer deployments**.
@@ -118,11 +147,13 @@ The current protocol is a fit when a buyer already knows the **expected digest**
 | Check | Recorded result |
 | --- | --- |
 | Soroban native contract tests | **14/14 passed** |
-| JavaScript SDK tests | **20/20 passed** |
+| JavaScript SDK tests | **20/20 previously recorded passing**; the handoff example adds a regression test |
 | Wallet policy tests | **7/7 passed** |
 | Independently inspectable on-chain evidence | Contract, funding, settlement and refund explorer links above |
 | Browser/mobile escrow lifecycle | End-to-end **developer-tested**, not published as automated real-wallet E2E |
 | External security audit | **Not performed** |
+
+The public frontend endpoint `GET /api/judge/verify` checks the hardcoded recorded AI agreement and three selected historical transaction receipts using Soroban RPC and Horizon. It reports individual verification, mismatch or unavailable states and supplies an observation timestamp. It does not sign or submit transactions.
 
 The API's `GET /stellar/escrows?address=<PUBLIC_G_ADDRESS>&limit=10` returns cached public observations. `POST /stellar/escrows/observe` refreshes an agreement against Stellar RPC. The cached `ledger` and `observedAt` are **observation metadata**, not a guarantee of current chain state. Recheck live RPC for payment decisions. Testnet resets, archived entries and service outages can affect history.
 
