@@ -675,8 +675,7 @@
 }
 body {
   background:
-    radial-gradient(ellipse at 85% 0%, #e2eaf45e, transparent 42%),
-    var(--paper);
+    radial-gradient(ellipse at 85% 0%, #e2eaf45e, transparent 42%), var(--paper);
   font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
