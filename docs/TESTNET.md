@@ -1,4 +1,21 @@
-# First live Testnet proof
+# Stellar Testnet verification
+
+## Current deployed contract (v2)
+
+**Current contract:** [CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO](https://stellar.expert/explorer/testnet/contract/CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO)
+
+The current deployment has **12 recorded successful Testnet transactions**, catalogued in the [initial v2 evidence](../apps/web/app/testnet-evidence.json), [AI-worker funding and settlement evidence](../apps/web/app/ai-settlement-evidence.json), and [lifecycle evidence](../apps/web/app/lifecycle-evidence.json). These are recorded outcomes; availability of historical RPC/Horizon data can change.
+
+- [AI-worker funding receipt](https://stellar.expert/explorer/testnet/tx/d4aa04aaf70944aa7750d5cc373757dd96f04fbc59d8c5a81dd957a085c02e45)
+- [AI-worker proof settlement receipt](https://stellar.expert/explorer/testnet/tx/ee3f5a7ffd1039c1a31b1b466b264adf41452504d1df9b802f81f06fa90dd69c)
+- [Expiry refund receipt](https://stellar.expert/explorer/testnet/tx/1f200612b899cb6f6a0a558598827b8ba3308fa8afa375251f69af00e1436324)
+- [One-click read-only judge verification](https://web-two-drab-24.vercel.app/demo)
+
+Desktop and mobile wallet signing, escrow funding, proof settlement, and refund workflows have been tested end-to-end by the developer on Stellar Testnet. This is functional validation, not an independent security audit.
+
+## Historical first Testnet deployment (December 17, 2026)
+
+The section below preserves the initial deployment's evidence for reproducibility. Its contract ID is **historical, not the current v2 deployment**.
 
 On December 17, 2026 the Testnet demo ran using disposable faucet-funded
 accounts. Six transactions were independently confirmed by Stellar RPC.
