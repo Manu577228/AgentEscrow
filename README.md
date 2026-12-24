@@ -39,7 +39,7 @@
 - **Commitment lab:** Generate and verify SHA-256 hashes locally in the browser. Edit one byte and see why exact-byte verification matters.
 - **Wallet-signed escrow funding:** Connect a Testnet wallet, simulate a contract call, approve it, submit it, and inspect the resulting receipt.
 - **Proof settlement and expiry refunds:** Look up an agreement, submit matching proof or request an eligible refund, approve the transaction in the wallet, and review receipts/history.
-- **Desktop and mobile signing:** Freighter/Varial desktop paths and Varial Mobile via WalletConnect, including QR and same-device handoff. These flows are **developer-tested on real devices**, not independently audited.
+- **Desktop and mobile signing:** Freighter/Varial desktop paths and Varial Mobile via WalletConnect, including QR and same-device handoff. These flows have been **tested end-to-end by the developer on real devices using Stellar Testnet**. This is functional testing, not an independent security audit.
 - **Live state and history:** Stellar RPC contract reads and a public, cached observation index.
 - **Ghost Hand / AgentGate:** An opt-in, camera-based hand-tracking interaction in the product. It is a UI differentiator, **not** a blockchain authorization mechanism.
 
@@ -140,7 +140,7 @@ The current protocol is a fit when a buyer already knows the **expected digest**
 | Unsalted public hash commitment | Predictable/low-entropy artifacts can be guessed; public proof reveals bytes. Salted commit-reveal is **not implemented**. |
 | On-chain 4,096-byte proof ceiling | Larger files could use content-addressed manifests or Merkle proofs, but arbitrary large-file verification is **not implemented**. |
 | Artifact prepared before funding in recorded AI run | Future job-bound execution can anchor funding and a worker-signed output manifest. |
-| Testnet and developer-tested wallet flows | External audit, adversarial tests, and Mainnet hardening remain future work. |
+| Completed developer-run Testnet wallet flows | Independent security audit, additional adversarial testing, and Mainnet hardening remain future work. |
 
 ## Verification and evidence
 
@@ -150,7 +150,7 @@ The current protocol is a fit when a buyer already knows the **expected digest**
 | JavaScript SDK tests | **20/20 previously recorded passing**; the handoff example adds a regression test |
 | Wallet policy tests | **7/7 passed** |
 | Independently inspectable on-chain evidence | Contract, funding, settlement and refund explorer links above |
-| Browser/mobile escrow lifecycle | End-to-end **developer-tested**, not published as automated real-wallet E2E |
+| Browser/mobile escrow lifecycle | **Completed developer-run end-to-end testing on Stellar Testnet**, including wallet approvals; not published as automated real-wallet E2E |
 | External security audit | **Not performed** |
 
 The public frontend endpoint `GET /api/judge/verify` checks the hardcoded recorded AI agreement and three selected historical transaction receipts using Soroban RPC and Horizon. It reports individual verification, mismatch or unavailable states and supplies an observation timestamp. It does not sign or submit transactions.
