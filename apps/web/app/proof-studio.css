@@ -1132,7 +1132,7 @@
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 21px 0 0;
-    grid-template-columns: 65px 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px 15px;
     align-items: center;
   }
@@ -1154,7 +1154,7 @@
     max-width: none;
   }
   .proof-intro .text-link {
-    grid-column: 2;
+    grid-column: 1;
   }
   .proof-track {
     grid-template-columns: 1fr 1fr;
@@ -1219,7 +1219,6 @@
     font-size: 25px;
   }
   .proof-intro {
-    grid-template-columns: 48px 1fr;
     gap: 10px 11px;
   }
   .proof-seal {
