@@ -667,7 +667,6 @@
   padding: 0;
 }
 
-
 /* Cinematic motion v2: decorative only; no transaction state is animated. */
 @media (prefers-reduced-motion: no-preference) {
   .cinematic-playing .hero-art {
@@ -689,7 +688,10 @@
   .wallpaper-primary,
   .wallpaper-secondary,
   .main-nav a {
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, color 0.25s;
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s,
+      color 0.25s;
   }
   .command-tile:focus-visible > svg,
   .command-tile:hover > svg {
@@ -761,7 +763,9 @@
     transform: translateY(0);
   }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
   .wallpaper-primary:hover,
   .wallpaper-secondary:hover {
     transform: translateY(-3px) scale(1.025);
@@ -769,5 +773,66 @@
   .wallpaper-primary:active,
   .wallpaper-secondary:active {
     transform: scale(0.98);
+  }
+}
+
+/* Editorial motion: native scroll, no interception of wallet interactions. */
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-hero .hero-art {
+    animation: editorial-art-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cinematic-playing .hero-art {
+    animation:
+      editorial-art-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both,
+      cinematic-art-drift 11s ease-out both;
+  }
+  .cinematic-hero .wallpaper-body h1 i {
+    display: inline-block;
+    animation: editorial-word-in 1.1s 0.15s both;
+  }
+  .cinematic-hero .wallpaper-actions {
+    animation: cinematic-phase-in 0.9s 0.2s both;
+  }
+  .cinematic-hero .hero-phase {
+    animation: cinematic-phase-in 0.8s both;
+  }
+  @supports (animation-timeline: view()) {
+    .protocol-showcase,
+    .statement-section,
+    .command-deck {
+      animation: editorial-section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes editorial-art-in {
+  from {
+    opacity: 0.25;
+    clip-path: polygon(0 0, 72% 0, 55% 100%, 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes editorial-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+@keyframes editorial-section-in {
+  from {
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    transform: translateY(0) scale(1);
   }
 }
