@@ -666,3 +666,56 @@
   border-block: 0;
   padding: 0;
 }
+
+/* Readability and navigation polish; preserve the cinematic layout. */
+.dashboard-shell .main-nav a {
+  min-height: 44px;
+}
+.dashboard-shell .hero-trustline a {
+  min-height: 44px;
+}
+.dashboard-shell .hero-trustline a[href="/demo"] {
+  color: var(--copper-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dashboard-shell .command-tile small {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.dashboard-shell .command-tile:focus-visible {
+  outline-offset: -4px;
+}
+.dashboard-shell .protocol-scene-buttons button,
+.dashboard-shell .wallpaper-navigation button,
+.dashboard-shell .proof-next {
+  min-height: 44px;
+}
+.dashboard-shell .wallpaper-navigation button {
+  min-width: 44px;
+}
+.dashboard-shell .hero-phase p,
+.dashboard-shell .proof-workspace-caption {
+  font-size: 14px;
+  line-height: 1.65;
+}
+@media (max-width: 1080px) {
+  html {
+    scroll-padding-top: 150px;
+  }
+}
+@media (max-width: 720px) {
+  .dashboard-shell .cinematic-hero .wallpaper-description {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .dashboard-shell .command-tile {
+    padding: 16px;
+    gap: 12px;
+  }
+  .dashboard-shell .hero-trustline {
+    font-size: 12px;
+    gap: 8px 12px;
+  }
+}
