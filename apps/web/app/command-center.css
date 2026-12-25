@@ -666,3 +666,108 @@
   border-block: 0;
   padding: 0;
 }
+
+
+/* Cinematic motion v2: decorative only; no transaction state is animated. */
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-playing .hero-art {
+    animation:
+      cinematic-art-reveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
+      cinematic-art-drift 11s ease-out both;
+  }
+  .cinematic-playing .hero-phase {
+    animation: cinematic-phase-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cinematic-hero .wallpaper-body h1 {
+    animation: cinematic-title-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cinematic-hero .wallpaper-description {
+    animation: cinematic-phase-in 0.85s 0.1s both;
+  }
+  .command-tile > svg,
+  .command-icon,
+  .wallpaper-primary,
+  .wallpaper-secondary,
+  .main-nav a {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, color 0.25s;
+  }
+  .command-tile:focus-visible > svg,
+  .command-tile:hover > svg {
+    transform: translateX(4px);
+  }
+  .command-tile:hover .command-icon {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+  .matrix-grid rect {
+    transition: fill 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @supports (animation-timeline: view()) {
+    .protocol-showcase h2,
+    .statement-lead h2,
+    .network-section .section-intro h2,
+    .ai-top h2,
+    .proof-headline h2 {
+      animation: cinematic-scroll-title linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes cinematic-art-reveal {
+  from {
+    opacity: 0.35;
+    clip-path: inset(0 0 0 12%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes cinematic-art-drift {
+  from {
+    transform: scale(1.09) translateX(1%);
+  }
+  to {
+    transform: scale(1.025) translateX(0);
+  }
+}
+@keyframes cinematic-title-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(18px);
+    clip-path: inset(12% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+@keyframes cinematic-phase-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes cinematic-scroll-title {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wallpaper-primary:hover,
+  .wallpaper-secondary:hover {
+    transform: translateY(-3px) scale(1.025);
+  }
+  .wallpaper-primary:active,
+  .wallpaper-secondary:active {
+    transform: scale(0.98);
+  }
+}
