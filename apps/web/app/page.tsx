@@ -6,6 +6,7 @@ import AgentGate from "./AgentGate";
 import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
 import CinematicMotion, { CinematicArtwork } from "./CinematicMotion";
+import ImmersiveStory from "./ImmersiveStory";
 import lifecycleEvidence from "./lifecycle-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -250,7 +251,7 @@ export default function Home() {
     );
   });
   return (
-    <main className="dashboard-shell">
+    <main className="dashboard-shell immersive-shell">
       <CinematicMotion scene={scene} />
       {gateOpen && (
         <AgentGate onGuest={enterGuest} onVerified={enterVerified} />
@@ -318,9 +319,15 @@ export default function Home() {
       </header>
       <section
         id="overview"
-        className={`wallpaper-hero cinematic-hero wallpaper-${scene} ${playing && pageVisible ? "cinematic-playing" : ""}`}
+        className={`wallpaper-hero cinematic-hero immersive-hero wallpaper-${scene} ${playing && pageVisible ? "cinematic-playing" : ""}`}
         aria-label="AgentEscrow story"
       >
+        <div className="hero-art-frame" aria-hidden="true">
+          <CinematicArtwork scene={scene} />
+          <div className="hero-sweep" />
+          <span className="hero-art-corner hero-art-corner-top" />
+          <span className="hero-art-corner hero-art-corner-bottom" />
+        </div>
         <div className="wallpaper-backdrop" aria-hidden="true" />
         <div className="wallpaper-topline">
           <span>
@@ -339,27 +346,29 @@ export default function Home() {
             <h1>
               <span className="cinema-title-mask">
                 <span className="cinema-title-word">Work.</span>
-              </span>{" "}
-              <span className="cinema-title-mask">
-                <span className="cinema-title-word">Proven.</span>
               </span>
               <br />
+              <span className="cinema-title-mask">
+                <span className="cinema-title-word">Proven.</span>
+              </span>{" "}
               <span className="cinema-title-mask">
                 <i className="cinema-title-word">Paid.</i>
               </span>
             </h1>
-            <p className="wallpaper-description">
-              Pay agents for agreed digital artifacts, not promises. Lock
-              Testnet XLM, release payment on exact-byte proof, or recover funds
-              at expiry. Soroban enforces the terms.
-            </p>
-            <div className="wallpaper-actions">
-              <a href="#proof-lab" className="wallpaper-primary">
-                Launch proof studio <SiteIcon name="arrow" size={20} />
-              </a>
-              <a href="#escrow-lifecycle" className="wallpaper-secondary">
-                Manage existing escrow <SiteIcon name="release" size={18} />
-              </a>
+            <div className="immersive-hero-info">
+              <p className="wallpaper-description">
+                Pay agents for agreed digital artifacts, not promises. Lock
+                Testnet XLM, release payment on exact-byte proof, or recover
+                funds at expiry. Soroban enforces the terms.
+              </p>
+              <div className="wallpaper-actions">
+                <a href="#proof-lab" className="wallpaper-primary">
+                  Launch proof studio <SiteIcon name="arrow" size={20} />
+                </a>
+                <a href="#escrow-lifecycle" className="wallpaper-secondary">
+                  Manage existing escrow <SiteIcon name="release" size={18} />
+                </a>
+              </div>
             </div>
             <div className="hero-trustline">
               <span>
@@ -379,12 +388,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="hero-art-frame" aria-hidden="true">
-            <CinematicArtwork scene={scene} />
-            <div className="hero-sweep" />
-            <span className="hero-art-corner hero-art-corner-top" />
-            <span className="hero-art-corner hero-art-corner-bottom" />
-          </div>
           <div className="hero-phase" data-scene={scene}>
             <span className="phase-index">
               {String(scene + 1).padStart(2, "0")} /{" "}
@@ -396,6 +399,9 @@ export default function Home() {
             <p>{selected.description}</p>
           </div>
         </div>
+        <a className="hero-story-link" href="#protocol-story">
+          Explore the protocol <SiteIcon name="up" size={21} />
+        </a>
         <div className="wallpaper-footer">
           <fieldset
             className="wallpaper-selector"
@@ -458,6 +464,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ImmersiveStory />
 
       <nav className="command-deck" aria-label="Escrow shortcuts">
         <a href="#proof-lab" className="command-tile">

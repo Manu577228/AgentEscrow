@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useRef, useState } from "react";
 
-const artwork = [
+export const sceneArtwork = [
   ["/agentgate/agent-core.webp", "/agentgate/agent-core-mobile.webp"],
   ["/wallpapers/02-commitment.jpg", "/wallpapers/02-commitment-mobile.jpg"],
   ["/wallpapers/03-escrow.jpg", "/wallpapers/03-escrow-mobile.jpg"],
@@ -13,10 +13,16 @@ const artwork = [
 ];
 
 // Retain previously visited scenes, but never fetch all of the artwork up front.
-export function CinematicArtwork({ scene }: { scene: number }) {
+export function CinematicArtwork({
+  scene,
+  priority = true,
+}: {
+  scene: number;
+  priority?: boolean;
+}) {
   const stack = useRef<HTMLDivElement>(null);
-  const visible = useRef(0);
-  const [visited, setVisited] = useState([0]);
+  const visible = useRef(scene);
+  const [visited, setVisited] = useState([scene]);
   useLayoutEffect(() => {
     if (!visited.includes(scene)) setVisited((old) => [...old, scene]);
   }, [scene, visited]);
@@ -110,15 +116,21 @@ export function CinematicArtwork({ scene }: { scene: number }) {
   return (
     <div className="cinema-parallax">
       <div ref={stack} className="cinema-stack">
-        {artwork.map(([desktop, mobile], index) =>
+        {sceneArtwork.map(([desktop, mobile], index) =>
           visited.includes(index) || scene === index ? (
-            <picture className="cinema-layer" data-scene={index} key={desktop}>
+            <picture
+              className="cinema-layer"
+              data-scene={index}
+              data-initial={index === visible.current ? "true" : undefined}
+              key={desktop}
+            >
               <source media="(max-width: 720px)" srcSet={mobile} />
               <img
                 src={desktop}
                 alt=""
                 decoding="async"
-                fetchPriority={index === 0 ? "high" : "auto"}
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority && index === 0 ? "high" : "auto"}
               />
             </picture>
           ) : null,
@@ -141,8 +153,8 @@ export default function CinematicMotion({ scene }: { scene: number }) {
       intro
         .fromTo(
           ".cinema-title-word",
-          { yPercent: 100, opacity: 0.15 },
-          { yPercent: 0, opacity: 1, stagger: 0.12, duration: 0.95 },
+          { yPercent: 105, opacity: 0.15 },
+          { yPercent: 0, opacity: 1, stagger: 0.15, duration: 1.1 },
         )
         .fromTo(
           ".wallpaper-kicker, .wallpaper-description, .hero-trustline",
@@ -192,7 +204,8 @@ export default function CinematicMotion({ scene }: { scene: number }) {
           art,
           { yPercent: 0 },
           {
-            yPercent: 9,
+            yPercent: 15,
+            scale: 1.1,
             ease: "none",
             scrollTrigger: {
               trigger: hero,
@@ -221,8 +234,8 @@ export default function CinematicMotion({ scene }: { scene: number }) {
           });
           const move = (event: PointerEvent) => {
             const bounds = hero.getBoundingClientRect();
-            moveX((event.clientX - bounds.left - bounds.width / 2) * 0.025);
-            moveY((event.clientY - bounds.top - bounds.height / 2) * 0.035);
+            moveX((event.clientX - bounds.left - bounds.width / 2) * 0.04);
+            moveY((event.clientY - bounds.top - bounds.height / 2) * 0.05);
           };
           const reset = () => {
             moveX(0);

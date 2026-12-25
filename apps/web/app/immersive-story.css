@@ -1,0 +1,500 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: Intentional landing-only overrides of the existing responsive shell. */
+/* The cinematic public story and financial workspace are visually distinct. */
+.immersive-shell {
+  --landing-gutter: clamp(16px, 3vw, 42px);
+  padding-top: 0;
+}
+.immersive-shell > .topbar,
+.immersive-shell > .immersive-hero,
+.immersive-shell > .immersive-story {
+  margin-inline: calc(-1 * var(--landing-gutter));
+  border-radius: 0;
+}
+.immersive-shell > .topbar {
+  top: 0;
+  padding-inline: clamp(18px, 4vw, 64px);
+  background: #0b0b0cf5;
+  border: 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.immersive-shell .immersive-hero {
+  margin-top: 0;
+  min-height: calc(100svh - 65px);
+  box-shadow: none;
+  background: #10100f;
+}
+.immersive-hero .hero-art-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.immersive-hero .hero-art-frame::after {
+  background:
+    linear-gradient(90deg, #090909ec, #090909a8 32%, #09090920 73%),
+    linear-gradient(0deg, #090909f5, #09090935 34%, transparent 70%);
+}
+.immersive-hero .cinema-parallax {
+  inset: -5%;
+}
+.immersive-hero .hero-art-corner {
+  display: none;
+}
+.immersive-hero .wallpaper-topline {
+  padding: 24px clamp(22px, 5vw, 76px);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 10px;
+}
+.immersive-hero .hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  gap: 20px;
+  align-content: center;
+  isolation: auto;
+  padding: 38px clamp(22px, 5vw, 76px) 24px;
+}
+.immersive-hero .wallpaper-body {
+  width: 100%;
+  max-width: none;
+}
+.immersive-hero .wallpaper-kicker {
+  margin-bottom: clamp(22px, 3.5vh, 40px);
+  color: #ffd3aa;
+  font-size: 11px;
+}
+.immersive-hero .wallpaper-body h1 {
+  font-size: clamp(92px, 11.2vw, 176px);
+  line-height: 0.83;
+  letter-spacing: -0.09em;
+  text-shadow: 0 4px 36px #0005;
+}
+.immersive-hero .cinema-title-mask {
+  padding: 0.09em 0.08em 0.16em 0;
+  margin: -0.09em -0.08em -0.16em 0;
+}
+.immersive-hero .immersive-hero-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  margin-top: 32px;
+  max-width: 960px;
+}
+.immersive-hero .wallpaper-description {
+  max-width: 400px;
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: #f3e9dc;
+  text-shadow: 0 2px 16px #000;
+}
+.immersive-hero .wallpaper-actions {
+  margin: 0;
+  gap: 10px;
+}
+.immersive-hero .wallpaper-primary,
+.immersive-hero .wallpaper-secondary {
+  border-radius: 100px;
+  min-height: 54px;
+  padding-inline: 22px;
+}
+.immersive-hero .hero-trustline {
+  margin-top: 25px;
+  color: #e2d3c2;
+}
+.immersive-hero .hero-phase {
+  position: absolute;
+  grid-column: auto;
+  grid-row: auto;
+  right: clamp(22px, 5vw, 76px);
+  bottom: 22px;
+  width: 280px;
+  padding: 0 0 0 20px;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid #ffba8587;
+  background: none;
+  border-radius: 0;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.immersive-hero .hero-phase p {
+  font-size: 12px;
+  color: #ebddce;
+}
+.hero-story-link {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin: 16px clamp(22px, 5vw, 76px) 20px;
+  font: 700 12px var(--body);
+  letter-spacing: 0.02em;
+  color: #ffd3aa;
+}
+.hero-story-link svg {
+  transform: rotate(180deg);
+}
+.immersive-hero .wallpaper-footer {
+  position: relative;
+  z-index: 2;
+  border-top-color: #ffffff36;
+  background: #0b0b0c9c;
+  padding-inline: clamp(22px, 5vw, 76px);
+}
+.immersive-hero .wallpaper-choice {
+  min-height: 68px;
+}
+.immersive-hero .wallpaper-selector {
+  width: min(100%, 900px);
+}
+.cinema-layer[data-initial="true"] {
+  opacity: 1;
+}
+.immersive-story {
+  background: #121110;
+  color: #fff6ec;
+}
+.story-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: end;
+  gap: 48px;
+  padding: clamp(65px, 10vw, 140px) clamp(22px, 5vw, 76px)
+    clamp(50px, 7vw, 100px);
+  border-bottom: 1px solid #ffffff24;
+}
+.story-eyebrow,
+.story-chapter-label,
+.story-stage-index {
+  font: 700 11px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffba85;
+}
+.story-introduction h2 {
+  margin-top: 23px;
+  font: 700 clamp(55px, 7.8vw, 118px) / 0.88 var(--display);
+  letter-spacing: -0.08em;
+}
+.story-introduction h2 i,
+.story-chapter-heading i {
+  font-style: normal;
+  color: #ffba85;
+}
+.story-intro-aside {
+  max-width: 340px;
+  padding-bottom: 8px;
+}
+.story-intro-aside p,
+.story-chapter-description {
+  color: #eaded1;
+  line-height: 1.7;
+  font-size: clamp(15px, 1.5vw, 19px);
+}
+.story-intro-aside a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffba85;
+  border-bottom: 1px solid #ffba8570;
+  padding-bottom: 7px;
+  margin-top: 22px;
+  font-weight: 700;
+}
+.story-journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+}
+.story-stage,
+.story-chapters {
+  grid-area: 1 / 1;
+}
+.story-stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.story-depth,
+.story-stage-shade {
+  position: absolute;
+  inset: 0;
+}
+.story-stage-shade {
+  background:
+    linear-gradient(
+      90deg,
+      #080808f2 0%,
+      #080808cd 30%,
+      #0808083d 67%,
+      #08080812
+    ),
+    linear-gradient(0deg, #080808cf, transparent 33%);
+}
+.story-stage-index {
+  position: absolute;
+  right: clamp(22px, 5vw, 76px);
+  bottom: 36px;
+  width: 180px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  color: #ffe4ce;
+}
+.story-progress {
+  grid-column: 1 / -1;
+  height: 2px;
+  background: #ffffff40;
+}
+.story-progress-fill {
+  background: #ffba85;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.story-chapters {
+  position: relative;
+  z-index: 1;
+}
+.story-chapter {
+  min-height: 88svh;
+  display: flex;
+  align-items: center;
+  padding: 75px clamp(22px, 5vw, 76px);
+}
+.story-chapter:first-child,
+.story-chapter:last-child {
+  min-height: 100svh;
+}
+.story-chapter-copy {
+  max-width: min(670px, 55%);
+}
+.story-chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 30px;
+}
+.story-chapter-label span {
+  color: #ffba85;
+  border: 1px solid #ffba8570;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0;
+}
+.story-chapter-heading {
+  font: 700 clamp(55px, 6.4vw, 98px) / 0.91 var(--display);
+  letter-spacing: -0.075em;
+  text-shadow: 0 2px 22px #0007;
+}
+.story-chapter-description {
+  max-width: 460px;
+  margin-top: 30px;
+}
+.story-chapter-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 27px;
+  color: #ffba85;
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.story-static-image {
+  display: none;
+}
+.story-handoff {
+  padding: clamp(48px, 8vw, 110px) clamp(22px, 5vw, 76px);
+  border-top: 1px solid #ffffff24;
+  background: #ffba85;
+  color: #170f09;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+.story-handoff p {
+  font: 700 clamp(35px, 5vw, 72px) / 0.95 var(--display);
+  letter-spacing: -0.065em;
+}
+.story-handoff a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  border: 1px solid #170f0970;
+  border-radius: 100px;
+  font-weight: 700;
+}
+.story-handoff a:hover {
+  background: #170f09;
+  color: #ffba85;
+}
+@media (max-width: 1250px) {
+  .immersive-hero .hero-phase {
+    position: relative;
+    grid-column: 1;
+    right: auto;
+    bottom: auto;
+    justify-self: start;
+    width: min(100%, 500px);
+  }
+  .immersive-hero .hero-content {
+    padding-block: 36px 16px;
+  }
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .story-journey {
+    display: block;
+  }
+  .story-stage,
+  .story-progress {
+    display: none;
+  }
+  .story-chapter,
+  .story-chapter:first-child,
+  .story-chapter:last-child {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 34px clamp(22px, 5vw, 76px) 48px;
+    border-bottom: 1px solid #ffffff24;
+  }
+  .story-static-image {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 2.1;
+    max-height: 440px;
+  }
+  .story-static-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .story-chapter-copy {
+    max-width: 720px;
+  }
+  .story-chapter-label {
+    margin-bottom: 15px;
+  }
+  .story-chapter-description {
+    margin-top: 19px;
+  }
+  .story-chapter-detail {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .immersive-shell {
+    --landing-gutter: 12px;
+  }
+  .immersive-shell > .topbar {
+    padding-inline: 12px;
+  }
+  .immersive-shell .immersive-hero {
+    min-height: 0;
+  }
+  .immersive-hero .hero-art-frame {
+    height: min(76svh, 580px);
+  }
+  .immersive-hero .hero-art-frame::after {
+    background:
+      linear-gradient(
+        180deg,
+        #09090925,
+        #0909094d 25%,
+        #090909b8 49%,
+        #10100f 100%
+      ),
+      linear-gradient(90deg, #09090990, transparent 85%);
+  }
+  .immersive-hero .cinema-layer img {
+    object-position: 72% center;
+  }
+  .immersive-hero .hero-content {
+    display: grid;
+    gap: 24px;
+    padding: 64px 20px 18px;
+  }
+  .immersive-hero .wallpaper-topline {
+    padding: 18px 20px 6px;
+  }
+  .immersive-hero .wallpaper-kicker {
+    font-size: 9px;
+    margin-bottom: 22px;
+  }
+  .immersive-hero .wallpaper-body h1 {
+    font-size: clamp(70px, 17vw, 108px);
+    line-height: 0.87;
+    letter-spacing: -0.085em;
+  }
+  .immersive-hero .immersive-hero-info {
+    display: grid;
+    gap: 19px;
+    margin-top: 28px;
+  }
+  .immersive-hero .wallpaper-description {
+    font-size: 15px;
+  }
+  .immersive-hero .wallpaper-primary,
+  .immersive-hero .wallpaper-secondary {
+    min-height: 46px;
+    padding-inline: 16px;
+  }
+  .immersive-hero .wallpaper-actions {
+    gap: 8px;
+  }
+  .immersive-hero .hero-phase {
+    width: 100%;
+    padding-left: 14px;
+  }
+  .immersive-hero .hero-trustline {
+    margin-top: 21px;
+  }
+  .immersive-hero .wallpaper-footer {
+    padding-inline: 12px;
+  }
+  .immersive-hero .wallpaper-choice {
+    min-height: 55px;
+  }
+  .story-introduction {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 64px 20px 40px;
+  }
+  .story-introduction h2 {
+    font-size: clamp(48px, 12vw, 80px);
+  }
+  .story-chapter-heading {
+    font-size: clamp(39px, 10.5vw, 66px);
+  }
+  .story-chapter {
+    padding-inline: 20px;
+  }
+  .story-handoff {
+    gap: 20px;
+    padding: 40px 20px;
+  }
+}
