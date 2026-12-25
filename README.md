@@ -35,6 +35,7 @@
 
 ## What works in the app
 
+- **Immersive protocol story:** Full-bleed hero and four scroll-linked chapters showing commitment, funding, proof and settlement. The proof studio remains directly accessible from the header and hero; mobile and reduced-motion visitors get readable, unpinned chapters. Artwork is illustrative, not a report of on-chain state.
 - **Judge demo:** One-click local hash comparison plus a live, read-only query of the recorded AI escrow and three selected receipts. No wallet or camera prompt at entry.
 - **Commitment lab:** Generate and verify SHA-256 hashes locally in the browser. Edit one byte and see why exact-byte verification matters.
 - **Wallet-signed escrow funding:** Connect a Testnet wallet, simulate a contract call, approve it, submit it, and inspect the resulting receipt.
