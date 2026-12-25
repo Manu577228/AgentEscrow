@@ -4,6 +4,7 @@ import "./proof-studio.css";
 import "./agent-motion.css";
 import "./agentgate.css";
 import "./command-center.css";
+import "./cinematic-motion.css";
 export const metadata: Metadata = {
   title: "AgentEscrow · Proof-to-Pay on Stellar",
   description:

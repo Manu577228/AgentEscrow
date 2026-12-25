@@ -1,0 +1,65 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: Motion overrides the existing responsive landing styles. */
+.cinema-parallax,
+.cinema-stack,
+.cinema-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cinema-parallax {
+  inset: -3%;
+}
+.cinema-stack {
+  isolation: isolate;
+}
+.cinema-layer {
+  overflow: hidden;
+  opacity: 0;
+}
+.cinema-layer[data-scene="0"] {
+  opacity: 1;
+}
+.cinema-layer img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 60% center;
+}
+.cinema-layer[data-scene="0"] img {
+  object-position: 63% center;
+}
+.hero-art-frame::after {
+  z-index: 3;
+}
+.hero-art-corner,
+.hero-sweep {
+  z-index: 4;
+}
+.hero-phase {
+  animation: none;
+}
+.hero-phase strong span {
+  color: var(--accent);
+}
+.cinema-title-mask {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.08em 0.09em 0.13em 0;
+  margin: -0.08em -0.09em -0.13em 0;
+  vertical-align: bottom;
+}
+.cinema-title-word {
+  display: inline-block;
+}
+.wallpaper-navigation button:disabled,
+.protocol-scene-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 720px) {
+  .cinema-layer img,
+  .cinema-layer[data-scene="0"] img {
+    object-position: center;
+  }
+}

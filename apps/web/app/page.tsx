@@ -5,6 +5,7 @@ import AgentCircuit from "./AgentCircuit";
 import AgentGate from "./AgentGate";
 import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
+import CinematicMotion, { CinematicArtwork } from "./CinematicMotion";
 import lifecycleEvidence from "./lifecycle-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -250,6 +251,7 @@ export default function Home() {
   });
   return (
     <main className="dashboard-shell">
+      <CinematicMotion scene={scene} />
       {gateOpen && (
         <AgentGate onGuest={enterGuest} onVerified={enterVerified} />
       )}
@@ -335,9 +337,16 @@ export default function Home() {
               The payment layer for autonomous work
             </p>
             <h1>
-              Work. Proven.
+              <span className="cinema-title-mask">
+                <span className="cinema-title-word">Work.</span>
+              </span>{" "}
+              <span className="cinema-title-mask">
+                <span className="cinema-title-word">Proven.</span>
+              </span>
               <br />
-              <i>Paid.</i>
+              <span className="cinema-title-mask">
+                <i className="cinema-title-word">Paid.</i>
+              </span>
             </h1>
             <p className="wallpaper-description">
               Pay agents for agreed digital artifacts, not promises. Lock
@@ -371,17 +380,19 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art-frame" aria-hidden="true">
-            <div key={scene} className="hero-art" />
+            <CinematicArtwork scene={scene} />
             <div className="hero-sweep" />
             <span className="hero-art-corner hero-art-corner-top" />
             <span className="hero-art-corner hero-art-corner-bottom" />
           </div>
-          <div className="hero-phase" key={scene}>
+          <div className="hero-phase" data-scene={scene}>
             <span className="phase-index">
               {String(scene + 1).padStart(2, "0")} /{" "}
-              {String(scenes.length).padStart(2, "0")} · Protocol illustration
+              {String(scenes.length).padStart(2, "0")} · {selected.kicker}
             </span>
-            <strong>{selected.kicker}</strong>
+            <strong>
+              {selected.first} <span>{selected.accent}</span>
+            </strong>
             <p>{selected.description}</p>
           </div>
         </div>
@@ -416,12 +427,10 @@ export default function Home() {
                   : "Resume automatic wallpaper changes"
               }
               aria-pressed={playing}
+              disabled={!motionAllowed}
               onClick={() => {
                 if (playing) setAutoplay(false);
-                else {
-                  setMotionAllowed(true);
-                  setAutoplay(true);
-                }
+                else setAutoplay(true);
               }}
             >
               <SiteIcon name={playing ? "pause" : "play"} size={18} />
@@ -524,8 +533,8 @@ export default function Home() {
               aria-label={
                 playing ? "Pause protocol animation" : "Play protocol animation"
               }
+              disabled={!motionAllowed}
               onClick={() => {
-                setMotionAllowed(true);
                 setAutoplay(!playing);
               }}
             >
