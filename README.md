@@ -8,7 +8,7 @@
 
 <div align="center">
 <a href="https://vimeo.com/1256864989">
-<img src="docs/assets/demo-video-halftone.gif" alt="Watch the AgentEscrow narrated product demo" width="440">
+<img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/demo-video.svg" alt="Watch the AgentEscrow narrated product demo" width="850">
 </a>
 </div>
 
@@ -52,7 +52,7 @@
 5. **Pay or recover:** A match pays the worker; an eligible expired escrow can be refunded to the buyer via a separate transaction.
 
 <div align="center">
-<img src="docs/assets/dora/flow-halftone.gif" alt="Escrow lifecycle architecture: commit, fund, prove, settle or refund" width="440">
+<img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/flow.svg" alt="Escrow lifecycle architecture: commit, fund, prove, settle or refund" width="100%">
 </div>
 
 ## The demo is real; the trust claim is deliberately narrow
@@ -69,7 +69,7 @@ This proves payment against agreed bytes. It does **not** prove the model genera
 ### One-byte chaos, zero drama for the verifier
 
 <div align="center">
-<img src="docs/assets/dora/avalanche-halftone.gif" alt="Conceptual animated SHA-256 avalanche illustration, using abstract hash patterns" width="440">
+<img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/avalanche.gif" alt="Animated SHA-256 avalanche demonstration" width="720">
 
 *The hash after a one-byte change: “I don't know her.”* 😄
 </div>
@@ -79,7 +79,7 @@ Try it yourself in the [Proof-to-Pay lab](https://web-two-drab-24.vercel.app/#pr
 ## Architecture
 
 <div align="center">
-<img src="docs/assets/dora/architecture-halftone.gif" alt="AgentEscrow system architecture" width="440">
+<img src="https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/dora/architecture.svg" alt="AgentEscrow system architecture" width="100%">
 </div>
 
 | Layer | Implementation |
