@@ -9,48 +9,48 @@ text{font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,'Liberation Mono',mon
 .lns{stroke:#BAA98D;fill:none}
 .s{stroke:#29241E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .knock{stroke:#F5EBD7;stroke-width:12;paint-order:stroke;stroke-linejoin:round}
-</style><defs></defs><rect width="1000" height="360" rx="18" class="bgf"/><rect x=".75" y=".75" width="998.5" height="358.5" rx="17.5" class="lns" stroke-width="1.5"/><line x1="180" y1="120" x2="235" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M228 115L235 120L228 125" class="s"/><line x1="375" y1="120" x2="430" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M423 115L430 120L423 125" class="s"/><line x1="570" y1="120" x2="625" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M618 115L625 120L618 125" class="s"/><line x1="765" y1="120" x2="820" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M813 115L820 120L813 125" class="s"/>
+</style><defs></defs><rect width="1000" height="360" rx="18" class="bgf"/><rect x=".75" y=".75" width="998.5" height="358.5" rx="17.5" class="lns" stroke-width="1.5"/><line x1="191" y1="120" x2="224" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M217 115L224 120L217 125" class="s"/><line x1="386" y1="120" x2="419" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M412 115L419 120L412 125" class="s"/><line x1="581" y1="120" x2="614" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M607 115L614 120L607 125" class="s"/><line x1="776" y1="120" x2="809" y2="120" class="fgs" stroke-width="1.6" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line><path d="M802 115L809 120L802 125" class="s"/>
 <g>
-  <rect x="44" y="64" width="132" height="112" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
+  <rect x="34" y="64" width="152" height="154" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
   <text x="58" y="84" font-size="10" class="mut" letter-spacing="2">01</text>
   <g class="s" transform="translate(89 90) scale(1.75)"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></g>
   <text x="110" y="160" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">COMMIT</text>
-  <text x="110" y="204" font-size="11" text-anchor="middle" class="mut">agree SHA-256 hash</text>
+  <text x="110" y="198" font-size="11" text-anchor="middle" class="mut">agree SHA-256 hash</text>
 </g>
 <g>
-  <rect x="239" y="64" width="132" height="112" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
+  <rect x="229" y="64" width="152" height="154" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
   <text x="253" y="84" font-size="10" class="mut" letter-spacing="2">02</text>
   <g class="s" transform="translate(284 90) scale(1.75)"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/></g>
   <text x="305" y="160" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">FUND</text>
-  <text x="305" y="204" font-size="11" text-anchor="middle" class="mut">lock Testnet XLM</text>
+  <text x="305" y="198" font-size="11" text-anchor="middle" class="mut">lock Testnet XLM</text>
 </g>
 <g>
-  <rect x="434" y="64" width="132" height="112" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
+  <rect x="424" y="64" width="152" height="154" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
   <text x="448" y="84" font-size="10" class="mut" letter-spacing="2">03</text>
   <g class="s" transform="translate(479 90) scale(1.75)"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></g>
   <text x="500" y="160" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">WORK</text>
-  <text x="500" y="204" font-size="11" text-anchor="middle" class="mut">prepare artifact</text>
+  <text x="500" y="198" font-size="11" text-anchor="middle" class="mut">prepare artifact</text>
 </g>
 <g>
-  <rect x="629" y="64" width="132" height="112" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
+  <rect x="619" y="64" width="152" height="154" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
   <text x="643" y="84" font-size="10" class="mut" letter-spacing="2">04</text>
   <g class="s" transform="translate(674 90) scale(1.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></g>
   <text x="695" y="160" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">PROVE</text>
-  <text x="695" y="204" font-size="11" text-anchor="middle" class="mut">submit exact bytes</text>
+  <text x="695" y="198" font-size="11" text-anchor="middle" class="mut">submit exact bytes</text>
 </g>
 <g>
-  <rect x="824" y="64" width="132" height="112" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
+  <rect x="814" y="64" width="152" height="154" rx="16" class="bgf" stroke-width="1.6" style="stroke:#29241E"/>
   <text x="838" y="84" font-size="10" class="mut" letter-spacing="2">05</text>
   <g class="s" transform="translate(869 90) scale(1.75)"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></g>
   <text x="890" y="160" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">SETTLE</text>
-  <text x="890" y="204" font-size="11" text-anchor="middle" class="mut">pay on MATCH</text>
+  <text x="890" y="198" font-size="11" text-anchor="middle" class="mut">pay on MATCH</text>
 </g><circle r="6" class="fgf"><animateMotion dur="8s" repeatCount="indefinite" path="M110,120 H890" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle><circle r="12" class="fgs" stroke-width="1" opacity=".5"><animateMotion dur="8s" repeatCount="indefinite" path="M110,120 H890"/></circle>
-<path d="M695 232 V282" class="fgs" stroke-width="1.6" stroke-dasharray="3 6"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.4s" repeatCount="indefinite"/></path>
-<text x="709" y="262" font-size="11" class="mut">t &gt; t_exp</text>
-<rect x="629" y="288" width="132" height="52" rx="14" class="bgf" stroke-width="1.6" style="stroke:#29241E" stroke-dasharray="5 4"/>
-<g class="s" transform="translate(643 301) scale(1.1)"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></g>
-<text x="677" y="319" font-size="13" font-weight="800" letter-spacing="3">REFUND</text>
-<text x="677" y="333" font-size="9" class="mut">expired, unsettled</text>
+<path d="M695 218 V278" class="fgs" stroke-width="1.6" stroke-dasharray="3 6"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<text x="709" y="253" font-size="11" class="mut">t &gt; t_exp</text>
+<rect x="599" y="282" width="192" height="60" rx="14" class="bgf" stroke-width="1.6" style="stroke:#29241E" stroke-dasharray="5 4"/>
+<g class="s" transform="translate(617 295) scale(1.1)"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></g>
+<text x="650" y="306" font-size="13" font-weight="800" letter-spacing="3">REFUND</text>
+<text x="650" y="325" font-size="10" class="mut">expired, unsettled</text>
 <text x="60" y="318" font-size="11" class="mut" letter-spacing="2">HASHMATCH:  SHA256(bytes) = commitment</text>
 <text x="60" y="336" font-size="11" class="mut" letter-spacing="2">NO MATCH  →  NO PROOF-BASED PAYOUT</text>
 </svg>
