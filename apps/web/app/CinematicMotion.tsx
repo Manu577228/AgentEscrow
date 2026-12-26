@@ -43,7 +43,6 @@ export function CinematicArtwork({ scene }: { scene: number }) {
         zIndex: 0,
         scale: 1,
         xPercent: 0,
-        clipPath: "inset(0)",
       });
       gsap.set(target, { opacity: 1, zIndex: 1 });
       visible.current = scene;
@@ -72,25 +71,27 @@ export function CinematicArtwork({ scene }: { scene: number }) {
       gsap.set(target, {
         opacity: 0,
         zIndex: 2,
-        scale: 1.1,
-        xPercent: 3,
-        clipPath: "inset(0 0 0 100%)",
+        scale: 1.035,
+        xPercent: 1.2,
       });
       transition = gsap.timeline({ onComplete: settle });
       transition
         .to(target, {
           opacity: 1,
-          clipPath: "inset(0 0 0 0%)",
           scale: 1,
           xPercent: 0,
-          duration: 1.25,
-          ease: "power3.inOut",
+          duration: 0.78,
+          ease: "power2.inOut",
         })
-        .to(previous, { scale: 1.04, duration: 1.25, ease: "power2.inOut" }, 0);
+        .to(
+          previous,
+          { scale: 1.015, duration: 0.78, ease: "power2.inOut" },
+          0,
+        );
     };
     // An interrupted reveal returns to the last fully visible picture, never black.
     if (previous) {
-      gsap.set(layers, { opacity: 0, zIndex: 0, clipPath: "inset(0)" });
+      gsap.set(layers, { opacity: 0, zIndex: 0, scale: 1, xPercent: 0 });
       gsap.set(previous, { opacity: 1, zIndex: 1, scale: 1, xPercent: 0 });
     }
     void begin();
@@ -141,28 +142,50 @@ export default function CinematicMotion({ scene }: { scene: number }) {
       intro
         .fromTo(
           ".cinema-title-word",
-          { yPercent: 100, opacity: 0.15 },
-          { yPercent: 0, opacity: 1, stagger: 0.12, duration: 0.95 },
+          { yPercent: 24, opacity: 0.6 },
+          { yPercent: 0, opacity: 1, stagger: 0.085, duration: 0.62 },
         )
         .fromTo(
           ".wallpaper-kicker, .wallpaper-description, .hero-trustline",
-          { y: 18, opacity: 0.4 },
-          { y: 0, opacity: 1, duration: 0.65, stagger: 0.12 },
-          0.15,
+          { y: 10, opacity: 0.7 },
+          { y: 0, opacity: 1, duration: 0.48, stagger: 0.075 },
+          0.1,
         );
       for (const heading of document.querySelectorAll<HTMLElement>(
         ".proof-headline h2, .protocol-showcase h2, .statement-lead h2, .network-section .section-intro h2, .ai-top h2",
       )) {
         gsap.fromTo(
           heading,
-          { y: 32, opacity: 0.45, clipPath: "inset(0 0 35% 0)" },
+          { y: 14, opacity: 0.72 },
           {
             y: 0,
             opacity: 1,
-            clipPath: "inset(0)",
-            duration: 0.9,
+            duration: 0.52,
             ease: "power3.out",
             scrollTrigger: { trigger: heading, start: "top 89%", once: true },
+          },
+        );
+      }
+      // Only decorative headings and icons reveal. Interactive controls and
+      // financial values remain fully visible and immediately usable.
+      for (const group of document.querySelectorAll<HTMLElement>(
+        ".statement-metrics, .command-deck",
+      )) {
+        const icons = group.querySelectorAll(
+          ".metric-label svg, .command-icon",
+        );
+        if (!icons.length) continue;
+        gsap.fromTo(
+          icons,
+          { y: 6, opacity: 0.75 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.065,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: group, start: "top 92%", once: true },
           },
         );
       }
@@ -172,7 +195,7 @@ export default function CinematicMotion({ scene }: { scene: number }) {
       if (circuit) {
         gsap.fromTo(
           circuit,
-          { y: 30, scale: 0.97 },
+          { y: 14, scale: 0.985 },
           {
             y: 0,
             scale: 1,
@@ -180,8 +203,8 @@ export default function CinematicMotion({ scene }: { scene: number }) {
             scrollTrigger: {
               trigger: circuit,
               start: "top 95%",
-              end: "top 45%",
-              scrub: 0.6,
+              end: "top 60%",
+              scrub: 0.4,
             },
           },
         );
@@ -192,13 +215,13 @@ export default function CinematicMotion({ scene }: { scene: number }) {
           art,
           { yPercent: 0 },
           {
-            yPercent: 9,
+            yPercent: 4,
             ease: "none",
             scrollTrigger: {
               trigger: hero,
               start: "top top",
               end: "bottom top",
-              scrub: 0.65,
+              scrub: 0.4,
             },
           },
         );
@@ -212,68 +235,50 @@ export default function CinematicMotion({ scene }: { scene: number }) {
         const art = hero?.querySelector<HTMLElement>(".cinema-parallax");
         if (hero && art) {
           const moveX = gsap.quickTo(art, "x", {
-            duration: 0.65,
+            duration: 0.45,
             ease: "power3.out",
           });
           const moveY = gsap.quickTo(art, "y", {
-            duration: 0.65,
+            duration: 0.45,
             ease: "power3.out",
           });
+          let bounds: DOMRect | undefined;
+          const invalidateBounds = () => {
+            bounds = undefined;
+          };
           const move = (event: PointerEvent) => {
-            const bounds = hero.getBoundingClientRect();
-            moveX((event.clientX - bounds.left - bounds.width / 2) * 0.025);
-            moveY((event.clientY - bounds.top - bounds.height / 2) * 0.035);
+            bounds ??= hero.getBoundingClientRect();
+            moveX(
+              gsap.utils.clamp(
+                -12,
+                12,
+                (event.clientX - bounds.left - bounds.width / 2) * 0.015,
+              ),
+            );
+            moveY(
+              gsap.utils.clamp(
+                -8,
+                8,
+                (event.clientY - bounds.top - bounds.height / 2) * 0.018,
+              ),
+            );
           };
           const reset = () => {
+            invalidateBounds();
             moveX(0);
             moveY(0);
           };
           hero.addEventListener("pointermove", move);
           hero.addEventListener("pointerleave", reset);
+          window.addEventListener("resize", invalidateBounds);
+          window.addEventListener("scroll", invalidateBounds, {
+            passive: true,
+          });
           cleanups.push(() => {
             hero.removeEventListener("pointermove", move);
             hero.removeEventListener("pointerleave", reset);
-          });
-        }
-        for (const link of document.querySelectorAll<HTMLElement>(
-          ".wallpaper-actions a, .command-tile",
-        )) {
-          const icon = link.querySelector("svg:last-child");
-          if (!icon) continue;
-          const x = gsap.quickTo(icon, "x", {
-            duration: 0.35,
-            ease: "power3.out",
-          });
-          const y = gsap.quickTo(icon, "y", {
-            duration: 0.35,
-            ease: "power3.out",
-          });
-          const move = (event: PointerEvent) => {
-            const rect = link.getBoundingClientRect();
-            x(
-              gsap.utils.clamp(
-                -9,
-                9,
-                (event.clientX - rect.left - rect.width / 2) * 0.09,
-              ),
-            );
-            y(
-              gsap.utils.clamp(
-                -5,
-                5,
-                (event.clientY - rect.top - rect.height / 2) * 0.16,
-              ),
-            );
-          };
-          const reset = () => {
-            x(0);
-            y(0);
-          };
-          link.addEventListener("pointermove", move);
-          link.addEventListener("pointerleave", reset);
-          cleanups.push(() => {
-            link.removeEventListener("pointermove", move);
-            link.removeEventListener("pointerleave", reset);
+            window.removeEventListener("resize", invalidateBounds);
+            window.removeEventListener("scroll", invalidateBounds);
           });
         }
         return () => {
@@ -293,8 +298,14 @@ export default function CinematicMotion({ scene }: { scene: number }) {
       if (!phase) return;
       gsap.fromTo(
         phase.children,
-        { y: 14, opacity: 0.35 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: "power3.out" },
+        { y: 8, opacity: 0.75 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.055,
+          ease: "power3.out",
+        },
       );
     });
     return () => media.revert();

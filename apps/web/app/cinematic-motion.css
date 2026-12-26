@@ -63,3 +63,84 @@
     object-position: center;
   }
 }
+
+/* Motion-generated spring for reversible micro-interactions. No runtime
+   dependency: spring(0.23, 0.1) was sampled from Motion 15.0.3. */
+@media (prefers-reduced-motion: no-preference) {
+  .wallpaper-actions a,
+  .wallpaper-navigation button,
+  .protocol-scene-buttons button {
+    transition:
+      transform 0.22s ease-out,
+      background-color 0.18s ease-out,
+      border-color 0.18s ease-out,
+      color 0.18s ease-out;
+  }
+  .wallpaper-actions a > svg,
+  .command-tile > svg {
+    transition: transform 0.22s ease-out;
+  }
+  .wallpaper-actions a:active,
+  .wallpaper-navigation button:not(:disabled):active,
+  .protocol-scene-buttons button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --interaction-spring: 450ms
+        linear(
+          0,
+          0.1734,
+          0.4554,
+          0.6861,
+          0.8373,
+          0.9242,
+          0.9691,
+          0.9899,
+          0.9984,
+          1.0011,
+          1,
+          1.0012,
+          1.0008,
+          1,
+          1
+        );
+    }
+    .wallpaper-actions a,
+    .wallpaper-navigation button,
+    .protocol-scene-buttons button {
+      transition:
+        transform var(--interaction-spring),
+        background-color 0.18s ease-out,
+        border-color 0.18s ease-out,
+        color 0.18s ease-out;
+    }
+    .wallpaper-actions a > svg,
+    .command-tile > svg {
+      transition: transform var(--interaction-spring);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (
+    pointer: fine
+  ) {
+  .wallpaper-actions a:hover > svg,
+  .command-tile:hover > svg {
+    transform: translateX(4px);
+  }
+  .wallpaper-secondary:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-actions a,
+  .wallpaper-navigation button,
+  .protocol-scene-buttons button,
+  .wallpaper-actions a > svg,
+  .command-tile > svg {
+    transition: none;
+  }
+  .wallpaper-primary:hover {
+    transform: none;
+  }
+}
