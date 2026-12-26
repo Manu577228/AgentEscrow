@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
 <title id="title">AgentEscrow — Watch the Demo</title>
-<desc id="desc">Dark copper cinematic video card with a play icon and Watch the 2026 Demo call to action.</desc>
+<desc id="desc">Warm cream and copper cinematic video card with a play icon and Watch the 2026 Demo call to action.</desc>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090e13"/><stop offset=".55" stop-color="#171b20"/><stop offset="1" stop-color="#080b10"/></linearGradient>
-<linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5d3a5"/><stop offset=".52" stop-color="#c78041"/><stop offset="1" stop-color="#8c4925"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#d88b46" stop-opacity=".24"/><stop offset="1" stop-color="#d88b46" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7EDDA"/><stop offset=".55" stop-color="#EFE0C1"/><stop offset="1" stop-color="#E8D5B5"/></linearGradient>
+<linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D7B58B"/><stop offset=".52" stop-color="#B87946"/><stop offset="1" stop-color="#85522F"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#B87946" stop-opacity=".24"/><stop offset="1" stop-color="#B87946" stop-opacity="0"/></radialGradient>
 <filter id="shadow"><feGaussianBlur stdDeviation="20"/></filter>
 </defs>
 <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
 <circle cx="600" cy="285" r="280" fill="url(#glow)"/>
-<g stroke="#d6a06a" stroke-opacity=".14" fill="none"><path d="M0 120H1200M0 510H1200M140 0V630M1060 0V630"/><path d="M140 120L400 300L140 510M1060 120L800 300L1060 510"/></g>
-<rect x="24" y="24" width="1152" height="582" rx="18" fill="none" stroke="#ba7b49" stroke-opacity=".55" stroke-width="2"/>
-<text x="600" y="100" fill="#f4e5d4" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" letter-spacing="9" font-weight="700">AGENTESCROW</text>
-<text x="600" y="150" fill="#c59a72" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="5">WORK. PROVEN. PAID.</text>
-<circle cx="600" cy="307" r="96" fill="#d08a50" opacity=".2" filter="url(#shadow)"/>
+<g stroke="#9F7B55" stroke-opacity=".20" fill="none"><path d="M0 120H1200M0 510H1200M140 0V630M1060 0V630"/><path d="M140 120L400 300L140 510M1060 120L800 300L1060 510"/></g>
+<rect x="24" y="24" width="1152" height="582" rx="18" fill="none" stroke="#99714C" stroke-opacity=".55" stroke-width="2"/>
+<text x="600" y="100" fill="#29241E" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" letter-spacing="9" font-weight="700">AGENTESCROW</text>
+<text x="600" y="150" fill="#70583F" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="5">WORK. PROVEN. PAID.</text>
+<circle cx="600" cy="307" r="96" fill="#B87946" opacity=".2" filter="url(#shadow)"/>
 <circle cx="600" cy="307" r="79" fill="url(#copper)"/>
-<circle cx="600" cy="307" r="69" fill="#16181b"/>
-<path d="M579 263L579 351L653 307Z" fill="#f1c28f"/>
-<text x="600" y="451" text-anchor="middle" fill="#fff2e3" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700">WATCH THE DEMO</text>
-<text x="600" y="494" text-anchor="middle" fill="#b9a99b" font-family="Arial,Helvetica,sans-serif" font-size="20">AI agents · Cryptographic proof · Stellar settlement</text>
-<rect x="465" y="523" width="270" height="45" rx="22" fill="#b97640"/>
-<text x="600" y="552" text-anchor="middle" fill="#110f0e" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="2">PLAY ON VIMEO</text>
+<circle cx="600" cy="307" r="69" fill="#29241E"/>
+<path d="M579 263L579 351L653 307Z" fill="#F5EBD7"/>
+<text x="600" y="451" text-anchor="middle" fill="#29241E" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700">WATCH THE DEMO</text>
+<text x="600" y="494" text-anchor="middle" fill="#625649" font-family="Arial,Helvetica,sans-serif" font-size="20">AI agents · Cryptographic proof · Stellar settlement</text>
+<rect x="465" y="523" width="270" height="45" rx="22" fill="#52796F"/>
+<text x="600" y="552" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="2">PLAY ON VIMEO</text>
 </svg>
