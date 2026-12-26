@@ -132,75 +132,69 @@ export function CinematicArtwork({ scene }: { scene: number }) {
 // GSAP only owns decorative transforms. Form controls, scroll position, and
 // transaction state remain native and are never intercepted by this engine.
 export default function CinematicMotion({ scene }: { scene: number }) {
-  const scrollFill = useRef<HTMLSpanElement>(null);
-
-  useLayoutEffect(() => {
-    const fill = scrollFill.current;
-    if (!fill) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const root = document.scrollingElement ?? document.documentElement;
-      const range = root.scrollHeight - root.clientHeight;
-      const progress =
-        range > 0 ? Math.max(0, Math.min(1, root.scrollTop / range)) : 0;
-      fill.style.transform = `scaleX(${progress})`;
-    };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    const observer =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(schedule)
-        : null;
-    observer?.observe(document.body);
-    update();
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      observer?.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const hero = document.querySelector<HTMLElement>(".cinematic-hero");
       if (!hero) return;
-      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-      intro
-        .fromTo(
-          ".cinema-title-word",
-          { yPercent: 24, opacity: 0.6 },
-          { yPercent: 0, opacity: 1, stagger: 0.085, duration: 0.62 },
-        )
-        .fromTo(
-          ".wallpaper-kicker, .wallpaper-description, .hero-trustline",
-          { y: 10, opacity: 0.7 },
-          { y: 0, opacity: 1, duration: 0.48, stagger: 0.075 },
-          0.1,
-        );
-      for (const heading of document.querySelectorAll<HTMLElement>(
-        ".proof-headline h2, .protocol-showcase h2, .statement-lead h2, .network-section .section-intro h2, .ai-top h2",
-      )) {
+      // Reveal actual text as it enters the viewport, and reset only once
+      // it has left so the entrance replays when scrolling back up.
+      const viewportReveal = (trigger: Element): ScrollTrigger.Vars => ({
+        trigger,
+        start: "top bottom",
+        end: "bottom top",
+        toggleActions: "restart reset restart reset",
+      });
+      const title = hero.querySelector("h1");
+      if (title) {
         gsap.fromTo(
-          heading,
-          { y: 14, opacity: 0.72 },
+          title.querySelectorAll(".cinema-title-word"),
+          { yPercent: 100, opacity: 0 },
           {
-            y: 0,
+            yPercent: 0,
             opacity: 1,
-            duration: 0.52,
+            stagger: 0.13,
+            duration: 0.85,
             ease: "power3.out",
-            scrollTrigger: { trigger: heading, start: "top 89%", once: true },
+            scrollTrigger: viewportReveal(title),
           },
         );
       }
-      // Only decorative headings and icons reveal. Interactive controls and
-      // financial values remain fully visible and immediately usable.
+
+      // Static editorial copy only: never conceal links, controls, live
+      // financial values, wallet state or transaction status.
+      const copySelectors = [
+        ".wallpaper-body > .wallpaper-kicker",
+        ".wallpaper-body > .wallpaper-description",
+        ".proof-heading-block > :is(p, h2)",
+        ".proof-lab-intro > :is(p, h3)",
+        ".live-intro > :is(p, h3)",
+        ".lifecycle-header > div > :is(p, h4)",
+        ".protocol-showcase > div:first-child > :is(p, h2)",
+        ".statement-lead > :is(p, h2)",
+        ".network-section .section-intro > p",
+        ".network-section .section-intro > div > :is(p, h2)",
+        ".ai-top > div > :is(p, h2)",
+      ];
+      for (const copy of document.querySelectorAll<HTMLElement>(
+        copySelectors.join(", "),
+      )) {
+        const isHeading = /^H[234]$/.test(copy.tagName);
+        gsap.fromTo(
+          copy,
+          { y: isHeading ? 36 : 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            delay: isHeading ? 0.06 : 0.02,
+            duration: isHeading ? 0.85 : 0.7,
+            ease: "power3.out",
+            scrollTrigger: viewportReveal(copy),
+          },
+        );
+      }
+      // Preserve the existing decorative icon and artwork motion.
       for (const group of document.querySelectorAll<HTMLElement>(
         ".statement-metrics, .command-deck",
       )) {
@@ -344,9 +338,5 @@ export default function CinematicMotion({ scene }: { scene: number }) {
     return () => media.revert();
   }, [scene]);
 
-  return (
-    <div className="site-scroll-progress" aria-hidden="true">
-      <span ref={scrollFill} />
-    </div>
-  );
+  return null;
 }
