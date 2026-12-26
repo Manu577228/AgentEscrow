@@ -132,6 +132,39 @@ export function CinematicArtwork({ scene }: { scene: number }) {
 // GSAP only owns decorative transforms. Form controls, scroll position, and
 // transaction state remain native and are never intercepted by this engine.
 export default function CinematicMotion({ scene }: { scene: number }) {
+  const scrollFill = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const fill = scrollFill.current;
+    if (!fill) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const root = document.scrollingElement ?? document.documentElement;
+      const range = root.scrollHeight - root.clientHeight;
+      const progress =
+        range > 0 ? Math.max(0, Math.min(1, root.scrollTop / range)) : 0;
+      fill.style.transform = `scaleX(${progress})`;
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(schedule)
+        : null;
+    observer?.observe(document.body);
+    update();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
@@ -311,5 +344,9 @@ export default function CinematicMotion({ scene }: { scene: number }) {
     return () => media.revert();
   }, [scene]);
 
-  return null;
+  return (
+    <div className="site-scroll-progress" aria-hidden="true">
+      <span ref={scrollFill} />
+    </div>
+  );
 }
