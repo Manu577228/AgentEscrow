@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 "use client";
 
 import type { GestureRecognizer } from "@mediapipe/tasks-vision";
@@ -95,9 +120,6 @@ export function useGestureCamera({
       const c = canvas.current;
       const v = video.current;
       if (!c || !v?.videoWidth || !v.videoHeight) return;
-      // Preserve the camera aspect ratio. The bounded backing buffer keeps the
-      // field crisp in the large viewport without allocating video-sized frames
-      // at very high device pixel ratios.
       const width = Math.min(960, Math.round(v.videoWidth * 1.5));
       const height = Math.round((width * v.videoHeight) / v.videoWidth);
       if (c.width !== width) c.width = width;
@@ -158,7 +180,6 @@ export function useGestureCamera({
           }
           if (action) callback.current(action);
         }
-        // A paused/stalled camera must not leave a fake live hand on screen.
         if (!updated && last > 0 && time - last > 1200 && lastHandVisible) {
           particles.clear();
           intent.reset();

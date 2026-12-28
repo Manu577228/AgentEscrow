@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import assert from "node:assert/strict";
 import { prepareTask, executePublicArtifactTask } from "./agent-flow.mjs";
 import { createHash, randomBytes } from "node:crypto";
@@ -20,7 +45,7 @@ import {
 
 const RPC_URL = "https://soroban-testnet.stellar.org";
 const WASM = new URL("../../target/wasm32v1-none/release/agentescrow_escrow.wasm", import.meta.url);
-const AMOUNT = 1_000_000n; // 0.1 testnet XLM, integer stroops; never Mainnet.
+const AMOUNT = 1_000_000n;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const digest = (input) => createHash("sha256").update(input).digest();
 const symbol = (value) => xdr.ScVal.scvSymbol(value);
@@ -46,8 +71,6 @@ async function faucet(key) {
 }
 
 export async function runDemo({ signers, outputPath } = {}) {
-  // Fresh or explicitly supplied TESTNET identities only. Secrets are never
-  // printed, stored in the repository, sent to a faucet, or embedded in evidence.
   const payer = signers?.payer ?? Keypair.random();
   const worker = signers?.worker ?? Keypair.random();
   const network = Networks.TESTNET;
@@ -141,8 +164,6 @@ export async function runDemo({ signers, outputPath } = {}) {
     });
   }
 
-  // Fund an expiry case early so its deadline can elapse while the separate
-  // proof case runs. Both requests have unique IDs and the same fixed recipient.
   const expiryId = randomBytes(32);
   const expiry = (await ledgerTime()) + 65;
   evidence.expiryRequestId = expiryId.toString("hex");
@@ -167,7 +188,7 @@ export async function runDemo({ signers, outputPath } = {}) {
   assert.equal(await view(contract, "locked_total", []), 2n * AMOUNT);
   const workerResult = await executePublicArtifactTask({
     manifest, taskBytes,
-    fetchArtifact: async () => artifact, // Replace with a real public retrieval adapter.
+    fetchArtifact: async () => artifact,
     approveProof: async ({ manifest: offer }) => offer.worker === worker.publicKey(),
   });
   await send("Worker agent proves artifact and settles", worker, contract.call("prove", payerArg, bytes(proofId), bytes(workerResult.artifact)));
@@ -181,7 +202,6 @@ export async function runDemo({ signers, outputPath } = {}) {
     if (Date.now() >= waitUntil) throw new Error("Testnet ledger expiry wait timed out");
     await sleep(3_000);
   }
-  // Worker submits the permissionless refund, but funds can only return to payer.
   await send("Refund expired agreement", worker, contract.call("refund_expired", payerArg, bytes(expiryId)));
   const expired = await view(contract, "get", [payerArg, bytes(expiryId)]);
   assert.equal(expired.status[0], "Expired");

@@ -1,11 +1,31 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import { randomBytes } from "node:crypto";
 import { sha256Hex, validateTaskManifest, verifyArtifact } from "./task-manifest.mjs";
 
-/**
- * Prepare an immutable, public HashMatch task offer. The expected artifact is
- * committed BEFORE escrow funding; this flow is suitable for retrieval or
- * reproducible outputs, not open-ended generation.
- */
 export function prepareTask({ client, worker, taskBytes, expectedArtifact, amountStroops, deadlineUnix, nowUnix, requestId = randomBytes(32) }) {
   if (!(taskBytes instanceof Uint8Array) || taskBytes.length === 0) throw new Error("Nonempty public task bytes required");
   if (!(expectedArtifact instanceof Uint8Array) || expectedArtifact.length < 1 || expectedArtifact.length > 4096) {
@@ -27,11 +47,6 @@ export function prepareTask({ client, worker, taskBytes, expectedArtifact, amoun
   return manifest;
 }
 
-/**
- * An intentionally bounded worker: it retrieves public bytes from an injected
- * source and validates the commitment before any signed chain operation.
- * The caller owns the signer and must explicitly approve the prove operation.
- */
 export async function executePublicArtifactTask({ manifest, taskBytes, fetchArtifact, approveProof }) {
   if (!(taskBytes instanceof Uint8Array) || sha256Hex(taskBytes) !== manifest.task_sha256) {
     throw new Error("Task description does not match client commitment");

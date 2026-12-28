@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 export type FundingStatus = "pending" | "confirmed" | "failed";
 
 export type FundingObservation = {
@@ -5,8 +30,6 @@ export type FundingObservation = {
   message: string;
 };
 
-// Only the ledger can confirm success or failure. A missing transaction, RPC
-// exception, or ambiguous submission outcome must not enable another funding.
 export async function observeFunding(
   getTransaction: () => Promise<{ status: string; ledger?: number }>,
 ): Promise<FundingObservation> {
@@ -51,8 +74,6 @@ export type FundingReceipt = {
 
 export const RECEIPT_KEY = "agentescrow-testnet-funding-v1";
 
-// Stored receipts are untrusted display data. Always recheck the ledger after
-// a reload; never use cached success/failure as authorization or finality.
 export function restoreReceipt(raw: string): FundingReceipt {
   const data: unknown = JSON.parse(raw);
   if (!data || typeof data !== "object") throw Error("Invalid saved receipt");

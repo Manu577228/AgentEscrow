@@ -1,7 +1,30 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import type { HandPose, Point } from "./gesture-intent";
 
-// All target geometry comes from real hand landmarks. This module receives
-// no video pixels, and never contributes to gesture or wallet decisions.
 export const PARTICLE_COUNT = 720;
 const LINKS = [
   [0, 1],
@@ -105,8 +128,6 @@ export class HandParticleField {
         phase = this.phase[i];
       const focus = i >= FOCUS_START && (pose === "pinch" || pose === "thumb");
       if (focus) {
-        // Pinch draws a plume toward the REAL thumb/index contact; thumb-up
-        // highlights the REAL thumb tip. No fabricated gesture coordinates.
         const thumb = points[4],
           index = points[8];
         x = pose === "pinch" ? (thumb.x + index.x) / 2 : thumb.x;
@@ -172,8 +193,6 @@ export class HandParticleField {
         ? 16
         : Math.max(0, Math.min(60, time - this.lastTime));
     this.lastTime = time;
-    // Spring-like exponential following interpolates successive tracked frames
-    // without extrapolating fingers beyond their actual targets.
     const strength = 1 - Math.exp(-delta / 63);
     const speed = time / 720;
     const shimmer =
@@ -202,9 +221,6 @@ export function paintHandParticles(
   const palette = PARTICLE_COLORS[field.pose];
   const scale = Math.max(0.8, Math.min(2, width / 480));
   const { positions, previous, weights } = field;
-  // A single light trail pass, limited in length, followed by crisp microdots.
-  // This creates movement feedback without circles, expensive blur filters,
-  // or synthetic tracking. Reduced-motion mode paints fixed targets only.
   if (motion) {
     ctx.strokeStyle = palette[0];
     ctx.lineWidth = 0.7 * scale;

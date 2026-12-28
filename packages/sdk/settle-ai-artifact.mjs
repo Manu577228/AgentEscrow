@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import { createHash, randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { Address, Asset, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, nativeToScVal, rpc, scValToNative, xdr } from "@stellar/stellar-sdk";
@@ -5,7 +30,7 @@ import { prepareTask, executePublicArtifactTask } from "./agent-flow.mjs";
 import { sha256Hex } from "./task-manifest.mjs";
 
 export const CONTRACT_ID = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
-export const AMOUNT_STROOPS = 1_000_000n; // 0.1 TESTNET XLM
+export const AMOUNT_STROOPS = 1_000_000n;
 const RPC_URL = "https://soroban-testnet.stellar.org";
 const hash = (value) => createHash("sha256").update(value).digest();
 const sym = (value) => xdr.ScVal.scvSymbol(value);
@@ -106,8 +131,6 @@ export async function settlePreparedArtifact({
   });
   evidence.requestId = requestId.toString("hex");
   evidence.deadlineUnix = deadline;
-  // Client has approved the exact bytes before funding; the worker verifies
-  // the committed bytes again before signing the proof transaction.
   await send("Fund AI artifact escrow", payer,
     contract.call("create", addr(payer.publicKey()), scBytes(requestId),
       terms({ worker: worker.publicKey(), deadline, taskBytes, artifact })));

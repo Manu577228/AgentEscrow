@@ -1,12 +1,32 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import { sha256Hex } from "./task-manifest.mjs";
 
 const MAX_ARTIFACT_BYTES = 4096;
 
-/**
- * Generate a bounded, public artifact using the OpenAI Responses API.
- * This is a pre-funding preparation step: the client must commit to the exact
- * returned bytes BEFORE calling escrow.create. No private tasks or secrets.
- */
 export async function generatePublicArtifact({
   task,
   apiKey = process.env.OPENAI_API_KEY,
@@ -34,14 +54,11 @@ export async function generatePublicArtifact({
     signal: AbortSignal.timeout(45_000),
   });
   if (!response.ok) {
-    // Never surface raw provider messages: they may echo request or account data.
-    // Use only allowlisted machine-readable error codes.
     let code;
     try {
       const body = await response.json();
       if (typeof body?.error?.code === "string") code = body.error.code;
     } catch {
-      // Non-JSON error bodies must not prevent safe diagnostics.
     }
     if (response.status === 429) {
       if (code === "insufficient_quota") {

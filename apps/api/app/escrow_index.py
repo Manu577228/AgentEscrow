@@ -1,3 +1,26 @@
+#  ╔══════════════════════════════════════════════════════════════════╗
+#  ║                                                                  ║
+#  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+#  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+#  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+#  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+#  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+#  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+#  ║                                                                  ║
+#  ║                    PERSONAL PORTFOLIO                            ║
+#  ║                    Designed & Developed                          ║
+#  ║                                                                  ║
+#  ╠══════════════════════════════════════════════════════════════════╣
+#  ║                                                                  ║
+#  ║  AUTHOR    : Manu Bharadwaj                                      ║
+#  ║  GITHUB    : https://github.com/Manu577228                       ║
+#  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+#  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+#  ║                                                                  ║
+#  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+#  ║                                                                  ║
+#  ╚══════════════════════════════════════════════════════════════════╝
+
 """Durable, independently verified public escrow observations (never authorization)."""
 
 import json
@@ -141,8 +164,6 @@ def decode_snapshot(result: dict, client: str, escrow_id: str) -> dict:
 
 
 def rpc_result(method: str, params: dict) -> dict:
-    # Fixed trusted Testnet providers (or an operator-configured Testnet endpoint).
-    # Never accept a URL or ledger observation supplied by the browser.
     endpoints = [os.environ["STELLAR_RPC_URL"]] if os.environ.get("STELLAR_RPC_URL") else RPC_URLS
     payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     for endpoint in endpoints:
@@ -172,7 +193,6 @@ def read_snapshot(client: str, escrow_id: str) -> dict:
 
 
 def decode_transaction(result: dict, tx_hash: str, client: str, escrow_id: str) -> dict:
-    # A successful hash alone does not identify the relevant contract or agreement.
     if result.get("status") != "SUCCESS" or result.get("txHash") != tx_hash:
         raise ValueError("Transaction is not confirmed")
     envelope = TransactionEnvelope.from_xdr(

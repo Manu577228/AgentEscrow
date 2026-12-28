@@ -1,13 +1,36 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { executePublicArtifactTask, prepareTask } from "./agent-flow.mjs";
 
-// Offline example: the buyer knows the exact release manifest it wants.
-// The identities are public Testnet addresses; there are no signing keys.
 export async function runHandoffDemo() {
   const taskBytes = Buffer.from("Retrieve approved release manifest v1");
   const expectedArtifact = Buffer.from('{"release":"v1","files":["report.csv"],"status":"approved"}');
-  const nowUnix = 1800000000; // Example clock; live funding uses ledger time.
+  const nowUnix = 1800000000;
   const manifest = prepareTask({
     client: "GALC4PAS6LQI4IZSHZJCGOLUHYQYO5NHZZOSRYLKX4XCI37MKWGNK3FN",
     worker: "GBJ2VE3QCFS3C4JIQ3TJHZ2CWEVSPOLXQSESCQTDMLAXHAG6Z3W2N3WJ",
@@ -18,13 +41,12 @@ export async function runHandoffDemo() {
     nowUnix,
   });
 
-  // The worker retrieves the named release from an injected source.
   const approvedRelease = Buffer.from('{"release":"v1","files":["report.csv"],"status":"approved"}');
   const modifiedRelease = Buffer.from('{"release":"v2","files":["report.csv"],"status":"approved"}');
   let approvals = 0;
   const approveProof = async () => {
     approvals++;
-    return true; // Explicit local approval, not a wallet signature.
+    return true;
   };
 
   await assert.rejects(
