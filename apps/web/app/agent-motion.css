@@ -1,4 +1,28 @@
-/* Protocol illustrations are separate from financial status and controls. */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 .hero-content {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);

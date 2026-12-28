@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import { createHash } from "node:crypto";
 import { StrKey } from "@stellar/stellar-sdk";
 
@@ -46,7 +71,6 @@ export function validateTaskManifest(value, { nowUnix = Math.floor(Date.now() / 
   return Object.freeze({ ...value });
 }
 
-/** Verify public deliverable bytes before submitting them to the contract. */
 export function verifyArtifact(manifest, artifact) {
   if (!(artifact instanceof Uint8Array) || artifact.byteLength < 1 || artifact.byteLength > 4096) {
     throw new Error("Public artifact must contain 1–4096 bytes");

@@ -1,4 +1,27 @@
 #!/usr/bin/env bash
+#  ╔══════════════════════════════════════════════════════════════════╗
+#  ║                                                                  ║
+#  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+#  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+#  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+#  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+#  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+#  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+#  ║                                                                  ║
+#  ║                    PERSONAL PORTFOLIO                            ║
+#  ║                    Designed & Developed                          ║
+#  ║                                                                  ║
+#  ╠══════════════════════════════════════════════════════════════════╣
+#  ║                                                                  ║
+#  ║  AUTHOR    : Manu Bharadwaj                                      ║
+#  ║  GITHUB    : https://github.com/Manu577228                       ║
+#  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+#  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+#  ║                                                                  ║
+#  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+#  ║                                                                  ║
+#  ╚══════════════════════════════════════════════════════════════════╝
+
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"

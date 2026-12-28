@@ -1,3 +1,26 @@
+#  ╔══════════════════════════════════════════════════════════════════╗
+#  ║                                                                  ║
+#  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+#  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+#  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+#  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+#  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+#  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+#  ║                                                                  ║
+#  ║                    PERSONAL PORTFOLIO                            ║
+#  ║                    Designed & Developed                          ║
+#  ║                                                                  ║
+#  ╠══════════════════════════════════════════════════════════════════╣
+#  ║                                                                  ║
+#  ║  AUTHOR    : Manu Bharadwaj                                      ║
+#  ║  GITHUB    : https://github.com/Manu577228                       ║
+#  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+#  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+#  ║                                                                  ║
+#  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+#  ║                                                                  ║
+#  ╚══════════════════════════════════════════════════════════════════╝
+
 import base64
 import io
 import json
@@ -11,7 +34,6 @@ from app.main import CONTRACT_ID, app, contract_hash, parse_instance, u32
 
 
 def response(locked: int = 1000000, ledger: int = 100) -> dict:
-    # LedgerEntryData with a contract instance containing the Locked storage key.
     data = (
         u32(6)
         + u32(0)

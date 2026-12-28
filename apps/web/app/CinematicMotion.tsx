@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 "use client";
 
 import { gsap } from "gsap";
@@ -12,7 +37,6 @@ const artwork = [
   ["/wallpapers/05-settlement.jpg", "/wallpapers/05-settlement-mobile.jpg"],
 ];
 
-// Retain previously visited scenes, but never fetch all of the artwork up front.
 export function CinematicArtwork({ scene }: { scene: number }) {
   const stack = useRef<HTMLDivElement>(null);
   const visible = useRef(0);
@@ -48,7 +72,6 @@ export function CinematicArtwork({ scene }: { scene: number }) {
       visible.current = scene;
     };
     const begin = async () => {
-      // Keep the current picture on screen until the responsive incoming image is decoded.
       const image = target.querySelector("img");
       try {
         await image?.decode();
@@ -89,7 +112,6 @@ export function CinematicArtwork({ scene }: { scene: number }) {
           0,
         );
     };
-    // An interrupted reveal returns to the last fully visible picture, never black.
     if (previous) {
       gsap.set(layers, { opacity: 0, zIndex: 0, scale: 1, xPercent: 0 });
       gsap.set(previous, { opacity: 1, zIndex: 1, scale: 1, xPercent: 0 });
@@ -129,8 +151,6 @@ export function CinematicArtwork({ scene }: { scene: number }) {
   );
 }
 
-// GSAP only owns decorative transforms. Form controls, scroll position, and
-// transaction state remain native and are never intercepted by this engine.
 export default function CinematicMotion({ scene }: { scene: number }) {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -138,8 +158,6 @@ export default function CinematicMotion({ scene }: { scene: number }) {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const hero = document.querySelector<HTMLElement>(".cinematic-hero");
       if (!hero) return;
-      // Reveal actual text as it enters the viewport, and reset only once
-      // it has left so the entrance replays when scrolling back up.
       const viewportReveal = (trigger: Element): ScrollTrigger.Vars => ({
         trigger,
         start: "top bottom",
@@ -162,8 +180,6 @@ export default function CinematicMotion({ scene }: { scene: number }) {
         );
       }
 
-      // Static editorial copy only: never conceal links, controls, live
-      // financial values, wallet state or transaction status.
       const copySelectors = [
         ".wallpaper-body > .wallpaper-kicker",
         ".wallpaper-body > .wallpaper-description",
@@ -194,7 +210,6 @@ export default function CinematicMotion({ scene }: { scene: number }) {
           },
         );
       }
-      // Preserve the existing decorative icon and artwork motion.
       for (const group of document.querySelectorAll<HTMLElement>(
         ".statement-metrics, .command-deck",
       )) {

@@ -1,7 +1,28 @@
-// Emscripten sends native stderr to console.error by default, even for INFO
-// messages. Next.js development treats console.error as a runtime error.
-// Change only the known successful CPU delegate initialization message.
-// No global console patch, broad filtering, or suppression of other stderr.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 const STDERR_BINDING = "var err=console.error.bind(console);";
 
 export function createMediaPipeStderr(consoleLike) {
@@ -20,8 +41,6 @@ export function createMediaPipeStderr(consoleLike) {
   };
 }
 
-// Adapt the generated loader rather than a React component: the loader binds
-// console.error when the module is initialized, before the first inference.
 export function adaptMediaPipeLoader(source) {
   if (source.split(STDERR_BINDING).length !== 2) {
     throw new Error(

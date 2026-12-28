@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 export type HandPose = "palm" | "thumb" | "pinch" | "fist" | "none";
 export type GestureAction =
   "wake" | "confirm" | "select" | "lock" | "previous" | "next";
@@ -11,8 +36,6 @@ export type Point = { x: number; y: number };
 
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
-// Independent geometric check for an open hand when the classifier is unsure.
-// All four long fingers must be extended. A fist, point, or V sign fails it.
 function extendedFinger(points: Point[], mcp: number, span: number) {
   const a = points[mcp],
     b = points[mcp + 1],
@@ -48,8 +71,6 @@ export function classifyHand(
   const x = 1 - (points[0].x + points[9].x) / 2;
   const y = (points[0].y + points[9].y) / 2;
   const span = distance(points[5], points[17]);
-  // Pinch requires a fine tip-to-tip contact relative to the palm, with the
-  // index tip away from the palm center. A clenched fist is handled first.
   if (category === "Closed_Fist" && score >= 0.72)
     return { pose: "fist", x, y, score };
   if (category === "Thumb_Up" && score >= 0.72)
@@ -62,8 +83,6 @@ export function classifyHand(
     distance(points[8], points[9]) > span * 0.75
   )
     return { pose: "pinch", x, y, score: 1 };
-  // Palm only wakes/navigates the UI, so allow a corroborating landmark
-  // fallback. Wallet prompts still require the separate strict thumb/pinch.
   if (
     (category === "None" || category === "Open_Palm" || score < 0.45) &&
     isOpenPalm(points, span)
@@ -72,7 +91,6 @@ export function classifyHand(
   return { pose: "none", x, y, score: 0 };
 }
 
-/** Stable, intentional poses only. A neutral frame resets the latch. */
 export class GestureIntent {
   private start:
     | (HandSample & {
@@ -102,14 +120,9 @@ export class GestureIntent {
     awake: boolean,
   ): GestureAction | null {
     if (!Number.isFinite(now) || now <= this.lastTime) return null;
-    // Do not let a paused/backgrounded camera count towards a held gesture.
-    // Slow CPU inference can legitimately take several hundred ms. Require
-    // multiple distinct frames, not a single delayed frame, before acting.
     if (this.lastTime >= 0 && now - this.lastTime > 900) this.reset();
     this.lastTime = now;
     if (sample.pose === "none" || sample.score < 0.72) {
-      // One momentary missed frame during palm wake is common under changing
-      // light. Don't count missing time toward the hold or relax other poses.
       if (
         !awake &&
         this.start?.pose === "palm" &&
@@ -153,8 +166,6 @@ export class GestureIntent {
       return sample.x > this.start.x ? "next" : "previous";
     }
     if (awake && sample.pose === "palm") {
-      // Roll the swipe baseline after the time window expires so a user can
-      // pause and then make a deliberate swipe without dropping their hand.
       if (elapsed > 900)
         this.start = {
           ...sample,

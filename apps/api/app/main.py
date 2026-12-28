@@ -1,3 +1,26 @@
+#  ╔══════════════════════════════════════════════════════════════════╗
+#  ║                                                                  ║
+#  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+#  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+#  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+#  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+#  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+#  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+#  ║                                                                  ║
+#  ║                    PERSONAL PORTFOLIO                            ║
+#  ║                    Designed & Developed                          ║
+#  ║                                                                  ║
+#  ╠══════════════════════════════════════════════════════════════════╣
+#  ║                                                                  ║
+#  ║  AUTHOR    : Manu Bharadwaj                                      ║
+#  ║  GITHUB    : https://github.com/Manu577228                       ║
+#  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+#  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+#  ║                                                                  ║
+#  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+#  ║                                                                  ║
+#  ╚══════════════════════════════════════════════════════════════════╝
+
 """Read-only Stellar Testnet contract state over HTTPS; no local Stellar CLI."""
 
 import base64
@@ -15,8 +38,6 @@ from fastapi import FastAPI, HTTPException
 from app.escrow_index import router as index_router
 from app.stellar_config import CONTRACT_ID, RPC_URLS
 
-# Stellar XDR discriminants: LedgerEntryType.CONTRACT_DATA, SCAddressType.CONTRACT,
-# SCValType.LEDGER_KEY_CONTRACT_INSTANCE, ContractDataDurability.PERSISTENT.
 CONTRACT_DATA = 6
 SC_ADDRESS_CONTRACT = 1
 SCV_INSTANCE_KEY = 20
@@ -55,7 +76,6 @@ def contract_hash(contract_id: str) -> bytes:
     raw = base64.b32decode(contract_id + "=" * ((-len(contract_id)) % 8))
     if len(raw) != 35 or raw[0] != 2 << 3:
         raise ValueError("Invalid Stellar contract address")
-    # Stellar StrKey checksum is CRC16-XModem, little-endian.
     crc = 0
     for byte in raw[:-2]:
         crc ^= byte << 8
@@ -112,25 +132,25 @@ class XDR:
             return [(self.scval(), self.scval()) for _ in range(count)]
         if kind == SCV_ADDRESS:
             address_type = self.int()
-            if address_type == 0:  # AccountId / PublicKeyType ED25519
+            if address_type == 0:
                 if self.int() != 0:
                     raise ValueError("Unsupported account public key type")
                 return ("account", self.take(32).hex())
-            if address_type == 1:  # Contract address
+            if address_type == 1:
                 return ("contract", self.take(32).hex())
-            if address_type == 2:  # Muxed account (ed25519 + uint64 id)
+            if address_type == 2:
                 self.take(32)
                 self.take(8)
                 return ("muxed-account",)
-            if address_type == 3:  # Claimable balance address
+            if address_type == 3:
                 self.take(32)
                 return ("claimable-balance",)
             raise ValueError(f"Unsupported Soroban address type: {address_type}")
         if kind == SCV_CONTRACT_INSTANCE:
             executable = self.int()
-            if executable == 0:  # Wasm contract hash
+            if executable == 0:
                 self.take(32)
-            elif executable != 1:  # Stellar asset executable
+            elif executable != 1:
                 raise ValueError("Unknown contract executable")
             return self.scval_map()
         raise ValueError(f"Unsupported contract storage SCVal type: {kind}")
@@ -148,7 +168,6 @@ class XDR:
 
 
 def read_instance() -> tuple[int, int, str]:
-    # LedgerKey.contractData = contract address + instance-key SCVal + durability.
     key = (
         u32(CONTRACT_DATA)
         + u32(SC_ADDRESS_CONTRACT)
@@ -168,7 +187,6 @@ def read_instance() -> tuple[int, int, str]:
         [os.environ["STELLAR_RPC_URL"]] if os.environ.get("STELLAR_RPC_URL") else list(RPC_URLS)
     )
     for endpoint in endpoints:
-        # Do not expose configured RPC credentials or query parameters.
         provider = "configured RPC"
         try:
             provider = urlsplit(endpoint).hostname or provider
@@ -201,8 +219,6 @@ def parse_instance(body: object) -> tuple[int, int]:
         raise ValueError("Contract instance ledger entry unavailable")
     if not isinstance(entries[0], dict) or not isinstance(entries[0].get("xdr"), str):
         raise ValueError("RPC omitted contract instance XDR")
-    # LedgerEntryData XDR: discriminant, ContractDataEntry.ext, address,
-    # key, durability, value. The instance storage lives inside the value.
     data = XDR(base64.b64decode(entries[0]["xdr"], validate=True))
     if data.int() != CONTRACT_DATA or data.int() != 0:
         raise ValueError("Unexpected ledger entry type or extension")
@@ -246,7 +262,7 @@ def stellar_contract() -> dict[str, str | int]:
     return {
         "network": "testnet",
         "contractId": CONTRACT_ID,
-        "version": 2,  # Known deployed contract version, not simulated by this endpoint.
+        "version": 2,
         "lockedTotalStroops": str(locked),
         "observedAt": datetime.now(UTC).isoformat(),
         "source": "stellar-rpc-getLedgerEntries-instance-storage",

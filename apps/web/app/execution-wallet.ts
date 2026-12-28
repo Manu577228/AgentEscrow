@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import type SignClient from "@walletconnect/sign-client";
 
 const TESTNET_PASSPHRASE = "Test SDF Network ; September 2015";
@@ -6,7 +31,6 @@ const SIGN_METHOD = "stellar_signXDR";
 const PROJECT_ID =
   process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim() || "";
 export const mobileConfigured = /^[0-9a-f]{32}$/i.test(PROJECT_ID);
-// The production iOS/Android Varial app retains its registered Freighter URL scheme.
 export const VARIAL_APP_LINK = "freighterwallet://";
 export function varialPairingLink(uri: string): string {
   if (!/^wc:[0-9a-f]{64}@2\?/i.test(uri))
@@ -23,7 +47,6 @@ export type ExecutionWallet = {
   disconnect: () => Promise<void>;
 };
 
-// Keep the passphrase check authoritative: display names can vary by wallet.
 export class DesktopNetworkMismatch extends Error {
   readonly reportedNetwork: string;
 
@@ -158,7 +181,6 @@ export async function connectMobile(
     },
   });
   if (uri && !signal.aborted) onUri(uri);
-  // A late approval after cancel/timeout must never become the active signer.
   let aborted = false;
   const session = await new Promise<Session>((resolve, reject) => {
     const cleanup = () => {
