@@ -417,7 +417,9 @@ fn attestation_authorization_cannot_be_replayed_for_another_agreement() {
     f.assert_balances(INITIAL_BALANCE - STAKE * 2, STAKE, STAKE);
     f.env.mock_all_auths();
     assert_eq!(
-        f.api().resolve(&f.client, &other, &evidence, &verdict, &false).status,
+        f.api()
+            .resolve(&f.client, &other, &evidence, &verdict, &false)
+            .status,
         Status::Rejected
     );
     f.assert_balances(INITIAL_BALANCE - STAKE, STAKE, 0);
