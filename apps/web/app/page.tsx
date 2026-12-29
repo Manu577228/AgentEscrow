@@ -26,11 +26,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import AgentCircuit from "./AgentCircuit";
 import AgentGate from "./AgentGate";
+import AttestedShowcase from "./AttestedShowcase";
 import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
-import CinematicMotion, { CinematicArtwork } from "./CinematicMotion";
+import { attestedRecords } from "./attested-records";
+import EscrowHero from "./EscrowHero";
 import lifecycleEvidence from "./lifecycle-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -56,59 +57,18 @@ type Transaction = {
 const explorer = "https://stellar.expert/explorer/testnet/tx/";
 const contractExplorer = "https://stellar.expert/explorer/testnet/contract/";
 const short = (value: string) => `${value.slice(0, 10)}…${value.slice(-8)}`;
-const scenes = [
-  {
-    label: "Economy",
-    kicker: "The agent economy",
-    first: "The future",
-    accent: "has terms.",
-    description:
-      "Autonomous agents need more than promises. AgentEscrow makes their deliverables verifiable and their payments conditional.",
-  },
-  {
-    label: "Commitment",
-    kicker: "Cryptographic commitment",
-    first: "Trust is",
-    accent: "designed.",
-    description:
-      "The client precommits the exact SHA-256 hash of a public deliverable before funding.",
-  },
-  {
-    label: "Escrow",
-    kicker: "Conditional transfer",
-    first: "Money moves.",
-    accent: "On proof.",
-    description:
-      "Soroban holds client-funded Testnet XLM until the agreed proof is presented or the deadline expires.",
-  },
-  {
-    label: "Proof",
-    kicker: "Exact-byte verification",
-    first: "Not promises.",
-    accent: "Evidence.",
-    description:
-      "The worker submits matching artifact bytes. Cryptographic equality, not subjective AI quality, authorizes settlement.",
-  },
-  {
-    label: "Settlement",
-    kicker: "Verifiable settlement",
-    first: "Work done.",
-    accent: "Value sent.",
-    description:
-      "Recorded Stellar Testnet transactions demonstrate funding, successful settlement and expiry refunds.",
-  },
-];
 const nav = [
-  ["Proof studio", "#proof-lab", "Proof"],
-  ["Fund escrow", "#live-execution", "Fund"],
-  ["Manage escrow", "#escrow-lifecycle", "Manage"],
-  ["Network", "#network", "Network"],
-  ["Transactions", "#evidence", "Receipts"],
+  ["Live proof", "#attested", "Proof"],
+  ["Workspace", "#proof-lab", "Workspace"],
+  ["Manage", "#escrow-lifecycle", "Manage"],
+  ["Ledger", "#network", "Ledger"],
 ];
 const recordedTransactions: Transaction[] = [
   ...evidence.transactions,
   ...aiEvidence.transactions,
   ...lifecycleEvidence.transactions,
+  ...attestedRecords.approve.transactions,
+  ...attestedRecords.reject.transactions,
 ].sort((a, b) => b.ledger - a.ledger);
 
 export default function Home() {
@@ -170,31 +130,6 @@ export default function Home() {
       window.removeEventListener("focus", checkWallet);
     };
   }, [gateSession]);
-  const [scene, setScene] = useState(0);
-  const [autoplay, setAutoplay] = useState(true);
-  const [motionAllowed, setMotionAllowed] = useState(false);
-  const [pageVisible, setPageVisible] = useState(true);
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setMotionAllowed(!preference.matches);
-    updatePreference();
-    preference.addEventListener("change", updatePreference);
-    const updateVisibility = () => setPageVisible(!document.hidden);
-    updateVisibility();
-    document.addEventListener("visibilitychange", updateVisibility);
-    return () => {
-      preference.removeEventListener("change", updatePreference);
-      document.removeEventListener("visibilitychange", updateVisibility);
-    };
-  }, []);
-  useEffect(() => {
-    if (!autoplay || !motionAllowed || !pageVisible || gateOpen) return;
-    const timer = window.setTimeout(
-      () => setScene((scene + 1) % scenes.length),
-      11000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [scene, autoplay, motionAllowed, pageVisible, gateOpen]);
   const [activeTab, setActiveTab] = useState<
     "all" | "funding" | "settlement" | "refund"
   >("all");
@@ -257,8 +192,6 @@ export default function Home() {
       setCopyState("error");
     }
   }
-  const selected = scenes[scene];
-  const playing = autoplay && motionAllowed && !gateOpen;
   const transactions = recordedTransactions.filter((tx) => {
     const category =
       /\brefund\b/i.test(tx.label) && !/\bfund\b/i.test(tx.label)
@@ -275,15 +208,14 @@ export default function Home() {
     );
   });
   return (
-    <main className="dashboard-shell">
-      <CinematicMotion scene={scene} />
+    <main className="dashboard-shell ae-site">
       {gateOpen && (
         <AgentGate onGuest={enterGuest} onVerified={enterVerified} />
       )}
       <a className="skip-link" href="#proof-lab">
         Skip to proof lab
       </a>
-      <header className="topbar">
+      <header className="topbar ae-topbar">
         <a className="brand" href="#overview" aria-label="AgentEscrow overview">
           <span className="brand-mark">
             <SiteIcon name="mark" size={25} />
@@ -292,7 +224,7 @@ export default function Home() {
             Agent<span>Escrow</span>
           </span>
         </a>
-        <nav className="main-nav" aria-label="Main navigation">
+        <nav className="main-nav ae-nav" aria-label="Main navigation">
           {nav.map(([label, href, compact]) => (
             <a
               key={href}
@@ -341,283 +273,95 @@ export default function Home() {
           </span>
         </div>
       </header>
+      <EscrowHero />
       <section
-        id="overview"
-        className={`wallpaper-hero cinematic-hero wallpaper-${scene} ${playing && pageVisible ? "cinematic-playing" : ""}`}
-        aria-label="AgentEscrow story"
+        className="ae-evidence-bar"
+        aria-label="Recorded protocol evidence"
       >
-        <div className="wallpaper-backdrop" aria-hidden="true" />
-        <div className="wallpaper-topline">
+        <a href="#evidence">
+          <strong>{recordedTransactions.length}</strong>
           <span>
-            <SiteIcon name="network" size={16} /> Stellar Testnet
+            Confirmed Testnet transactions{" "}
+            <SiteIcon name="external" size={14} />
           </span>
+        </a>
+        <a
+          href="https://github.com/Manu577228/AgentEscrow/actions/runs/52620748830"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <strong>16/16</strong>
           <span>
-            <SiteIcon name="lock" size={15} /> Non-custodial wallet signing
+            Rust contract tests <SiteIcon name="external" size={14} />
           </span>
-        </div>
-        <div className="hero-content">
-          <div className="wallpaper-body">
-            <p className="wallpaper-kicker">
-              <span />
-              The payment layer for autonomous work
-            </p>
-            <h1>
-              <span className="cinema-title-mask">
-                <span className="cinema-title-word">Work.</span>
-              </span>{" "}
-              <span className="cinema-title-mask">
-                <span className="cinema-title-word">Proven.</span>
-              </span>
-              <br />
-              <span className="cinema-title-mask">
-                <i className="cinema-title-word">Paid.</i>
-              </span>
-            </h1>
-            <p className="wallpaper-description">
-              Pay agents for agreed digital artifacts, not promises. Lock
-              Testnet XLM, release payment on exact-byte proof, or recover funds
-              at expiry. Soroban enforces the terms.
-            </p>
-            <div className="wallpaper-actions">
-              <a href="#proof-lab" className="wallpaper-primary">
-                Launch proof studio <SiteIcon name="arrow" size={20} />
-              </a>
-              <a href="#escrow-lifecycle" className="wallpaper-secondary">
-                Manage existing escrow <SiteIcon name="release" size={18} />
-              </a>
-            </div>
-            <div className="hero-trustline">
-              <span>
-                <SiteIcon name="hash" size={16} /> SHA-256
-              </span>
-              <span>
-                <SiteIcon name="proof" size={16} /> Soroban
-              </span>
-              <a href="#evidence">
-                <SiteIcon name="activity" size={16} />{" "}
-                {recordedTransactions.length} recorded transactions{" "}
-                <SiteIcon name="external" size={13} />
-              </a>
-              <a href="/demo">
-                <SiteIcon name="play" size={16} /> 60-second judge demo{" "}
-                <SiteIcon name="external" size={13} />
-              </a>
-            </div>
-          </div>
-          <div className="hero-art-frame" aria-hidden="true">
-            <CinematicArtwork scene={scene} />
-            <div className="hero-sweep" />
-            <span className="hero-art-corner hero-art-corner-top" />
-            <span className="hero-art-corner hero-art-corner-bottom" />
-          </div>
-          <div className="hero-phase" data-scene={scene}>
-            <span className="phase-index">
-              {String(scene + 1).padStart(2, "0")} /{" "}
-              {String(scenes.length).padStart(2, "0")} · {selected.kicker}
-            </span>
-            <strong>
-              {selected.first} <span>{selected.accent}</span>
-            </strong>
-            <p>{selected.description}</p>
-          </div>
-        </div>
-        <div className="wallpaper-footer">
-          <fieldset
-            className="wallpaper-selector"
-            aria-label="Choose homepage scene"
-          >
-            {scenes.map((item, i) => (
-              <button
-                type="button"
-                key={item.label}
-                aria-label={item.label}
-                className={`wallpaper-choice ${scene === i ? "active" : ""} ${playing && pageVisible ? "autoplay-active" : ""}`}
-                onClick={() => {
-                  setScene(i);
-                  setAutoplay(false);
-                }}
-                aria-pressed={scene === i}
-              >
-                <span>0{i + 1}</span>
-                <strong>{item.label}</strong>
-              </button>
-            ))}
-          </fieldset>
-          <div className="wallpaper-navigation">
-            <button
-              type="button"
-              aria-label={
-                playing
-                  ? "Pause automatic wallpaper changes"
-                  : "Resume automatic wallpaper changes"
-              }
-              aria-pressed={playing}
-              disabled={!motionAllowed}
-              onClick={() => {
-                if (playing) setAutoplay(false);
-                else setAutoplay(true);
-              }}
-            >
-              <SiteIcon name={playing ? "pause" : "play"} size={18} />
-            </button>
-            <button
-              type="button"
-              aria-label="Previous scene"
-              onClick={() => {
-                setScene((s) => (s + scenes.length - 1) % scenes.length);
-                setAutoplay(false);
-              }}
-            >
-              <SiteIcon name="left" size={20} />
-            </button>
-            <button
-              type="button"
-              aria-label="Next scene"
-              onClick={() => {
-                setScene((s) => (s + 1) % scenes.length);
-                setAutoplay(false);
-              }}
-            >
-              <SiteIcon name="right" size={20} />
-            </button>
-          </div>
-        </div>
+        </a>
+        <a
+          href="https://github.com/Manu577228/AgentEscrow/pull/32"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <strong>29/29</strong>
+          <span>
+            SDK regression tests <SiteIcon name="external" size={14} />
+          </span>
+        </a>
+        <a
+          href={contractExplorer + evidence.contractId}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <strong>v2</strong>
+          <span>
+            Deployed Soroban contract <SiteIcon name="external" size={14} />
+          </span>
+        </a>
       </section>
-
-      <nav className="command-deck" aria-label="Escrow shortcuts">
-        <a href="#proof-lab" className="command-tile">
-          <span className="command-icon">
-            <SiteIcon name="hash" size={24} />
-          </span>
-          <span>
-            <strong>Prepare an artifact</strong>
-            <small>Generate or compare an exact SHA-256 commitment.</small>
-          </span>
-          <SiteIcon name="arrow" size={20} />
-        </a>
-        <a href="#live-execution" className="command-tile">
-          <span className="command-icon">
-            <SiteIcon name="lock" size={24} />
-          </span>
-          <span>
-            <strong>Fund an agreement</strong>
-            <small>Connect Testnet wallet and review the simulated fee.</small>
-          </span>
-          <SiteIcon name="arrow" size={20} />
-        </a>
-        <a href="#escrow-lifecycle" className="command-tile">
-          <span className="command-icon">
-            <SiteIcon name="release" size={24} />
-          </span>
-          <span>
-            <strong>Settle or recover</strong>
-            <small>
-              Import a receipt, prove work or claim an expiry refund.
-            </small>
-          </span>
-          <SiteIcon name="arrow" size={20} />
-        </a>
-      </nav>
-
-      <ProofToPayStudio />
-
-      <section
-        className="protocol-showcase"
-        aria-labelledby="protocol-showcase-heading"
-      >
-        <div>
-          <p className="eyebrow">
-            <SiteIcon name="network" size={17} /> Interactive protocol
-          </p>
-          <h2 id="protocol-showcase-heading">
-            Two agents. <span>One agreement.</span>
-          </h2>
+      <AttestedShowcase />
+      <section className="ae-mode-section" aria-label="Escrow modes">
+        <div className="ae-section-heading">
+          <div>
+            <p className="ae-overline">Two ways to verify work</p>
+            <h2>Choose your agreement.</h2>
+          </div>
           <p>
-            Explore each step of the escrow protocol. The illustration is
-            separate from actual on-chain state.
+            Known deliverables use exact-byte proof. New results use a
+            designated verifier and an agreed validation policy.
           </p>
-          <fieldset
-            className="protocol-scene-buttons"
-            aria-label="Choose protocol phase"
-          >
-            {scenes.map((s, i) => (
-              <button
-                type="button"
-                key={s.label}
-                aria-pressed={scene === i}
-                onClick={() => {
-                  setScene(i);
-                  setAutoplay(false);
-                }}
-              >
-                {s.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              aria-label={
-                playing ? "Pause protocol animation" : "Play protocol animation"
-              }
-              disabled={!motionAllowed}
-              onClick={() => {
-                setAutoplay(!playing);
-              }}
-            >
-              <SiteIcon name={playing ? "pause" : "play"} size={15} />
-            </button>
-          </fieldset>
         </div>
-        <AgentCircuit scene={scene} playing={playing && pageVisible} />
-      </section>
-
-      <section className="statement-section" aria-labelledby="statement-title">
-        <div className="statement-lead">
-          <p className="eyebrow">
-            <SiteIcon name="activity" size={17} /> The verification record
-          </p>
-          <h2 id="statement-title">
-            Trust less.
-            <br /> <span>Verify more.</span>
-          </h2>
-          <p className="statement-sub">
-            A recorded Testnet contract, exact-byte commitments, and
-            independently inspectable settlement.
-          </p>
-          <a href="#network" className="text-link">
-            Inspect the contract <SiteIcon name="arrow" size={18} />
+        <div className="ae-mode-grid">
+          <a className="ae-mode-card" href="#proof-lab">
+            <span className="ae-mode-icon">
+              <SiteIcon name="hash" size={30} />
+            </span>
+            <div>
+              <h3>HashMatch</h3>
+              <p>
+                Commit the expected bytes, fund using your Testnet wallet, then
+                prove or refund.
+              </p>
+              <span>
+                Open wallet workspace <SiteIcon name="arrow" size={18} />
+              </span>
+            </div>
+          </a>
+          <a className="ae-mode-card ae-mode-dark" href="#attested">
+            <span className="ae-mode-icon">
+              <SiteIcon name="proof" size={30} />
+            </span>
+            <div>
+              <h3>Attested</h3>
+              <p>
+                Fund an agreed task before delivery. Verify the result against
+                your policy.
+              </p>
+              <span>
+                Explore recorded execution <SiteIcon name="arrow" size={18} />
+              </span>
+            </div>
           </a>
         </div>
-        <div className="statement-metrics">
-          <Metric
-            icon="layers"
-            label="Soroban contract"
-            value={contract ? `v${contract.version}` : "v2"}
-            detail={contract ? "Live RPC observation" : "Previously verified"}
-          />
-          <Metric
-            icon="code"
-            label="Rust contract tests"
-            value="14 / 14"
-            detail="Recorded passing tests"
-          />
-          <Metric
-            icon="proof"
-            label="Recorded transactions"
-            value={`${recordedTransactions.length} / ${recordedTransactions.length}`}
-            detail="Testnet success"
-          />
-          <Metric
-            icon="lock"
-            label="Locked obligations"
-            value={
-              contract
-                ? `${Number(contract.lockedTotalStroops) / 1e7} XLM`
-                : "0 XLM"
-            }
-            detail={contract ? "Live ledger read" : "Previously observed"}
-          />
-        </div>
       </section>
+      <ProofToPayStudio />
 
       <section
         id="network"
@@ -809,7 +553,7 @@ export default function Home() {
                   <SiteIcon name="bytes" /> On-chain transaction evidence
                 </h3>
                 <p className="panel-note">
-                  Recorded Testnet evidence · December 18–20, 2026
+                  Recorded Testnet evidence · December 18–30, 2026
                 </p>
               </div>
               <span className="status-chip is-verified">
@@ -983,8 +727,8 @@ export default function Home() {
           </div>
         </div>
         <p className="footer-note">
-          Testnet-only prototype. Public hash proof verifies exact bytes, not AI
-          output quality or provenance.
+          Testnet-only prototype. HashMatch verifies exact bytes; Attested
+          trusts the chosen verifier. Neither proves AI authorship.
         </p>
         <div className="footer-links">
           <a
