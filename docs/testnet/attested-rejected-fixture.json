@@ -1,0 +1,154 @@
+{
+  "schema": "agentescrow-attested-testnet-v1",
+  "network": "Stellar Testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO",
+  "workerMode": "invalid-fixture",
+  "roles": {
+    "client": "GBVDF5KQLZY343C3DM2IM5T6GVPX4W2BTSXBR53HEJKSN7XY4NNIFUUC",
+    "worker": "GDKKWOAU3CDPWAIJJA35HVP26GSIMXFFTPDGT5TAGBVLZSB74LPDHTBE",
+    "verifier": "GDYHB6LRQV2BJ7AXLG6XERXTEMETT5VVCZZL3YWJHDHEGBQ37KMN7GX5"
+  },
+  "transactions": [
+    {
+      "label": "Fund attested task",
+      "role": "client",
+      "hash": "6498f8193c144b293f01d5f27d5bc18addda07031986f25fb087fcbc41b2e86d",
+      "status": "SUCCESS",
+      "ledger": 6511362
+    },
+    {
+      "label": "Worker commits delivered result",
+      "role": "worker",
+      "hash": "244cd778950a01a428ffbb8dd2c0e47cbc067ada824eb6daebe9a108ddb4d1c6",
+      "status": "SUCCESS",
+      "ledger": 6511363
+    },
+    {
+      "label": "Verifier rejects and refunds",
+      "role": "verifier",
+      "hash": "e7cc713d83b79829f71d05547dc34e089b1d732682fda8b5a6bd6b9f17852608",
+      "status": "SUCCESS",
+      "ledger": 6511364
+    }
+  ],
+  "phases": [
+    {
+      "phase": "funded",
+      "taskId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "taskSha256": "e3b88b1fb83fa2380f23f5fe129fa62d2e7291b940b239d7067a2cc30f3bdf7b",
+      "observedAt": "2026-12-29T21:41:14.247Z"
+    },
+    {
+      "phase": "worker-started",
+      "taskId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "observedAt": "2026-12-29T21:41:14.249Z"
+    },
+    {
+      "phase": "worker-completed",
+      "taskId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+      "artifactBytes": 221,
+      "observedAt": "2026-12-29T21:41:14.251Z"
+    },
+    {
+      "phase": "submitted",
+      "taskId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+      "observedAt": "2026-12-29T21:41:18.258Z"
+    },
+    {
+      "phase": "verified",
+      "taskId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "report": {
+        "policy": "public-invoice-reconciliation-v1",
+        "requestId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+        "taskSha256": "e3b88b1fb83fa2380f23f5fe129fa62d2e7291b940b239d7067a2cc30f3bdf7b",
+        "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+        "decision": "reject",
+        "checks": {
+          "exactSchema": true,
+          "taskId": true,
+          "currency": true,
+          "invoiceCount": true,
+          "totalStroops": true,
+          "paidStroops": true,
+          "outstandingStroops": false
+        }
+      },
+      "reportSha256": "7081fddc8239668eca19566d6fe29b5aa951d4343c0da437563da338de36147e",
+      "acceptedOutput": null,
+      "observedAt": "2026-12-29T21:41:18.260Z"
+    },
+    {
+      "phase": "terminal",
+      "taskId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "status": "Rejected",
+      "observedAt": "2026-12-29T21:41:24.936Z"
+    }
+  ],
+  "note": "Disposable demo accounts controlled by one operator. Not proof of independent verifier operation or AI authorship.",
+  "faucetFunding": {
+    "client": "ad4af85fd96ac8868b99ee0ccf9b085e6b5a1772d28002c6cf8b316bf2b0d759",
+    "worker": "90b5035d4b30a76f8aa4c3c7f1552f8194136176ecbc6bb4310035b129ba39e3",
+    "verifier": "f8c15547cd15a84c5bc2df67d014d2720eaddeb99edec9683360cc7215415997"
+  },
+  "task": {
+    "protocol": "public-invoice-reconciliation-v1",
+    "network": "stellar-testnet",
+    "requestId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+    "client": "GBVDF5KQLZY343C3DM2IM5T6GVPX4W2BTSXBR53HEJKSN7XY4NNIFUUC",
+    "worker": "GDKKWOAU3CDPWAIJJA35HVP26GSIMXFFTPDGT5TAGBVLZSB74LPDHTBE",
+    "verifier": "GDYHB6LRQV2BJ7AXLG6XERXTEMETT5VVCZZL3YWJHDHEGBQ37KMN7GX5",
+    "amountStroops": "1000000",
+    "submitDeadline": 1798581061,
+    "reviewDeadline": 1798581361,
+    "currency": "XLM",
+    "invoices": [
+      {
+        "id": "INV-A",
+        "dueStroops": "121250003",
+        "paidStroops": "21110001"
+      },
+      {
+        "id": "INV-B",
+        "dueStroops": "75750007",
+        "paidStroops": "75750007"
+      },
+      {
+        "id": "INV-C",
+        "dueStroops": "43999999",
+        "paidStroops": "0"
+      }
+    ]
+  },
+  "wrongEvidenceSimulation": {
+    "status": "EXPECTED_CONTRACT_REJECTION",
+    "expectedError": "EvidenceMismatch (10)",
+    "submitted": false
+  },
+  "final": {
+    "status": "Rejected",
+    "report": {
+      "policy": "public-invoice-reconciliation-v1",
+      "requestId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "taskSha256": "e3b88b1fb83fa2380f23f5fe129fa62d2e7291b940b239d7067a2cc30f3bdf7b",
+      "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+      "decision": "reject",
+      "checks": {
+        "exactSchema": true,
+        "taskId": true,
+        "currency": true,
+        "invoiceCount": true,
+        "totalStroops": true,
+        "paidStroops": true,
+        "outstandingStroops": false
+      }
+    },
+    "reportSha256": "7081fddc8239668eca19566d6fe29b5aa951d4343c0da437563da338de36147e",
+    "acceptedOutput": null,
+    "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+    "taskSha256": "e3b88b1fb83fa2380f23f5fe129fa62d2e7291b940b239d7067a2cc30f3bdf7b",
+    "recipient": "GBVDF5KQLZY343C3DM2IM5T6GVPX4W2BTSXBR53HEJKSN7XY4NNIFUUC"
+  }
+}

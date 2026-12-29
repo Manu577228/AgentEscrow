@@ -1,7 +1,8 @@
 # AgentEscrow Testnet integration
 
-This package contains a live, Testnet-only JavaScript SDK demo. It does not use
-Mainnet, paid RPCs, AI models, or production credentials. It uses the official
+This package contains live, Testnet-only JavaScript SDK demos. They do not use
+Mainnet, paid RPCs or production credentials. The original deterministic demo
+does not use AI models; the optional attested runner can use a local Ollama model. It uses the official
 Stellar JavaScript SDK 17.5.0, a fixed Testnet RPC and the official native XLM
 Stellar Asset Contract.
 
@@ -35,8 +36,10 @@ If an invocation times out, inspect its actual status before attempting another
 operation. A contract ID and exact transaction hashes are proof of network
 execution, not proof of production safety.
 
-The attested verification path is covered by local tests, not this script.
-AI orchestration, wallet UI, x402, and a reusable typed SDK remain future work.
+The original script does not exercise attested verification. Use the new
+[attested runner and read-only verifier](../../docs/ATTESTED_TASK_DEMO.md)
+for the complementary fund-before-work flow. A reusable typed public SDK and
+x402 integration remain future work.
 
 
 ## Bounded client/worker integration (in progress)
@@ -59,3 +62,23 @@ without a precommitted expected digest; they require a separate attested flow.
 The `testnet:demo` script now creates a bounded v1 task manifest from exact public task and expected artifact bytes, uses the client signer to fund the matching Soroban HashMatch agreement, calls the worker adapter with explicit proof approval, and uses the worker signer to submit the actual artifact bytes for on-chain settlement. It then checks the confirmed `Settled` state, and separately checks an expired agreement's refund. It writes the manifest and public transaction hashes to the optional evidence JSON file. This is a deterministic public fixture, **not** an AI-generated artifact or a general-purpose autonomous task runner. The two identities are disposable Testnet accounts; never use production keys.
 
 Run `npm test` for offline validation. To run the full network demo from the repository root use `make testnet-demo` after installing the pinned Rust/Stellar tools; public Testnet and Friendbot availability are required. Do not claim a new confirmed settlement until the script finishes and the transaction hashes are checked.
+
+## Fund before work: attested SDK
+
+Use `runAttestedInvoiceTask` from `attested-task.mjs` with a caller-provided
+worker adapter. The runner verifies all agreement terms and funded state before
+requesting the result. A deterministic off-chain verifier binds its checks to the
+task and evidence hashes. The chosen verifier signs approval or rejection on
+Soroban; the model does not control any signer. The contract trusts that verifier.
+
+Run the fixed Testnet deployment with disposable faucet-funded accounts (no user
+keys or real funds), e.g. after starting a local Ollama model:
+
+```bash
+AGENTESCROW_CONFIRM_TESTNET=YES AGENTESCROW_DEMO_OUTPUT=/tmp/attested-live.json npm run testnet:attested -- ollama
+```
+
+Use `external-stdin` to paste one JSON result after funding, `fixture` for a
+deterministic positive case, or `invalid-fixture` for an intentional one-stroop
+error. Use a new output path each time. See [the demo guide](../../docs/ATTESTED_TASK_DEMO.md)
+for verified receipts, limits, recovery and read-only verification.

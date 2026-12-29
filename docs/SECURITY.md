@@ -32,6 +32,21 @@ assumptions, public artifact size, archival handling and unsupported scenarios.
 Desktop and mobile Testnet wallet execution have been tested end to end on real devices by the project author. This is developer-reported verification, not an independent security assessment. No production audit is claimed. Independent security
 review is required before use with real funds.
 
+## Attested task SDK
+
+- The task manifest commits to public input, requested policy, amount, roles and deadlines;
+  it does not commit to a precomputed expected output hash. No private signing material
+  is supplied to the worker callback or stored in public evidence.
+- The selected verifier recomputes integer invoice totals and binds its policy report
+  to the exact worker digest. Malformed, substituted or incorrect output cannot cause
+  approval through this policy. A transport failure does not authorize payment.
+- The contract verifies the designated verifier's authorization, not invoice arithmetic
+  or AI authorship. A dishonest verifier can still make an incorrect decision. Demo
+  identities are distinct but controlled by one operator. Worker failure leaves the
+  agreement eligible for permissionless deadline refund; disposable keys are not persisted.
+- Only synthetic public inputs and assets are supported in the demo. Do not submit
+  real invoices, confidential data, personal information or Mainnet credentials.
+
 ## AgentGate local session
 
 - Camera access is explicitly opt-in, silent and local. MediaPipe WASM is served

@@ -357,6 +357,73 @@ fn attested_approval_binds_exact_evidence_and_report() {
 }
 
 #[test]
+fn outsider_cannot_submit_attested_evidence() {
+    let f = Fixture::new();
+    f.create(&f.attested_terms());
+    let evidence = f.hash(7);
+    assert!(f
+        .api()
+        .mock_auths(&[MockAuth {
+            address: &f.outsider,
+            invoke: &MockAuthInvoke {
+                contract: &f.contract,
+                fn_name: "submit",
+                args: (&f.client, &f.id, &evidence).into_val(&f.env),
+                sub_invokes: &[],
+            },
+        }])
+        .try_submit(&f.client, &f.id, &evidence)
+        .is_err());
+    assert_eq!(f.api().get(&f.client, &f.id).status, Status::Funded);
+    f.assert_balances(INITIAL_BALANCE - STAKE, 0, STAKE);
+}
+
+#[test]
+fn attestation_authorization_cannot_be_replayed_for_another_agreement() {
+    let f = Fixture::new();
+    let other = f.hash(11);
+    let evidence = f.hash(7);
+    let verdict = f.hash(8);
+    f.create(&f.attested_terms());
+    f.create_for(&f.client, &other, &f.attested_terms());
+    f.submit(&evidence);
+    f.api()
+        .mock_auths(&[MockAuth {
+            address: &f.worker,
+            invoke: &MockAuthInvoke {
+                contract: &f.contract,
+                fn_name: "submit",
+                args: (&f.client, &other, &evidence).into_val(&f.env),
+                sub_invokes: &[],
+            },
+        }])
+        .submit(&f.client, &other, &evidence);
+    assert!(f
+        .api()
+        .mock_auths(&[MockAuth {
+            address: &f.verifier,
+            invoke: &MockAuthInvoke {
+                contract: &f.contract,
+                fn_name: "resolve",
+                args: (&f.client, &f.id, &evidence, &verdict, true).into_val(&f.env),
+                sub_invokes: &[],
+            },
+        }])
+        .try_resolve(&f.client, &other, &evidence, &verdict, &true)
+        .is_err());
+    f.assert_balances(INITIAL_BALANCE - STAKE * 2, 0, STAKE * 2);
+    assert_eq!(f.resolve(&evidence, &verdict, true).status, Status::Settled);
+    assert_eq!(f.api().get(&f.client, &other).status, Status::Submitted);
+    f.assert_balances(INITIAL_BALANCE - STAKE * 2, STAKE, STAKE);
+    f.env.mock_all_auths();
+    assert_eq!(
+        f.api().resolve(&f.client, &other, &evidence, &verdict, &false).status,
+        Status::Rejected
+    );
+    f.assert_balances(INITIAL_BALANCE - STAKE, STAKE, 0);
+}
+
+#[test]
 fn attested_rejection_refunds_and_is_terminal() {
     let f = Fixture::new();
     f.create(&f.attested_terms());
