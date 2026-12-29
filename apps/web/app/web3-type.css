@@ -1,0 +1,101 @@
+/* Experimental Web3 typography. Readable transaction data remains monospace. */
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&family=Tektur:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --body: "Inter", Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --tech: "Tektur", "Chakra Petch", sans-serif;
+}
+.ae-site .brand-name,
+.ae-site .footer-brand strong {
+  font-family: var(--tech);
+  font-weight: 700;
+  letter-spacing: -.065em;
+}
+.ae-site .m2-title {
+  font-family: "Syne", var(--display);
+  font-weight: 800;
+  font-size: clamp(3.35rem, 9.3vw, 9.5rem);
+  letter-spacing: -.095em;
+  line-height: .89;
+  text-transform: uppercase;
+  max-width: 100%;
+}
+.ae-site .m2-title-line {
+  padding: .08em .09em .16em 0;
+  margin-bottom: -.13em;
+}
+.ae-site .m2-title-line:nth-child(2) > span {
+  color: #087b3c;
+}
+.ae-site .m2-kicker,
+.ae-site .ae-overline,
+.ae-site .eyebrow,
+.ae-site .journey-label,
+.ae-site .field-caption {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.ae-site .m2-kicker::after {
+  content: " / PROTOCOL 001";
+  color: #7d8980;
+  font-size: .85em;
+}
+.ae-site .ae-section-heading h2,
+.ae-site .section-intro h2,
+.ae-site .journey-explainer h2,
+.ae-site .ae-mode-card h3 {
+  font-family: "Syne", var(--display);
+  font-weight: 800;
+  letter-spacing: -.075em;
+}
+.ae-site .journey-node > strong,
+.ae-site .journey-verifier-head strong,
+.ae-site .journey-amount,
+.ae-site .journey-state,
+.ae-site .status-chip {
+  font-family: var(--tech);
+  letter-spacing: -.035em;
+}
+.ae-site .code-field,
+.ae-site .tx-link,
+.ae-site .journey-value,
+.ae-site .journey-report-note,
+.ae-site .metric-value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ae-site .ae-topbar {
+  border-radius: 18px;
+  backdrop-filter: blur(28px) saturate(160%);
+}
+.ae-site .m2-link,
+.ae-site .ae-mode-card,
+.ae-site .glass-panel,
+.ae-site .journey-node {
+  transition: transform .65s cubic-bezier(.22,1,.36,1), box-shadow .65s cubic-bezier(.22,1,.36,1), border-color .4s ease, background .4s ease;
+}
+.ae-site .ae-mode-card:hover {
+  transform: translateY(-6px);
+}
+.ae-site .m2-title-line > span {
+  transform-origin: 0 100%;
+}
+@media (max-width: 700px) {
+  .ae-site .m2-title {
+    font-size: clamp(2.45rem, 10.5vw, 5.5rem);
+    letter-spacing: -.085em;
+    line-height: .96;
+  }
+  .ae-site .m2-kicker::after { display: none; }
+  .ae-site .m2-intro { min-width: 0; }
+  .ae-site .m2-title-line { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ae-site .m2-link,
+  .ae-site .ae-mode-card,
+  .ae-site .glass-panel,
+  .ae-site .journey-node { transition: none; }
+}
