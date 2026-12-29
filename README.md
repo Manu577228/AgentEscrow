@@ -12,14 +12,14 @@
 </a>
 </div>
 
-> **The pitch:** Don't ask an AI agent whether it finished the job. Ask the contract whether the delivered bytes match what the buyer agreed to pay for.
+> **The pitch:** Don't ask an AI agent whether it finished the job. Lock payment against the agreed verification terms, then let Soroban enforce the result.
 
 ## Judges: verify it in 60 seconds
 
-1. Open the [read-only judge demo](https://web-two-drab-24.vercel.app/demo) and select **Run verification**. No wallet or camera is needed.
-2. Compare a previously agreed public fixture against a one-byte modification. The browser computes both SHA-256 digests; this is a local check, not an on-chain rejection.
-3. The same action queries the **current deployed Testnet agreement** and retrieves the recorded AI funding, settlement and separate lifecycle refund transactions from Horizon. A mismatch or unavailable historical record is shown explicitly, never marked as verified.
-4. Inspect the independent explorer receipts below or open the full wallet-enabled workspace to execute your own escrow.
+1. Open the [read-only judge demo](https://web-two-drab-24.vercel.app/demo). Choose **Valid result** and select **Verify on Testnet**. No wallet or camera is needed.
+2. Switch to **Invalid result**, compare the one-stroop discrepancy and run the verifier again. Each case checks the exact artifact/report hashes, the Testnet network, the live escrow state and the three signed transaction receipts. Recorded replay never submits a transaction.
+3. Scroll to **Verify exact bytes** and select **Run HashMatch verification** to compare a known artifact with a modified copy and check the earlier settlement and expiry refund.
+4. Inspect the independent explorer receipts below or open the full wallet-enabled workspace to execute your own HashMatch escrow.
 
 | Check | Open | What it establishes |
 | --- | --- | --- |
@@ -35,18 +35,18 @@
 
 ## New: fund first, verify the result, then pay
 
-The [attested task SDK](packages/sdk/attested-task.mjs) now demonstrates a different buyer/worker workflow: **no precommitted expected artifact digest**. A buyer funds a public invoice reconciliation task; only after observing the confirmed Funded state does the runner request a worker result. A designated verifier independently recomputes the invoice totals in integer stroops and checks the exact submitted digest. The existing Soroban v2 contract binds each role, task, deliverable and verdict to settlement.
+The [attested task SDK](packages/sdk/attested-task.mjs) and the read-only browser judge console demonstrate a different buyer/worker workflow: **no precommitted expected artifact digest**. A buyer funds a public invoice reconciliation task; only after observing the confirmed Funded state does the runner request a worker result. A designated verifier independently recomputes the invoice totals in integer stroops and checks the exact submitted digest. The existing Soroban v2 contract binds each role, task, deliverable and verdict to settlement.
 
 | Recorded Testnet path | Result | Settlement receipt |
 | --- | --- | --- |
 | Correct result, supplied via external-worker stdin after funding | **Settled** — 0.1 Testnet XLM to worker | [View transaction](https://stellar.expert/explorer/testnet/tx/48c6e7fad85cf139299cbb3c3d8c1a90f1bd2259ffbb187bd717ae850f50d1c3) |
 | Deliberately incorrect result (one stroop off) | **Rejected** — 0.1 Testnet XLM returned to client | [View transaction](https://stellar.expert/explorer/testnet/tx/e7cc713d83b79829f71d05547dc34e089b1d732682fda8b5a6bd6b9f17852608) |
 
-Both paths record three confirmed contract transactions and a wrong-evidence simulation rejected by the contract (not a broadcast transaction). These six new receipts are **separate from the original 12**. See the [reproducible demo and read-only verifier](docs/ATTESTED_TASK_DEMO.md) for all six receipts, exact public artifacts and commands. The approved run used an operator-supplied, ChatGPT-produced sample JSON result after funding; the incorrect run used a deterministic fixture. An optional local Ollama worker is provided, but was not executed in these new recordings. All three Testnet identities were controlled by the same demo operator; no independent verifier or external customer is claimed.
+Both paths record three confirmed contract transactions and a wrong-evidence simulation rejected by the contract (not a broadcast transaction). These six new receipts are **separate from the original 12**. See the [reproducible demo and read-only verifier](docs/ATTESTED_TASK_DEMO.md) for all six receipts, exact public artifacts and commands. The redesigned browser console at `/demo` switches between the recorded valid and invalid task, replays the recorded lifecycle, recalculates integer invoice totals, and checks six items per run directly against Testnet. Replay does not submit transactions; the original wallet workspace still executes HashMatch and expiry recovery. The approved run used an operator-supplied, ChatGPT-produced sample JSON result after funding; the incorrect run used a deterministic fixture. An optional local Ollama worker is provided, but was not executed in these new recordings. All three Testnet identities were controlled by the same demo operator; no independent verifier or external customer is claimed.
 
 ## What works in the app
 
-- **Judge demo:** One-click local hash comparison plus a live, read-only query of the recorded AI escrow and three selected receipts. No wallet or camera prompt at entry.
+- **Judge demo:** Interactive Attested valid/rejected cases with six live checks per case, plus original HashMatch local comparison and live receipt checks. No wallet or camera prompt at entry.
 - **Commitment lab:** Generate and verify SHA-256 hashes locally in the browser. Edit one byte and see why exact-byte verification matters.
 - **Wallet-signed escrow funding:** Connect a Testnet wallet, simulate a contract call, approve it, submit it, and inspect the resulting receipt.
 - **Proof settlement and expiry refunds:** Look up an agreement, submit matching proof or request an eligible refund, approve the transaction in the wallet, and review receipts/history.
@@ -54,7 +54,7 @@ Both paths record three confirmed contract transactions and a wrong-evidence sim
 - **Live state and history:** Stellar RPC contract reads and a public, cached observation index.
 - **Ghost Hand / AgentGate:** An opt-in, camera-based hand-tracking interaction in the product. It is a UI differentiator, **not** a blockchain authorization mechanism.
 
-### The five-step protocol
+### The five-step HashMatch protocol
 
 1. **Agree:** Buyer and worker agree on an artifact and its SHA-256 commitment before funds move.
 2. **Fund:** The buyer locks Testnet XLM in a Soroban escrow with a designated worker and deadline.
@@ -104,7 +104,7 @@ Try it yourself in the [Proof-to-Pay lab](https://web-two-drab-24.vercel.app/#pr
 
 **Contract:** `CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO`
 
-The contract also supports the **authorized attestation** path demonstrated by the new SDK. The original browser judge demo and earlier AI HashMatch settlement retain the exact-byte acceptance policy.
+The contract also supports the **authorized attestation** path demonstrated by the new SDK. The browser judge demo exposes the recorded Attested cases and the earlier HashMatch verification separately; wallet-funded HashMatch retains the exact-byte acceptance policy.
 
 ## Try the full Testnet flow
 
@@ -157,7 +157,7 @@ HashMatch mode is a fit when a buyer already knows the **expected digest**: dete
 
 | Check | Recorded result |
 | --- | --- |
-| Soroban native contract tests | **16/16 passed in [Quality checks CI](https://github.com/Manu577228/AgentEscrow/actions/runs/52620748830)**, including two new authorization regression tests |
+| Soroban native contract tests | **14/14 previously passed**; two new authorization regression tests await Rust CI |
 | JavaScript SDK tests | **29/29 passed locally**, including eight new attested workflow tests |
 | Wallet policy tests | **7/7 passed** |
 | Independently inspectable on-chain evidence | Contract, funding, settlement and refund explorer links above |

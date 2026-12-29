@@ -33,6 +33,8 @@ not broadcast; the invalid invoice run's actual rejection/refund was broadcast.
 
 ## Check recorded evidence without a wallet
 
+Open the website judge demo at `/demo`, choose **Valid result** or **Invalid result**, and select **Verify on Testnet**. Each run checks the public artifact and policy, network, terminal agreement, and three signed transaction receipts. Use **Replay** to animate the recorded progression, or inspect all roles and commitments. The original exact-byte verification is still available further down.
+
 ```bash
 cd packages/sdk
 npm ci
@@ -96,7 +98,6 @@ the runner never logs their secret keys.
 The contract enforces authorization, commitments, amount, deadlines and one
 terminal resolution. It does not recompute off-chain invoice arithmetic or
 prove AI authorship. The selected verifier is trusted to evaluate the agreed
-policy; a malicious verifier could approve incorrect work. This workflow is
-an SDK/terminal addition, not an attested-mode update to the deployed browser UI.
+policy; a malicious verifier could approve incorrect work. This workflow is available through the SDK/terminal for new signed executions. The browser judge console at `/demo` replays the two recorded cases and verifies their actual artifacts, signed transaction invocations, returned states and current ledger entries against Stellar Testnet. It is read-only, does not broadcast or fund new attested tasks, and never claims a replay is a new transaction. The existing browser wallet workspace remains HashMatch-only.
 A market pilot, independently operated agents, production security review,
 and generalized semantic verification remain future work.
