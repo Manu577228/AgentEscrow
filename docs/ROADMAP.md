@@ -21,7 +21,7 @@
 
 ## Scope after that vertical slice
 - Client and worker agents with bounded authority.
-- Deterministic evidence verifier and explicit dispute/refund behavior.
+- Deterministic evidence verifier and explicit rejection/refund behavior (bounded invoice attested SDK demonstrated on Testnet; [evidence and runbook](ATTESTED_TASK_DEMO.md)).
 - Agent integration SDK and dashboard backed by actual transaction reads.
 - Optional x402/delegated smart-account integration only after feasibility review.
 - Add PostgreSQL recovery indexing (implemented for observed public agreements; full event ingestion remains optional); Redis/queue infra only if justified.
