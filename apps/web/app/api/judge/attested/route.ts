@@ -52,7 +52,7 @@ async function guarded(
     return {
       label,
       status: "unavailable",
-      detail: "Testnet data unavailable; no verification assumed.",
+      detail: "Testnet data unavailable. No verification assumed.",
     };
   } finally {
     if (timer) clearTimeout(timer);
@@ -151,7 +151,7 @@ export async function GET(request: Request) {
       sha(JSON.stringify(record.task)) === record.final.taskSha256 &&
       sha(JSON.stringify(record.final.report)) === record.final.reportSha256 &&
       arithmetic.valid === (selected === "approve"),
-    "Exact artifact and report hashes match; invoice totals recomputed using integers.",
+    "Exact artifact and report hashes match. Invoice totals recomputed using integers.",
   );
   const networkCheck = guarded("Testnet network", async () => {
     const network = await server.getNetwork();

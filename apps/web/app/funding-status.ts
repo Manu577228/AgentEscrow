@@ -56,7 +56,7 @@ export async function observeFunding(
     return {
       status: "pending",
       message:
-        "RPC status unavailable. Recheck this transaction; do not fund again yet.",
+        "RPC status unavailable. Recheck this transaction, but do not fund again yet.",
     };
   }
 }

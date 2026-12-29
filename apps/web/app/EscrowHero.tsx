@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MotionStage from "./MotionStage";
+import ScrollReveal from "./ScrollReveal";
 
 export default function EscrowHero() {
   return (
@@ -32,10 +33,11 @@ export default function EscrowHero() {
         </div>
       </div>
       <MotionStage />
+      <ScrollReveal />
       <div className="m2-under">
         <span>
-          Explore the stages or pause the choreography. Illustrative lifecycle ·
-          Testnet only.
+          Animated replay of recorded Testnet cases. No new transaction is
+          submitted.
         </span>
         <a href="#attested">See the real evidence</a>
       </div>

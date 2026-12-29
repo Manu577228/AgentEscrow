@@ -415,7 +415,7 @@ export default function LiveExecution({
       setStatus(observation.message);
     } catch {
       setStatus(
-        "RPC unavailable. The original transaction remains pending; try checking again.",
+        "RPC unavailable. The original transaction remains pending. Try checking again.",
       );
     } finally {
       lock.current = false;
@@ -750,7 +750,7 @@ export default function LiveExecution({
               <p>
                 Locks 0.1 Testnet XLM + network fees. Deadline: 10 minutes after
                 current ledger time. Refund after expiry requires a separate
-                contract call; not automatic.
+                contract call. It is not automatic.
               </p>
               <button
                 type="button"
