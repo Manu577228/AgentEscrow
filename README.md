@@ -157,7 +157,7 @@ HashMatch mode is a fit when a buyer already knows the **expected digest**: dete
 
 | Check | Recorded result |
 | --- | --- |
-| Soroban native contract tests | **14/14 previously passed**; two new authorization regression tests await Rust CI |
+| Soroban native contract tests | **16/16 passed in [Quality checks CI](https://github.com/Manu577228/AgentEscrow/actions/runs/52620748830)**, including two new authorization regression tests |
 | JavaScript SDK tests | **29/29 passed locally**, including eight new attested workflow tests |
 | Wallet policy tests | **7/7 passed** |
 | Independently inspectable on-chain evidence | Contract, funding, settlement and refund explorer links above |
