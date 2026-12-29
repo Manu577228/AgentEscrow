@@ -1,0 +1,181 @@
+{
+  "approve": {
+    "contractId": "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO",
+    "workerMode": "external-stdin",
+    "task": {
+      "protocol": "public-invoice-reconciliation-v1",
+      "network": "stellar-testnet",
+      "requestId": "48ac297d0c39b316e553dfb209184b3a177513cd3f5ee3dbe2b93caa6d817d87",
+      "client": "GBBLMSTIHJ6ALW5LYHAQXIKPFTNUBEAFJYQTVN2I6SDAQORVJ4YI26WL",
+      "worker": "GCFQYKI2255J4TMLLNG3QPQN2KHHPADZR27HL2KBMKDT7A3SAKXS4COU",
+      "verifier": "GA3QQ7BXAF5BHZ47YWP3CHPWRWQHK2ADUBY6ZYBGVIY3L3JFLXOPH4DC",
+      "amountStroops": "1000000",
+      "submitDeadline": 1798580996,
+      "reviewDeadline": 1798581296,
+      "currency": "XLM",
+      "invoices": [
+        {
+          "id": "INV-A",
+          "dueStroops": "121250003",
+          "paidStroops": "21110001"
+        },
+        {
+          "id": "INV-B",
+          "dueStroops": "75750007",
+          "paidStroops": "75750007"
+        },
+        {
+          "id": "INV-C",
+          "dueStroops": "43999999",
+          "paidStroops": "0"
+        }
+      ]
+    },
+    "transactions": [
+      {
+        "label": "Fund attested task",
+        "role": "client",
+        "hash": "fc8a5cb0b20e95a40a9d3c6ef15511f698ee58352a0441fd58e6b22c060213a7",
+        "status": "SUCCESS",
+        "ledger": 6511349
+      },
+      {
+        "label": "Worker commits delivered result",
+        "role": "worker",
+        "hash": "0d6f3a62ef22e911f38dd4eda54f9470458f29e2404d53a408b391ecc76bca56",
+        "status": "SUCCESS",
+        "ledger": 6511356
+      },
+      {
+        "label": "Verifier approves and settles",
+        "role": "verifier",
+        "hash": "48c6e7fad85cf139299cbb3c3d8c1a90f1bd2259ffbb187bd717ae850f50d1c3",
+        "status": "SUCCESS",
+        "ledger": 6511357
+      }
+    ],
+    "final": {
+      "status": "Settled",
+      "report": {
+        "policy": "public-invoice-reconciliation-v1",
+        "requestId": "48ac297d0c39b316e553dfb209184b3a177513cd3f5ee3dbe2b93caa6d817d87",
+        "taskSha256": "d9a8a1a4ec866a3bfccaaf9633e52d6177f9c09355ee854a773fef624a9f0c8a",
+        "evidenceSha256": "84a55e50169a33bbcde871486b3bd721f0551c83ff813e1187fc2ad69529e560",
+        "decision": "approve",
+        "checks": {
+          "exactSchema": true,
+          "taskId": true,
+          "currency": true,
+          "invoiceCount": true,
+          "totalStroops": true,
+          "paidStroops": true,
+          "outstandingStroops": true
+        }
+      },
+      "reportSha256": "4f69dbe66fad47183517df8d7e248c9176ce9322220096a329f417656e99f3e8",
+      "acceptedOutput": {
+        "taskId": "48ac297d0c39b316e553dfb209184b3a177513cd3f5ee3dbe2b93caa6d817d87",
+        "currency": "XLM",
+        "invoiceCount": 3,
+        "totalStroops": "241000009",
+        "paidStroops": "96860008",
+        "outstandingStroops": "144140001"
+      },
+      "evidenceSha256": "84a55e50169a33bbcde871486b3bd721f0551c83ff813e1187fc2ad69529e560",
+      "taskSha256": "d9a8a1a4ec866a3bfccaaf9633e52d6177f9c09355ee854a773fef624a9f0c8a",
+      "recipient": "GCFQYKI2255J4TMLLNG3QPQN2KHHPADZR27HL2KBMKDT7A3SAKXS4COU"
+    },
+    "artifact": "{\"taskId\":\"48ac297d0c39b316e553dfb209184b3a177513cd3f5ee3dbe2b93caa6d817d87\",\"currency\":\"XLM\",\"invoiceCount\":3,\"totalStroops\":\"241000009\",\"paidStroops\":\"96860008\",\"outstandingStroops\":\"144140001\"}",
+    "wrongEvidenceSimulation": {
+      "status": "EXPECTED_CONTRACT_REJECTION",
+      "expectedError": "EvidenceMismatch (10)",
+      "submitted": false
+    }
+  },
+  "reject": {
+    "contractId": "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO",
+    "workerMode": "invalid-fixture",
+    "task": {
+      "protocol": "public-invoice-reconciliation-v1",
+      "network": "stellar-testnet",
+      "requestId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+      "client": "GBVDF5KQLZY343C3DM2IM5T6GVPX4W2BTSXBR53HEJKSN7XY4NNIFUUC",
+      "worker": "GDKKWOAU3CDPWAIJJA35HVP26GSIMXFFTPDGT5TAGBVLZSB74LPDHTBE",
+      "verifier": "GDYHB6LRQV2BJ7AXLG6XERXTEMETT5VVCZZL3YWJHDHEGBQ37KMN7GX5",
+      "amountStroops": "1000000",
+      "submitDeadline": 1798581061,
+      "reviewDeadline": 1798581361,
+      "currency": "XLM",
+      "invoices": [
+        {
+          "id": "INV-A",
+          "dueStroops": "121250003",
+          "paidStroops": "21110001"
+        },
+        {
+          "id": "INV-B",
+          "dueStroops": "75750007",
+          "paidStroops": "75750007"
+        },
+        {
+          "id": "INV-C",
+          "dueStroops": "43999999",
+          "paidStroops": "0"
+        }
+      ]
+    },
+    "transactions": [
+      {
+        "label": "Fund attested task",
+        "role": "client",
+        "hash": "6498f8193c144b293f01d5f27d5bc18addda07031986f25fb087fcbc41b2e86d",
+        "status": "SUCCESS",
+        "ledger": 6511362
+      },
+      {
+        "label": "Worker commits delivered result",
+        "role": "worker",
+        "hash": "244cd778950a01a428ffbb8dd2c0e47cbc067ada824eb6daebe9a108ddb4d1c6",
+        "status": "SUCCESS",
+        "ledger": 6511363
+      },
+      {
+        "label": "Verifier rejects and refunds",
+        "role": "verifier",
+        "hash": "e7cc713d83b79829f71d05547dc34e089b1d732682fda8b5a6bd6b9f17852608",
+        "status": "SUCCESS",
+        "ledger": 6511364
+      }
+    ],
+    "final": {
+      "status": "Rejected",
+      "report": {
+        "policy": "public-invoice-reconciliation-v1",
+        "requestId": "eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726",
+        "taskSha256": "e3b88b1fb83fa2380f23f5fe129fa62d2e7291b940b239d7067a2cc30f3bdf7b",
+        "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+        "decision": "reject",
+        "checks": {
+          "exactSchema": true,
+          "taskId": true,
+          "currency": true,
+          "invoiceCount": true,
+          "totalStroops": true,
+          "paidStroops": true,
+          "outstandingStroops": false
+        }
+      },
+      "reportSha256": "7081fddc8239668eca19566d6fe29b5aa951d4343c0da437563da338de36147e",
+      "acceptedOutput": null,
+      "evidenceSha256": "273020d2a4a837ee5349b885b69175b8dd847876a4d8df4ea3c67c189f7c8488",
+      "taskSha256": "e3b88b1fb83fa2380f23f5fe129fa62d2e7291b940b239d7067a2cc30f3bdf7b",
+      "recipient": "GBVDF5KQLZY343C3DM2IM5T6GVPX4W2BTSXBR53HEJKSN7XY4NNIFUUC"
+    },
+    "artifact": "{\n  \"taskId\": \"eae50cc37a745d71737c02b5840759c9032dd1b9439dd9d469a2116303dfb726\",\n  \"currency\": \"XLM\",\n  \"invoiceCount\": 3,\n  \"totalStroops\": \"241000009\",\n  \"paidStroops\": \"96860008\",\n  \"outstandingStroops\": \"144140002\"\n}",
+    "wrongEvidenceSimulation": {
+      "status": "EXPECTED_CONTRACT_REJECTION",
+      "expectedError": "EvidenceMismatch (10)",
+      "submitted": false
+    }
+  }
+}
