@@ -1,11 +1,11 @@
 /* Experimental Web3 typography. Readable transaction data remains monospace. */
-@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&family=Tektur:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&family=Unbounded:wght@400;600;800&display=swap");
 
 :root {
-  --display: "Syne", "Plus Jakarta Sans", sans-serif;
-  --body: "Inter", Arial, sans-serif;
-  --mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
-  --tech: "Tektur", "Chakra Petch", sans-serif;
+  --display: "Unbounded", "Space Grotesk", sans-serif;
+  --body: "Space Grotesk", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --tech: "Space Grotesk", "Space Grotesk", sans-serif;
 }
 .ae-site .brand-name,
 .ae-site .footer-brand strong {
@@ -14,7 +14,7 @@
   letter-spacing: -.065em;
 }
 .ae-site .m2-title {
-  font-family: "Syne", var(--display);
+  font-family: "Unbounded", var(--display);
   font-weight: 800;
   font-size: clamp(3.35rem, 9.3vw, 9.5rem);
   letter-spacing: -.095em;
@@ -34,7 +34,7 @@
 .ae-site .eyebrow,
 .ae-site .journey-label,
 .ae-site .field-caption {
-  font-family: "Chakra Petch", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   letter-spacing: .13em;
 }
@@ -47,7 +47,7 @@
 .ae-site .section-intro h2,
 .ae-site .journey-explainer h2,
 .ae-site .ae-mode-card h3 {
-  font-family: "Syne", var(--display);
+  font-family: "Unbounded", var(--display);
   font-weight: 800;
   letter-spacing: -.075em;
 }
@@ -241,7 +241,7 @@ body {
 .ae-site .ae-evidence-bar a:hover { background: #ffffff0b; }
 .ae-site .ae-evidence-bar strong {
   color: #e8e1ff;
-  font-family: "Tektur",sans-serif;
+  font-family: "Space Grotesk",sans-serif;
 }
 .ae-site .ae-evidence-bar span { color: #b2adc9; }
 .ae-site .ae-mode-section,
@@ -309,4 +309,98 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .ae-site .m2-hero::before { animation: none; }
+}
+
+/* Full Orbit fixed typography and rhythm. Loaded last to supersede legacy styles. */
+:root {
+  --display: "Unbounded", sans-serif;
+  --body: "Space Grotesk", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --tech: "Space Grotesk", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 48px;
+  --space-6: 96px;
+}
+.ae-site { font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.ae-site p { max-width: 65ch; font-weight: 400; line-height: 1.6; }
+.ae-site h1,.ae-site h2,.ae-site h3,.ae-site h4 {
+  font-family: var(--body);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.ae-site .m2-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3.25rem,8vw,5.5rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+.ae-site .m2-title-line { padding-bottom: .13em; }
+.ae-site .m2-title-line > span { overflow-wrap: normal; }
+.ae-site .ae-section-heading h2,
+.ae-site .section-intro h2,
+.ae-site .journey-explainer h2,
+.ae-site .ai-top h2 {
+  font-family: var(--body);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.ae-site .ae-mode-card h3,
+.ae-site .panel-head h3,
+.ae-site .receipts-head h3,
+.ae-site .journey-node > strong { font-family: var(--body); font-size: 20px; font-weight: 600; }
+.ae-site .brand-name,.ae-site .footer-brand strong { font-family: var(--body); font-weight: 600; }
+.ae-site .ae-nav a,
+.ae-site button,
+.ae-site .m2-link,
+.ae-site .text-link { font-family: var(--body); font-size: 14px; font-weight: 600; }
+.ae-site .m2-intro-right > p,
+.ae-site .ae-section-heading > p,
+.ae-site .split-intro > p,
+.ae-site .panel-copy { font-family: var(--body); font-size: 16px; font-weight: 400; line-height: 1.6; }
+.ae-site .m2-kicker,
+.ae-site .ae-overline,
+.ae-site .eyebrow,
+.ae-site .journey-label,
+.ae-site .field-caption,
+.ae-site .status-chip,
+.ae-site .testnet-pill,
+.ae-site .journey-report-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.ae-site .code-field,
+.ae-site .tx-link,
+.ae-site .journey-value,
+.ae-site .journey-amount,
+.ae-site .metric-value,
+.ae-site .evidence-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.ae-site .ae-mode-card,
+.ae-site .glass-panel.panel-pad { padding: 24px; }
+.ae-site .ae-mode-section,
+.ae-site .network-section { padding-block: 96px; }
+.ae-site .ae-section-heading { gap: 24px; }
+@media(max-width:700px) {
+  .ae-site .m2-title { font-size: 40px; line-height: 1.05; letter-spacing: -.04em; }
+  .ae-site .ae-section-heading h2,
+  .ae-site .section-intro h2,
+  .ae-site .journey-explainer h2 { font-size: 28px; }
+  .ae-site .ae-mode-section,.ae-site .network-section { padding-block: 48px; }
+  .ae-site .ae-mode-card,.ae-site .glass-panel.panel-pad { padding: 16px; }
 }
