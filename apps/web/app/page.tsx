@@ -244,7 +244,7 @@ export default function Home() {
             className={`gate-entry-button ${gateSession ? "is-verified" : ""}`}
             title={
               gateSession
-                ? `Locally verified wallet ${gateSession.address}; open AgentGate to end this session`
+                ? `Locally verified wallet ${gateSession.address}. Open AgentGate to end this session`
                 : "Open AgentGate session portal"
             }
             aria-label={
@@ -409,7 +409,7 @@ export default function Home() {
                     ? "Reading Testnet ledger entries…"
                     : rpcStatus === "error"
                       ? "Live RPC unavailable. Historical evidence remains unchanged."
-                      : `Verified contract v${contract?.version}; locked ${contract?.lockedTotalStroops} stroops${contract?.ledger ? ` · ledger ${contract.ledger.toLocaleString()}` : ""}.`}
+                      : `Verified contract v${contract?.version}, locked ${contract?.lockedTotalStroops} stroops${contract?.ledger ? ` · ledger ${contract.ledger.toLocaleString()}` : ""}.`}
               </p>
               {contract && (
                 <p className="panel-note">
@@ -727,7 +727,7 @@ export default function Home() {
           </div>
         </div>
         <p className="footer-note">
-          Testnet-only prototype. HashMatch verifies exact bytes; Attested
+          Testnet-only prototype. HashMatch verifies exact bytes. Attested
           trusts the chosen verifier. Neither proves AI authorship.
         </p>
         <div className="footer-links">

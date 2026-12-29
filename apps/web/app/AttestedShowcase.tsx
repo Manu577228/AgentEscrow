@@ -314,7 +314,7 @@ export default function AttestedShowcase({
             {error ? (
               <p>
                 Unable to reach the verification service. Recorded receipts are
-                still available; no live success is assumed.
+                still available. No live success is assumed.
               </p>
             ) : (
               report?.checks.map((check) => (
@@ -376,9 +376,9 @@ export default function AttestedShowcase({
       <p className="ae-disclosure">
         Recorded cases use disposable Testnet accounts controlled by one
         operator. The approved artifact was supplied through external stdin
-        using ChatGPT after funding; the invalid case was a deterministic
+        using ChatGPT after funding. The invalid case was a deterministic
         fixture. The selected verifier is trusted for the off-chain policy.
-        Replay is illustrative; the read-only checker queries actual receipts
+        Replay is illustrative. The read-only checker queries actual receipts
         and ledger state.
       </p>
     </section>

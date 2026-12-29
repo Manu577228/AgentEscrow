@@ -317,7 +317,7 @@ export default function JudgeDemo() {
       </section>
       <p className="judge-disclaimer">
         Hash equality does not prove correctness, originality or independent AI
-        generation after funding. Testnet prototype; not audited or intended for
+        generation after funding. Testnet prototype, not audited or intended for
         real funds.
       </p>
     </main>
