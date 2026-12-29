@@ -52,8 +52,6 @@ jobs:
       - run: npm test
       - run: node --check testnet-demo.mjs
       - run: node --check verify-testnet.mjs
-      - run: node --check run-attested-task.mjs
-      - run: node --check verify-attested.mjs
 
   api:
     runs-on: ubuntu-latest

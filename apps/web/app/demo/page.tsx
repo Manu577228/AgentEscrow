@@ -27,7 +27,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import AttestedShowcase from "../AttestedShowcase";
 import aiEvidence from "../ai-settlement-evidence.json";
 import lifecycleEvidence from "../lifecycle-evidence.json";
 import SiteIcon from "../SiteIcon";
@@ -100,7 +99,7 @@ export default function JudgeDemo() {
   }
 
   return (
-    <main className="dashboard-shell judge-shell ae-site ae-judge">
+    <main className="dashboard-shell judge-shell">
       <header className="judge-topbar">
         <Link href="/#overview" className="brand">
           <span className="brand-mark">
@@ -114,47 +113,42 @@ export default function JudgeDemo() {
           Full application <SiteIcon name="arrow" size={17} />
         </Link>
       </header>
-      <section className="ae-judge-intro">
-        <p className="ae-overline">
-          <span className="ae-online-dot" /> Judge demo · Stellar Testnet ·
-          read-only
+      <section className="judge-hero">
+        <p className="dark-eyebrow">
+          <SiteIcon name="proof" size={17} /> Stellar Testnet · read-only
         </p>
         <h1>
-          Work. Proven. <span>Paid.</span>
+          Proof first.
+          <br />
+          Payment <em>second.</em>
         </h1>
         <p>
-          Explore two real escrow outcomes. See exactly why an accepted result
-          paid the worker, and why a one-stroop error returned funds to the
-          client.
+          An agent buying a known public artifact should not pay for a modified
+          copy. Agree on the digest, lock the payment, and let Soroban enforce
+          exact-byte delivery.
         </p>
-        <div className="ae-actions">
-          <a className="ae-button ae-button-primary" href="#attested">
-            Explore the proof <SiteIcon name="arrow" size={20} />
+        <div className="judge-actions">
+          <button
+            type="button"
+            className="wallpaper-primary"
+            disabled={busy}
+            onClick={verify}
+          >
+            {busy ? "Checking Testnet…" : "Run verification"}
+            <SiteIcon name="proof" size={20} />
+          </button>
+          <a
+            className="wallpaper-secondary"
+            href="https://vimeo.com/1256864989"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Watch walkthrough <SiteIcon name="play" size={17} />
           </a>
-          <Link className="ae-button ae-button-secondary" href="/#proof-lab">
-            Open wallet workspace <SiteIcon name="external" size={18} />
-          </Link>
         </div>
-      </section>
-      <AttestedShowcase judge />
-      <section className="ae-hash-heading">
-        <div>
-          <p className="ae-overline">Original HashMatch execution</p>
-          <h2>Verify exact bytes.</h2>
-          <p>
-            Compare a known public deliverable against a modified copy, then
-            verify the original on-chain settlement and expiry refund.
-          </p>
-        </div>
-        <button
-          className="ae-button ae-button-primary"
-          type="button"
-          disabled={busy}
-          onClick={verify}
-        >
-          {busy ? "Checking Testnet…" : "Run HashMatch verification"}{" "}
-          <SiteIcon name="proof" size={19} />
-        </button>
+        <p className="judge-note">
+          No wallet, account, camera, funding or transaction submission.
+        </p>
       </section>
 
       <div className="judge-grid">
@@ -286,7 +280,7 @@ export default function JudgeDemo() {
         </div>
         <div className="button-row">
           <Link href="/#evidence" className="text-link">
-            All 18 recorded transactions <SiteIcon name="arrow" size={17} />
+            All 12 recorded transactions <SiteIcon name="arrow" size={17} />
           </Link>
           <Link href="/#escrow-lifecycle" className="text-link">
             Open wallet-enabled workspace <SiteIcon name="arrow" size={17} />
@@ -317,7 +311,7 @@ export default function JudgeDemo() {
       </section>
       <p className="judge-disclaimer">
         Hash equality does not prove correctness, originality or independent AI
-        generation after funding. Testnet prototype, not audited or intended for
+        generation after funding. Testnet prototype; not audited or intended for
         real funds.
       </p>
     </main>

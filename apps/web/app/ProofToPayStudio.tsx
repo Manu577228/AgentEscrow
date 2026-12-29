@@ -452,7 +452,7 @@ export default function ProofToPayStudio() {
         digest={mode === "verify" && match ? digest : ""}
       />
       <p className="proof-colophon">
-        <SiteIcon name="info" size={16} /> Local hashing supports up to 64 KiB.
+        <SiteIcon name="info" size={16} /> Local hashing supports up to 64 KiB;
         on-chain proof submission is limited to 4 KiB. Local proof demonstrates
         byte equality, not payment or work quality. Testnet execution is
         optional.

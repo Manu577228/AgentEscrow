@@ -26,5 +26,5 @@
     }
   ],
   "status": "Settled",
-  "evidenceType": "Recorded successful local run, not continuously monitored"
+  "evidenceType": "Recorded successful local run; not continuously monitored"
 }

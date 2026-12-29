@@ -120,7 +120,7 @@ export default function EscrowLifecycle({
       setStorageReady(true);
     } catch {
       setMessage(
-        "Action receipt storage is unavailable or invalid. Read-only lookup remains available. Signing is disabled.",
+        "Action receipt storage is unavailable or invalid. Read-only lookup remains available; signing is disabled.",
       );
     }
   }, []);
@@ -198,7 +198,8 @@ export default function EscrowLifecycle({
         }
         return true;
       }
-    } catch {}
+    } catch {
+    }
     return false;
   }
   async function checkAction() {
