@@ -496,11 +496,11 @@ export default function Home() {
             ["03", "Submit proof", "The designated worker submits matching bytes for verification.", "#escrow-lifecycle"],
             ["04", "Settle or refund", "A match releases payment; an eligible expired escrow can be refunded.", "#escrow-lifecycle"],
           ].map(([number, title, description, href]) => (
-            <li key={number} style={{ padding: 20, border: "1px solid var(--border-subtle, #252F42)", borderRadius: 16, background: "var(--bg-surface, #131823)" }}>
+            <li key={number} style={{ padding: 20, border: "1px solid var(--border-subtle, #252F42)", borderRadius: 16, background: "var(--surface, #fcfaf6)", color: "var(--ink, #171614)" }}>
               <span style={{ color: "#94A3B8", fontVariantNumeric: "tabular-nums" }}>{number}</span>
               <h3 style={{ margin: "12px 0 8px" }}>{title}</h3>
               <p style={{ marginBottom: 16 }}>{description}</p>
-              <a href={href} aria-label={`Go to ${title}`}>Open step →</a>
+              <a href={href} aria-label={`Go to ${title}`} style={{ color: "var(--copper-dark, #a83e19)", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Open step →</a>
             </li>
           ))}
         </ol>
