@@ -807,8 +807,8 @@
 }
 .live-visual::before {
   background: url("/wallpapers/03-escrow-mobile.jpg") 70% center / cover;
-  filter: blur(12px);
-  opacity: 0.36;
+  filter: blur(3px);
+  opacity: 0.75;
 }
 .live-visual::after {
   background:
