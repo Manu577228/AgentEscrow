@@ -486,25 +486,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="quickstart-flow" aria-labelledby="quickstart-title" style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px" }}>
-        <p className="dark-eyebrow">HOW IT WORKS</p>
-        <h2 id="quickstart-title" style={{ marginBottom: 12 }}>Four steps from agreement to payment</h2>
-        <ol style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16, padding: 0, listStyle: "none" }}>
+      <section className="quickstart-flow" aria-labelledby="quickstart-title">
+        <p className="quickstart-eyebrow">HOW IT WORKS</p>
+        <h2 id="quickstart-title">Four steps from agreement to payment</h2>
+        <ol className="quickstart-grid">
           {[
-            ["01", "Prepare proof", "Agree on public artifact bytes and calculate their SHA-256 hash.", "#proof-lab"],
-            ["02", "Fund escrow", "Lock 0.1 Testnet XLM with a worker and deadline.", "#live-execution"],
-            ["03", "Submit proof", "The designated worker submits matching bytes for verification.", "#escrow-lifecycle"],
-            ["04", "Settle or refund", "A match releases payment; an eligible expired escrow can be refunded.", "#escrow-lifecycle"],
-          ].map(([number, title, description, href]) => (
-            <li key={number} style={{ padding: 20, border: "1px solid var(--border-subtle, #252F42)", borderRadius: 16, background: "var(--surface, #fcfaf6)", color: "var(--ink, #171614)" }}>
-              <span style={{ color: "#94A3B8", fontVariantNumeric: "tabular-nums" }}>{number}</span>
-              <h3 style={{ margin: "12px 0 8px" }}>{title}</h3>
-              <p style={{ marginBottom: 16 }}>{description}</p>
-              <a href={href} aria-label={`Go to ${title}`} style={{ color: "var(--copper-dark, #a83e19)", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Open step →</a>
+            ["01", "Prepare proof", "Agree on public artifact bytes and calculate their SHA-256 hash.", "#proof-lab", "hash"],
+            ["02", "Fund escrow", "Lock 0.1 Testnet XLM with a worker and deadline.", "#live-execution", "lock"],
+            ["03", "Submit proof", "The designated worker submits matching bytes for verification.", "#escrow-lifecycle", "proof"],
+            ["04", "Settle or refund", "A match releases payment; an eligible expired escrow can be refunded.", "#escrow-lifecycle", "release"],
+          ].map(([number, title, description, href, icon]) => (
+            <li className="quickstart-card" key={number}>
+              <div className="quickstart-card-top">
+                <span className="quickstart-number">{number}</span>
+                <span className="quickstart-icon"><SiteIcon name={icon as IconName} size={22} /></span>
+              </div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <a href={href} aria-label={`Go to ${title}`} className="quickstart-link">Open step <SiteIcon name="arrow" size={17} /></a>
             </li>
           ))}
         </ol>
-        <p style={{ marginTop: 12, color: "#94A3B8" }}>Stellar Testnet only. SHA-256 checks exact bytes, not the quality or authorship of the work.</p>
+        <p className="quickstart-disclaimer">Stellar Testnet only. SHA-256 checks exact bytes, not the quality or authorship of the work.</p>
       </section>
 
       <nav className="command-deck" aria-label="Escrow shortcuts">
