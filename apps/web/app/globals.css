@@ -1441,3 +1441,10 @@ button {
 }
 @media (max-width: 1050px) { .quickstart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .quickstart-flow { margin: 20px auto 30px; } .quickstart-grid { grid-template-columns: 1fr; gap: 12px; } .quickstart-card { min-height: 0; padding: 20px; } .quickstart-card h3 { font-size: 19px; } }
+
+/* Scroll-enter blur: only offscreen, JS-observed cards are hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .quickstart-card.will-reveal:not(.is-revealed) { opacity: 0; filter: blur(12px); transform: translateY(38px); }
+  .quickstart-card.will-reveal { transition: opacity .75s cubic-bezier(.22,1,.36,1), filter .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .28s ease; }
+  .quickstart-card.will-reveal.is-revealed { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
