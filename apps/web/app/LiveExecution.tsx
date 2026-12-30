@@ -579,7 +579,6 @@ export default function LiveExecution({
           </label>
           <p className="live-safety">
             <SiteIcon name="info" size={17} /> Testnet only. No Mainnet support.
-            Funding is experimental.
           </p>
           {enabled && (
             <>
