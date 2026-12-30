@@ -122,20 +122,20 @@ export default function InstantDemo() {
   }
 
   return (
-    <section id="instant-demo" style={{ padding: "3rem 1.5rem" }}>
+    <section id="instant-demo" className="instant-demo">
       <h2>Try the full escrow, no wallet needed</h2>
       <p>
         Runs on Stellar Testnet with temporary keys that stay in this tab and
         are discarded.
       </p>
-      <p style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      <div className="instant-actions">
         <button type="button" disabled={busy} onClick={() => run("settle")}>
           Fund and settle
         </button>
         <button type="button" disabled={busy} onClick={() => run("refund")}>
           Fund and refund
         </button>
-      </p>
+      </div>
       <p role="status">{status}</p>
       <ol>
         {steps.map((step) => (
