@@ -76,6 +76,9 @@ export default function EscrowLifecycle({
   getWallet: () => ExecutionWallet | null;
   onNetworkMismatch: (network: string) => void;
 }) {
+  const [receiptName, setReceiptName] = useState("");
+  const [importError, setImportError] = useState("");
+  const [readingFile, setReadingFile] = useState(false);
   const [client, setClient] = useState("");
   const [id, setId] = useState("");
   const [agreement, setAgreement] = useState<Agreement | null>(null);
@@ -126,12 +129,14 @@ export default function EscrowLifecycle({
   }, []);
   const decision = agreement ? nextAction(agreement, signer, digest) : null;
   const hasPending = actionReceipt?.status === "pending";
-  function updateInput(c: string, i: string) {
+  function updateInput(c: string, i: string, source = "") {
+    setReceiptName(source);
+    setImportError("");
     setClient(c);
     setId(i);
     setAgreement(null);
   }
-  async function lookup(ref?: Reference) {
+  async function lookup(ref?: Reference, source = "") {
     if (!acquire()) return;
     setAgreement(null);
     setMessage("Reading the Testnet contract…");
@@ -139,7 +144,7 @@ export default function EscrowLifecycle({
       const target = ref
         ? reference(ref.client, ref.id)
         : reference(client, id);
-      updateInput(target.client, target.id);
+      updateInput(target.client, target.id, source);
       setAgreement(await readAgreement(target));
       setMessage("Live contract record loaded. No transaction was signed.");
       void syncIndex(
@@ -159,14 +164,25 @@ export default function EscrowLifecycle({
     }
   }
   async function importFile(file: File) {
+    setImportError("");
     if (file.size > 16384) {
-      setMessage("Receipt is too large.");
+      setImportError("Choose a JSON receipt of 16 KiB or less.");
       return;
     }
+    setReadingFile(true);
     try {
-      await lookup(importReference(await file.text()));
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Invalid receipt.");
+      const ref = importReference(await file.text());
+      await lookup(ref, file.name);
+    } catch (error) {
+      setImportError(
+        error instanceof SyntaxError
+          ? "Invalid JSON. Choose a downloaded escrow receipt."
+          : error instanceof Error
+            ? error.message
+            : "Unable to read this receipt.",
+      );
+    } finally {
+      setReadingFile(false);
     }
   }
   async function reconcile(
@@ -186,6 +202,7 @@ export default function EscrowLifecycle({
             : "Action failed on-chain. Check the latest escrow state before retrying.",
         );
         try {
+          setReceiptName("");
           setClient(saved.client);
           setId(saved.id);
           setAgreement(await readAgreement(saved));
@@ -198,8 +215,7 @@ export default function EscrowLifecycle({
         }
         return true;
       }
-    } catch {
-    }
+    } catch {}
     return false;
   }
   async function checkAction() {
@@ -365,11 +381,40 @@ export default function EscrowLifecycle({
             <SiteIcon name="arrow" size={18} />
           </button>
           <label className="lifecycle-import">
-            Import downloaded JSON receipt
+            <span className="receipt-action">
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+              </svg>
+              Choose file
+            </span>
+            <span
+              className="receipt-details"
+              id="receipt-details"
+              aria-live="polite"
+            >
+              <bdi title={receiptName || undefined}>
+                {readingFile
+                  ? "Reading receipt…"
+                  : receiptName || "Import receipt"}
+              </bdi>
+              <span>JSON · Max 16 KiB</span>
+            </span>
             <input
               type="file"
               accept=".json,application/json"
-              disabled={busy}
+              aria-label="Choose file to import an escrow receipt"
+              aria-describedby="receipt-details"
+              disabled={busy || readingFile}
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) void importFile(file);
@@ -377,6 +422,11 @@ export default function EscrowLifecycle({
               }}
             />
           </label>
+          {importError && (
+            <p className="receipt-error" role="alert">
+              {importError}
+            </p>
+          )}
         </div>
         <div className="lifecycle-record">
           {agreement ? (
