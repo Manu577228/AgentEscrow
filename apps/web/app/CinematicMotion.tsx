@@ -276,6 +276,13 @@ export default function CinematicMotion({ scene }: { scene: number }) {
         const hero = document.querySelector<HTMLElement>(".cinematic-hero");
         const art = hero?.querySelector<HTMLElement>(".cinema-parallax");
         if (hero && art) {
+          const pass = hero.querySelector<HTMLElement>(".pass-tilt");
+          const tilt = (axis: "rotationX" | "rotationY") =>
+            pass
+              ? gsap.quickTo(pass, axis, { duration: 0.6, ease: "power3.out" })
+              : undefined;
+          const pitch = tilt("rotationX");
+          const yaw = tilt("rotationY");
           const moveX = gsap.quickTo(art, "x", {
             duration: 0.45,
             ease: "power3.out",
@@ -290,6 +297,12 @@ export default function CinematicMotion({ scene }: { scene: number }) {
           };
           const move = (event: PointerEvent) => {
             bounds ??= hero.getBoundingClientRect();
+            if (hero.classList.contains("cinematic-playing")) {
+              pitch?.(
+                (0.5 - (event.clientY - bounds.top) / bounds.height) * 14,
+              );
+              yaw?.(((event.clientX - bounds.left) / bounds.width - 0.5) * 20);
+            }
             moveX(
               gsap.utils.clamp(
                 -12,
@@ -307,6 +320,8 @@ export default function CinematicMotion({ scene }: { scene: number }) {
           };
           const reset = () => {
             invalidateBounds();
+            pitch?.(0);
+            yaw?.(0);
             moveX(0);
             moveY(0);
           };
