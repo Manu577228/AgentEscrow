@@ -171,6 +171,28 @@ export default function Home() {
       window.removeEventListener("focus", checkWallet);
     };
   }, [gateSession]);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    const elements = document.querySelectorAll<HTMLElement>(".quickstart-card");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+    elements.forEach((element) => {
+      if (element.getBoundingClientRect().top < window.innerHeight * 0.85) {
+        element.classList.add("is-revealed");
+      } else {
+        element.classList.add("will-reveal");
+        observer.observe(element);
+      }
+    });
+    return () => observer.disconnect();
+  }, []);
   const [scene, setScene] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
   const [motionAllowed, setMotionAllowed] = useState(false);
