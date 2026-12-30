@@ -384,8 +384,8 @@ export default function Home() {
               <a href="#proof-lab" className="wallpaper-primary">
                 Launch proof studio <SiteIcon name="arrow" size={20} />
               </a>
-              <a href="/demo" className="wallpaper-secondary">
-                Try 60-second demo <SiteIcon name="play" size={18} />
+              <a href="#instant-demo" className="wallpaper-secondary">
+                Try it without a wallet <SiteIcon name="play" size={18} />
               </a>
             </div>
             <div className="hero-trustline">
@@ -487,6 +487,8 @@ export default function Home() {
         </div>
       </section>
 
+      <InstantDemo />
+
       <section className="quickstart-flow" aria-labelledby="quickstart-title">
         <p className="quickstart-eyebrow">HOW IT WORKS</p>
         <h2 id="quickstart-title">Four steps from agreement to payment</h2>
@@ -546,7 +548,6 @@ export default function Home() {
         </a>
       </nav>
 
-      <InstantDemo />
       <ProofToPayStudio />
 
       <section
