@@ -31,6 +31,7 @@ import AgentGate from "./AgentGate";
 import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
 import CinematicMotion, { CinematicArtwork } from "./CinematicMotion";
+import EscrowPass from "./EscrowPass";
 import lifecycleEvidence from "./lifecycle-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -406,6 +407,7 @@ export default function Home() {
           </div>
           <div className="hero-art-frame" aria-hidden="true">
             <CinematicArtwork scene={scene} />
+            <EscrowPass scene={scene} label={selected.label} />
             <div className="hero-sweep" />
             <span className="hero-art-corner hero-art-corner-top" />
             <span className="hero-art-corner hero-art-corner-bottom" />
@@ -448,8 +450,8 @@ export default function Home() {
               type="button"
               aria-label={
                 playing
-                  ? "Pause automatic wallpaper changes"
-                  : "Resume automatic wallpaper changes"
+                  ? "Pause 3D animation and automatic scenes"
+                  : "Resume 3D animation and automatic scenes"
               }
               aria-pressed={playing}
               disabled={!motionAllowed}
