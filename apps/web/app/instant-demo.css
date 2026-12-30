@@ -1,0 +1,37 @@
+.instant-demo {
+  max-width: 1120px;
+  margin: 3rem auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--dark);
+  color: var(--surface);
+  border-radius: 20px;
+  scroll-margin-top: 6rem;
+}
+.instant-demo h2 {
+  font: 600 clamp(1.8rem, 4vw, 3rem) / 1.1 var(--display);
+  margin: 0 0 0.75rem;
+  color: inherit;
+}
+.instant-demo p { max-width: 60ch; margin: 0; line-height: 1.6; }
+.instant-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 1rem; }
+.instant-actions button {
+  font: 700 1rem var(--body);
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--copper);
+  background: var(--copper);
+  color: var(--dark);
+  cursor: pointer;
+}
+.instant-actions button + button { background: transparent; color: var(--copper-light); }
+.instant-actions button:disabled { opacity: 0.5; cursor: wait; }
+.instant-actions button:focus-visible,
+.instant-demo a:focus-visible { outline: 3px solid var(--copper-light); outline-offset: 3px; }
+.instant-demo ol { margin: 1rem 0 0; padding-left: 1.25rem; }
+.instant-demo li { padding: 0.75rem 0; border-top: 1px solid #ffffff26; }
+.instant-demo a { color: var(--copper-light); }
+@media (max-width: 640px) {
+  .instant-demo { margin: 2rem 1rem; }
+  .instant-actions button { width: 100%; }
+}
