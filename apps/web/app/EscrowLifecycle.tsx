@@ -198,8 +198,7 @@ export default function EscrowLifecycle({
         }
         return true;
       }
-    } catch {
-    }
+    } catch {}
     return false;
   }
   async function checkAction() {
