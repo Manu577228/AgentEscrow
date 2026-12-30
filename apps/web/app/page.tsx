@@ -383,8 +383,8 @@ export default function Home() {
               <a href="#proof-lab" className="wallpaper-primary">
                 Launch proof studio <SiteIcon name="arrow" size={20} />
               </a>
-              <a href="#escrow-lifecycle" className="wallpaper-secondary">
-                Manage existing escrow <SiteIcon name="release" size={18} />
+              <a href="/demo" className="wallpaper-secondary">
+                Try 60-second demo <SiteIcon name="play" size={18} />
               </a>
             </div>
             <div className="hero-trustline">
@@ -484,6 +484,27 @@ export default function Home() {
             </button>
           </div>
         </div>
+      </section>
+
+      <section className="quickstart-flow" aria-labelledby="quickstart-title" style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px" }}>
+        <p className="dark-eyebrow">HOW IT WORKS</p>
+        <h2 id="quickstart-title" style={{ marginBottom: 12 }}>Four steps from agreement to payment</h2>
+        <ol style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16, padding: 0, listStyle: "none" }}>
+          {[
+            ["01", "Prepare proof", "Agree on public artifact bytes and calculate their SHA-256 hash.", "#proof-lab"],
+            ["02", "Fund escrow", "Lock 0.1 Testnet XLM with a worker and deadline.", "#live-execution"],
+            ["03", "Submit proof", "The designated worker submits matching bytes for verification.", "#escrow-lifecycle"],
+            ["04", "Settle or refund", "A match releases payment; an eligible expired escrow can be refunded.", "#escrow-lifecycle"],
+          ].map(([number, title, description, href]) => (
+            <li key={number} style={{ padding: 20, border: "1px solid var(--border-subtle, #252F42)", borderRadius: 16, background: "var(--bg-surface, #131823)" }}>
+              <span style={{ color: "#94A3B8", fontVariantNumeric: "tabular-nums" }}>{number}</span>
+              <h3 style={{ margin: "12px 0 8px" }}>{title}</h3>
+              <p style={{ marginBottom: 16 }}>{description}</p>
+              <a href={href} aria-label={`Go to ${title}`}>Open step →</a>
+            </li>
+          ))}
+        </ol>
+        <p style={{ marginTop: 12, color: "#94A3B8" }}>Stellar Testnet only. SHA-256 checks exact bytes, not the quality or authorship of the work.</p>
       </section>
 
       <nav className="command-deck" aria-label="Escrow shortcuts">
