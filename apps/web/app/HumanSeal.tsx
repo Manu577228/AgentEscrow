@@ -24,7 +24,7 @@
  */
 
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SiteIcon from "./SiteIcon";
 
 const original = "AgentEscrow / Deliverable approved.";
@@ -34,7 +34,11 @@ const hash = async (s: string) =>
   );
 const hex = (a: Uint8Array) =>
   Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
-const bitPositions = Array.from({ length: 256 }, (_, bit) => bit);
+const cells = Array.from(
+  { length: 256 },
+  (_, i) => `M${(i % 16) * 10 + 1} ${Math.floor(i / 16) * 10 + 1}h8v8h-8Z`,
+);
+const grid = cells.join("");
 function BitField({
   bytes,
   against,
@@ -44,52 +48,69 @@ function BitField({
   against?: Uint8Array | null;
   label: string;
 }) {
+  // Use one path per layer, keeping the same row-major, high-bit-first order in both views.
+  let ones = "";
+  let changedZeros = "";
+  let changedOnes = "";
+  if (bytes) {
+    cells.forEach((cell, i) => {
+      const index = i >> 3;
+      const mask = 128 >> (i % 8);
+      if (bytes[index] & mask) ones += cell;
+      if (against && (bytes[index] ^ against[index]) & mask) {
+        if (bytes[index] & mask) changedOnes += cell;
+        else changedZeros += cell;
+      }
+    });
+  }
   return (
     <div className="fracture-bitfield">
-      <svg
-        viewBox="0 0 176 176"
-        role="img"
-        aria-label={label + " 256-bit digest matrix"}
-      >
-        <rect
-          x="1"
-          y="1"
-          width="174"
-          height="174"
-          rx="5"
-          fill="#101214"
-          stroke="#8d6348"
-          strokeOpacity=".5"
-        />
-        {bitPositions.map((bit) => {
-          const set = bytes ? (bytes[bit >> 3] >> (7 - (bit % 8))) & 1 : 0;
-          const changed = Boolean(
-            bytes &&
-              against &&
-              ((bytes[bit >> 3] ^ against[bit >> 3]) >> (7 - (bit % 8))) & 1,
-          );
-          return (
-            <rect
-              key={bit}
-              x={8 + (bit % 16) * 10}
-              y={8 + Math.floor(bit / 16) * 10}
-              width="7.4"
-              height="7.4"
-              rx=".8"
-              fill={set ? "#ffbc8d" : "#292521"}
-              stroke={changed ? "#6af3d4" : "none"}
-              strokeWidth={changed ? 1.15 : 0}
-              opacity={bytes ? 1 : 0.52}
+      <div className="digest-stage">
+        <div className="digest-board">
+          <svg
+            className="digest-base"
+            viewBox="0 0 160 160"
+            role="img"
+            aria-label={`${label} 256-bit digest matrix`}
+          >
+            <path d={grid} fill="#413730" stroke="#675346" strokeWidth=".55" />
+            <path
+              d={changedZeros}
+              stroke="#6af3d4"
+              strokeWidth="1.4"
+              fill="none"
             />
-          );
-        })}
-      </svg>
+          </svg>
+          {ones && (
+            <div className="digest-relief" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((level) => (
+                <svg
+                  key={level}
+                  viewBox="0 0 160 160"
+                  style={{ transform: `translateZ(${level * 0.42}cqw)` }}
+                  aria-hidden="true"
+                >
+                  <path
+                    d={ones}
+                    fill={level === 4 ? "#ffb779" : "#a45121"}
+                    stroke={level === 4 ? "#ffe3bc" : "#944823"}
+                    strokeWidth=".55"
+                  />
+                  {level === 4 && (
+                    <path
+                      d={changedOnes}
+                      stroke="#6af3d4"
+                      strokeWidth="1.4"
+                      fill="none"
+                    />
+                  )}
+                </svg>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
       <code>{bytes ? hex(bytes) : "Awaiting computation"}</code>
-      {bytes && against && (
-        <small className="fracture-bit-legend">
-          <i /> Outline indicates a changed bit
-        </small>
-      )}
     </div>
   );
 }
@@ -99,12 +120,27 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
   const [changed, setChanged] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [flat, setFlat] = useState(false);
   const [mutated, setMutated] = useState(false);
+  useEffect(() => {
+    let active = true;
+    hash(original).then(
+      (bytes) => {
+        if (active) setA(bytes);
+      },
+      () => {
+        if (active) setError("Unable to compute the sample digest.");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
   async function run() {
     setBusy(true);
     setError("");
     try {
-      const x = await hash(original),
+      const x = a ?? (await hash(original)),
         y = await hash(original.slice(0, -1) + "!");
       let n = 0;
       for (let i = 0; i < 32; i++) {
@@ -126,6 +162,7 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
   }
   return (
     <section
+      id="proof-fracture"
       className="fracture"
       aria-label="Proof Fracture avalanche experiment"
     >
@@ -145,7 +182,28 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
           real 256-bit digest.
         </p>
       </div>
-      <div className="fracture-visual">
+      <div className="fracture-toolbar">
+        <span>
+          <i />1 bit
+        </span>
+        <span>
+          <i />0 bit
+        </span>
+        {mutated && (
+          <span>
+            <i />
+            Changed bit
+          </span>
+        )}
+        <button
+          type="button"
+          aria-pressed={flat}
+          onClick={() => setFlat(!flat)}
+        >
+          <SiteIcon name={flat ? "mark" : "layers"} size={16} /> Flat view
+        </button>
+      </div>
+      <div className="fracture-visual" data-flat={flat}>
         <div className="fracture-card">
           <div className="fracture-caption">
             <span>Original artifact</span>
@@ -159,10 +217,15 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
         </div>
         <div className="fracture-card">
           <div className="fracture-caption">
-            <span>Mutated artifact</span>
+            <span>{mutated ? "Mutated artifact" : "Before change"}</span>
             <span>SHA-256</span>
           </div>
-          <BitField bytes={b} against={a} label="Mutated" />
+          <BitField
+            key={mutated ? "after" : "before"}
+            bytes={b ?? a}
+            against={b ? a : null}
+            label={mutated ? "Mutated" : "Before change"}
+          />
           <code className="fracture-sample">
             {original.slice(0, -1)}
             <b>{mutated ? "!" : "."}</b>
@@ -183,7 +246,6 @@ export default function HumanSeal({ digest: _digest }: { digest: string }) {
           disabled={busy}
           onClick={() => {
             if (mutated) {
-              setA(null);
               setB(null);
               setMutated(false);
               setChanged(0);
