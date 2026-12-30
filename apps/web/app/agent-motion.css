@@ -609,31 +609,6 @@
   }
 }
 
-.live-visual .custody-focus {
-  position: absolute;
-  right: 14%;
-  top: 17%;
-  width: 91px;
-  height: 91px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #ffc28a9c;
-  border-radius: 12px;
-  color: #ffba85;
-  background: #100e0c99;
-  box-shadow:
-    0 0 34px #f9773d3b,
-    inset 0 0 20px #f9773d24;
-}
-.custody-focus.is-confirmed {
-  color: #84e9bc;
-  border-color: #84e9bc;
-}
-.custody-focus.is-failed {
-  color: #ffa4a1;
-  border-color: #ffa4a1;
-}
-
 .nav-compact {
   display: none;
 }

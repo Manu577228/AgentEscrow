@@ -50,6 +50,72 @@ const ID = "CBRF7KGWEL65M5VZ2HZ2SZKMYB3B5SJ23DWNZJYDO2MPJJDYXQQER5QO";
 const RPC = "https://soroban-testnet.stellar.org";
 const hex = (a: Uint8Array) =>
   Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
+const fundingLabels = {
+  pending: "Funding pending",
+  confirmed: "Funding confirmed",
+  failed: "Funding failed",
+};
+const rim = Array.from({ length: 13 }, (_, i) => i - 6);
+function CustodyMedal({
+  funding,
+}: {
+  funding?: FundingReceipt["fundingStatus"];
+}) {
+  const [paused, setPaused] = useState(false);
+  const icon =
+    funding === "confirmed"
+      ? "proof"
+      : funding === "failed"
+        ? "close"
+        : funding === "pending"
+          ? "clock"
+          : "lock";
+  return (
+    <div className="live-visual" data-funding={funding} data-paused={paused}>
+      <div className="medal-stage" aria-hidden="true">
+        <div className="medal-orbit" />
+        <div className="medal">
+          {rim.map((z) => (
+            <div
+              className="medal-edge"
+              key={z}
+              style={{ transform: `translateZ(${z}px)` }}
+            />
+          ))}
+          <div className="medal-face medal-obverse">
+            <svg
+              viewBox="-60 -60 120 120"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="7"
+              aria-hidden="true"
+            >
+              <g transform="rotate(-28)">
+                <path d="M-36 -7 A37 37 0 0 1 36 -7 M-51 -7 H51 M36 7 A37 37 0 0 1 -36 7 M-51 7 H51" />
+              </g>
+            </svg>
+          </div>
+          <div className="medal-face medal-reverse">
+            <SiteIcon name={icon} />
+          </div>
+        </div>
+      </div>
+      <span>
+        <SiteIcon name={icon} size={16} />
+        {funding ? fundingLabels[funding] : "Conditional custody"}
+      </span>
+      <button
+        className="medal-control"
+        type="button"
+        aria-label={paused ? "Play coin animation" : "Pause coin animation"}
+        onClick={() => setPaused(!paused)}
+      >
+        <SiteIcon name={paused ? "play" : "pause"} size={16} />
+      </button>
+    </div>
+  );
+}
+
 export default function LiveExecution({
   digest,
   artifact,
@@ -444,25 +510,7 @@ export default function LiveExecution({
     >
       <div className="live-grid">
         <div className="live-intro">
-          <div className="live-visual" aria-hidden="true">
-            <div
-              className={`custody-focus ${busy ? "is-submitting" : receipt?.fundingStatus === "confirmed" ? "is-confirmed" : receipt?.fundingStatus === "failed" ? "is-failed" : ""}`}
-            >
-              <SiteIcon
-                name={
-                  receipt?.fundingStatus === "confirmed"
-                    ? "proof"
-                    : receipt?.fundingStatus === "failed"
-                      ? "close"
-                      : "lock"
-                }
-                size={34}
-              />
-            </div>
-            <span>
-              <SiteIcon name="lock" size={16} /> Conditional custody
-            </span>
-          </div>
+          <CustodyMedal funding={receipt?.fundingStatus} />
           <p className="dark-eyebrow">
             <SiteIcon name="wallet" size={19} /> Optional Testnet execution
           </p>
