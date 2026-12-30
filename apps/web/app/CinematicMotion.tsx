@@ -335,7 +335,7 @@ export default function CinematicMotion({ scene }: { scene: number }) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const phase = document.querySelector(
-        `.flight-caption[data-scene="${scene}"]`,
+        `.hero-phase[data-scene="${scene}"]`,
       );
       if (!phase) return;
       gsap.fromTo(

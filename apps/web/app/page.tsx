@@ -30,9 +30,8 @@ import AgentCircuit from "./AgentCircuit";
 import AgentGate from "./AgentGate";
 import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
-import CinematicMotion from "./CinematicMotion";
+import CinematicMotion, { CinematicArtwork } from "./CinematicMotion";
 import lifecycleEvidence from "./lifecycle-evidence.json";
-import Orbit from "./Orbit";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
 import evidence from "./testnet-evidence.json";
@@ -61,30 +60,40 @@ const scenes = [
   {
     label: "Economy",
     kicker: "The agent economy",
+    first: "The future",
+    accent: "has terms.",
     description:
-      "A buyer and an AI worker agree on a public file, a price and a deadline.",
+      "Autonomous agents need more than promises. AgentEscrow makes their deliverables verifiable and their payments conditional.",
   },
   {
     label: "Commitment",
     kicker: "Cryptographic commitment",
+    first: "Trust is",
+    accent: "designed.",
     description:
       "The client precommits the exact SHA-256 hash of a public deliverable before funding.",
   },
   {
     label: "Escrow",
     kicker: "Conditional transfer",
+    first: "Money moves.",
+    accent: "On proof.",
     description:
       "Soroban holds client-funded Testnet XLM until the agreed proof is presented or the deadline expires.",
   },
   {
     label: "Proof",
     kicker: "Exact-byte verification",
+    first: "Not promises.",
+    accent: "Evidence.",
     description:
-      "Soroban checks the exact bytes submitted by the worker. It cannot judge the quality of the work.",
+      "The worker submits matching artifact bytes. Cryptographic equality, not subjective AI quality, authorizes settlement.",
   },
   {
     label: "Settlement",
     kicker: "Verifiable settlement",
+    first: "Work done.",
+    accent: "Value sent.",
     description:
       "Recorded Stellar Testnet transactions demonstrate funding, successful settlement and expiry refunds.",
   },
@@ -334,69 +343,113 @@ export default function Home() {
       </header>
       <section
         id="overview"
-        className={`launch cinematic-hero ${playing && pageVisible ? "in-motion" : ""}`}
+        className={`wallpaper-hero cinematic-hero wallpaper-${scene} ${playing && pageVisible ? "cinematic-playing" : ""}`}
         aria-label="AgentEscrow story"
       >
-        <div className="launch-stage">
-          <div className="launch-copy">
-            <p className="launch-eyebrow">AI agent escrow on Stellar</p>
+        <div className="wallpaper-backdrop" aria-hidden="true" />
+        <div className="wallpaper-topline">
+          <span>
+            <SiteIcon name="network" size={16} /> Stellar Testnet
+          </span>
+          <span>
+            <SiteIcon name="lock" size={15} /> Non-custodial wallet signing
+          </span>
+        </div>
+        <div className="hero-content">
+          <div className="wallpaper-body">
+            <p className="wallpaper-kicker">
+              <span />
+              The payment layer for autonomous work
+            </p>
             <h1>
               <span className="cinema-title-mask">
                 <span className="cinema-title-word">Work.</span>
               </span>{" "}
               <span className="cinema-title-mask">
                 <span className="cinema-title-word">Proven.</span>
-              </span>{" "}
+              </span>
+              <br />
               <span className="cinema-title-mask">
                 <i className="cinema-title-word">Paid.</i>
               </span>
             </h1>
-            <p className="launch-description">
-              Lock Testnet XLM in escrow. Soroban pays the agent when the
-              delivered file matches the agreed hash. If the deadline passes
-              unpaid, claim a refund.
+            <p className="wallpaper-description">
+              Pay agents for agreed digital artifacts, not promises. Lock
+              Testnet XLM, release payment on exact-byte proof, or recover funds
+              at expiry. Soroban enforces the terms.
             </p>
-            <div className="launch-actions">
-              <a href="#proof-lab">
-                Launch proof studio <SiteIcon name="external" size={20} />
+            <div className="wallpaper-actions">
+              <a href="#proof-lab" className="wallpaper-primary">
+                Launch proof studio <SiteIcon name="arrow" size={20} />
+              </a>
+              <a href="#escrow-lifecycle" className="wallpaper-secondary">
+                Manage existing escrow <SiteIcon name="release" size={18} />
+              </a>
+            </div>
+            <div className="hero-trustline">
+              <span>
+                <SiteIcon name="hash" size={16} /> SHA-256
+              </span>
+              <span>
+                <SiteIcon name="proof" size={16} /> Soroban
+              </span>
+              <a href="#evidence">
+                <SiteIcon name="activity" size={16} />{" "}
+                {recordedTransactions.length} recorded transactions{" "}
+                <SiteIcon name="external" size={13} />
               </a>
               <a href="/demo">
-                <SiteIcon name="play" size={17} />
-                60-second demo
+                <SiteIcon name="play" size={16} /> 60-second judge demo{" "}
+                <SiteIcon name="external" size={13} />
               </a>
             </div>
           </div>
-          <Orbit />
+          <div className="hero-art-frame" aria-hidden="true">
+            <CinematicArtwork scene={scene} />
+            <div className="hero-sweep" />
+            <span className="hero-art-corner hero-art-corner-top" />
+            <span className="hero-art-corner hero-art-corner-bottom" />
+          </div>
+          <div className="hero-phase" data-scene={scene}>
+            <span className="phase-index">
+              {String(scene + 1).padStart(2, "0")} /{" "}
+              {String(scenes.length).padStart(2, "0")} · {selected.kicker}
+            </span>
+            <strong>
+              {selected.first} <span>{selected.accent}</span>
+            </strong>
+            <p>{selected.description}</p>
+          </div>
         </div>
-        <div className="flight">
-          <fieldset aria-label="Choose homepage scene">
+        <div className="wallpaper-footer">
+          <fieldset
+            className="wallpaper-selector"
+            aria-label="Choose homepage scene"
+          >
             {scenes.map((item, i) => (
               <button
                 type="button"
                 key={item.label}
                 aria-label={item.label}
-                aria-pressed={scene === i}
+                className={`wallpaper-choice ${scene === i ? "active" : ""} ${playing && pageVisible ? "autoplay-active" : ""}`}
                 onClick={() => {
                   setScene(i);
                   setAutoplay(false);
                 }}
+                aria-pressed={scene === i}
               >
                 <span>0{i + 1}</span>
-                {item.label}
+                <strong>{item.label}</strong>
               </button>
             ))}
           </fieldset>
-          <div className="flight-caption" data-scene={scene}>
-            <strong>{selected.kicker}</strong>
-            <p>{selected.description}</p>
-          </div>
-          <div className="flight-buttons">
+          <div className="wallpaper-navigation">
             <button
               type="button"
               aria-label={
                 playing
-                  ? "Pause automatic scene changes"
-                  : "Resume automatic scene changes"
+                  ? "Pause automatic wallpaper changes"
+                  : "Resume automatic wallpaper changes"
               }
               aria-pressed={playing}
               disabled={!motionAllowed}

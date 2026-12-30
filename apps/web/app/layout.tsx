@@ -30,7 +30,6 @@ import "./agent-motion.css";
 import "./agentgate.css";
 import "./command-center.css";
 import "./cinematic-motion.css";
-import "./orbit.css";
 export const metadata: Metadata = {
   title: "AgentEscrow · Proof-to-Pay on Stellar",
   description:
