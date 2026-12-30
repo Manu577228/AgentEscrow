@@ -172,7 +172,8 @@
 
 /* Keep the wallpaper visible around the machined edges of the pass. */
 .hero-art-frame .cinema-parallax {
-  opacity: 0.55;
+  opacity: 0.4;
+  filter: blur(7px);
 }
 .pass-stage {
   position: absolute;

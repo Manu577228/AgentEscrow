@@ -612,8 +612,7 @@
   background: none;
   border: 2px solid #6af3d4;
 }
-.fracture-toolbar button,
-.medal-control {
+.fracture-toolbar button {
   margin-left: auto;
   min-height: 40px;
   border: 1px solid #94674a;
@@ -623,8 +622,7 @@
   color: var(--copper-light);
 }
 .fracture-toolbar button:hover,
-.fracture-toolbar button[aria-pressed="true"],
-.medal-control:hover {
+.fracture-toolbar button[aria-pressed="true"] {
   background: #ffbd8a;
   color: #20130b;
 }
@@ -761,204 +759,265 @@
 }
 .live-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: start;
-  gap: clamp(22px, 4vw, 55px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 3vw, 42px);
+  align-items: center;
+}
+.live-grid > .live-controls {
+  grid-column: 1 / -1;
 }
 .live-intro {
   min-width: 0;
 }
 .live-visual {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: flex-end;
   width: 100%;
-  min-height: 180px;
-  aspect-ratio: 1.85;
-  max-height: 310px;
-  border: 1px solid #64432d;
-  border-radius: 14px;
+  height: clamp(320px, 31vw, 432px);
+  border: 1px solid #ffcc9c38;
+  border-radius: 20px;
   overflow: hidden;
   container-type: size;
+  background: #0d0b0b;
+  --dial-light: #ffd19e;
+  --copper-alloy: conic-gradient(
+    from 42deg,
+    #955333,
+    #ffbe82 9%,
+    #ffe6c2 13%,
+    #bd642f 26%,
+    #6f351b 33%,
+    #feb073 45%,
+    #fff0d4 53%,
+    #c57342 64%,
+    #703817 72%,
+    #ffc38e 84%,
+    #ffecd4 89%,
+    #955333
+  );
+}
+.live-visual::before,
+.live-visual::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+}
+.live-visual::before {
+  background: url("/wallpapers/03-escrow-mobile.jpg") 70% center / cover;
+  filter: blur(12px);
+  opacity: 0.36;
+}
+.live-visual::after {
   background:
-    radial-gradient(ellipse at 51% 44%, #ba62274d, transparent 62%),
-    linear-gradient(#0b0b0ead, #0b0908d9),
-    url("/wallpapers/03-escrow-mobile.jpg") 70% center / cover no-repeat;
-  margin-bottom: 24px;
-  --medal-light: #ffd39b;
+    radial-gradient(ellipse at 53% 40%, #f998525e, transparent 60%),
+    linear-gradient(175deg, #ffffff08, transparent 40%, #080705b8);
 }
 .live-visual[data-funding="confirmed"] {
-  --medal-light: #84e9bc;
+  --dial-light: #84e9bc;
 }
 .live-visual[data-funding="failed"] {
-  --medal-light: #ffa4a1;
+  --dial-light: #ffa4a1;
 }
-.live-visual > span,
-.medal-control {
+.dial-status,
+.dial-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 9px;
   position: relative;
-  background: #160e09df;
-  border: 1px solid #c58e635e;
-  color: var(--medal-light);
-  border-radius: 8px;
-  padding: 7px 10px;
-  margin: 10px;
-  font: 700 11px / 1.3 var(--display);
+  background: #130e0b99;
+  border: 1px solid #ffdfb640;
+  color: var(--dial-light);
+  border-radius: 30px;
+  min-height: 40px;
+  padding: 8px 15px;
+  margin: clamp(10px, 3.4cqw, 20px);
+  font: 700 12px / 1.3 var(--display);
 }
-.live-visual .medal-control {
+.dial-control {
   margin-left: auto;
   width: 40px;
-  height: 40px;
+  padding: 0;
 }
-.medal-stage {
+.dial-control:hover {
+  color: #1a1009;
+  background: var(--copper-light);
+}
+.dial-stage {
   position: absolute;
-  inset: 0 0 11%;
+  inset: 0 0 13%;
   display: grid;
   place-items: center;
-  perspective: 820px;
+  perspective: 960px;
+  pointer-events: none;
 }
-.medal-stage::before {
+.dial-stage::before {
   content: "";
   position: absolute;
-  bottom: 1%;
-  width: 48%;
-  height: 12%;
+  bottom: 0;
+  width: 61%;
+  height: 9%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #ffb47266, transparent 69%);
+  background: radial-gradient(ellipse, #050303de, transparent 70%);
 }
-.medal-orbit {
-  position: absolute;
-  width: 82%;
-  height: 43%;
-  border-radius: 50%;
-  transform: rotate(-16deg);
-  border: 1px solid #fabe8866;
-  box-shadow:
-    0 0 17px #fb8d4217,
-    inset 0 0 18px #fb8d4217;
-}
-.medal-orbit::before,
-.medal-orbit::after {
-  content: "";
-  position: absolute;
-  inset: 7% -5%;
-  border-radius: 50%;
-  border: 1px dashed #ffba753d;
-}
-.medal-orbit::after {
-  inset: 48% auto auto -3px;
-  width: 6px;
-  height: 6px;
-  background: #fff5c6;
-  box-shadow: 0 0 12px 3px #ff904d;
-}
-.medal {
-  position: relative;
-  width: min(65cqh, 52cqw);
+.dial-case {
+  width: min(66cqh, 64cqw);
   aspect-ratio: 1;
+  position: relative;
   transform-style: preserve-3d;
-  transform: rotateZ(-10deg) rotateX(9deg) rotateY(-26deg);
-  animation: coin-turn 10s ease-in-out infinite;
+  transform: rotateX(12deg) rotateY(-27deg) rotateZ(-5deg);
+  animation: vault-sway 10s ease-in-out infinite;
 }
-.medal-edge,
-.medal-face {
+.dial-case > div {
   position: absolute;
   inset: 0;
   border-radius: 50%;
 }
-.medal-edge {
-  background: repeating-conic-gradient(
-    #91451e 0deg 1deg,
-    #ffc68c 1deg 2deg,
-    #682c12 2deg 3deg
+.dial-rim {
+  background: linear-gradient(
+    172deg,
+    #181410,
+    #c38660 12%,
+    #342921 20%,
+    #181513 47%,
+    #4f3a2c 78%,
+    #130e0a
   );
+  box-shadow: inset 0 0 0 1px #0005;
 }
-.medal-face {
+.dial-rim:nth-child(5),
+.dial-rim:nth-child(6),
+.dial-rim:nth-child(14) {
+  background: var(--copper-alloy);
+}
+.dial-bezel {
+  transform: translateZ(1px);
+  background:
+    radial-gradient(
+      circle,
+      transparent 63%,
+      #25150f 63.5% 64%,
+      transparent 64.5% 68%,
+      #fff3cb8c 68.5%,
+      transparent 69%
+    ),
+    var(--copper-alloy);
+  box-shadow:
+    inset 0 0 0 1px #fff0db,
+    inset 0 0 5px #582f14;
+}
+.dial-bezel::after {
+  content: "";
+  position: absolute;
+  top: 1%;
+  left: 48%;
+  width: 4%;
+  height: 4%;
+  background: #2d180d;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.dial-case .dial-scale {
+  inset: 6%;
+  transform: translateZ(3px);
+  background: radial-gradient(
+    ellipse at 40% 35%,
+    #493529,
+    #131211 68%,
+    #040403
+  );
+  box-shadow:
+    0 0 0 2px #381e11,
+    inset 0 0 12px #000;
+  color: #ffd6ae;
+}
+.dial-scale svg {
+  width: 100%;
+  height: 100%;
+  font: 700 8.5px var(--mono);
+  animation: vault-index 10s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+.dial-case .dial-hub {
+  inset: 22%;
   display: grid;
   place-items: center;
-  transform: translateZ(7px);
-  backface-visibility: hidden;
   background:
-    radial-gradient(circle, transparent 60%, #68371c 60.5% 61%, transparent 62%),
-    conic-gradient(
-      from 50deg,
-      #ed9952,
-      #ffe7b7,
-      #af5626,
-      #ffb76a,
-      #fff4db,
-      #bd5d2a,
-      #ed9952
-    );
+    repeating-conic-gradient(#ffffff20 0deg 0.45deg, #20130933 0.55deg 1deg),
+    var(--copper-alloy);
   box-shadow:
-    inset 0 0 0 1px #ffe6bc,
-    inset 0 0 0 3px #a0542e80;
+    0 1px 0 #643313,
+    0 3px 0 #b87642,
+    0 6px 0 #412212,
+    0 10px 14px #000e;
+  transform: translateZ(9px);
 }
-.medal-face::before {
+.dial-hub::before,
+.dial-hub::after {
   content: "";
   position: absolute;
-  inset: 10%;
+  inset: 9%;
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 24% 12%,
-    #69412a,
-    #1d1210 55%,
-    #482417
+  background: var(--copper-alloy);
+  box-shadow:
+    0 1px 1px #ffdaac,
+    inset 0 2px 4px #2e150a;
+}
+.dial-hub::after {
+  inset: 13%;
+  background: linear-gradient(
+    145deg,
+    #674837 0%,
+    #251c18 32%,
+    #0d0c0c 60%,
+    #432b1b
   );
   box-shadow:
-    inset 0 2px 6px #0009,
-    0 1px 1px #fff5d2;
-  border: 1px solid #9f5125;
+    inset 0 1px 6px #130c09,
+    0 1px 1px #ffdfa4;
 }
-.medal-face::after {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  border: 2px dotted #643717a3;
+.dial-hub svg {
+  width: 61%;
+  color: #ffdfb0;
+  z-index: 1;
+  filter: drop-shadow(0 2px 0 #ad5e2d) drop-shadow(0 5px 4px #000b);
 }
-.medal-face svg {
-  position: relative;
-  width: 67%;
-  height: auto;
-  color: #ffdb9d;
-  filter: drop-shadow(0 2px 0 #ac5726) drop-shadow(0 3px 2px #0007);
-}
-.medal-reverse {
-  transform: rotateY(180deg) translateZ(7px);
-}
-.medal-reverse svg {
-  width: 49%;
-  color: var(--medal-light);
-}
-.live-visual[data-paused="true"] .medal {
+.live-visual[data-paused="true"] :is(.dial-case, .dial-scale svg) {
   animation-play-state: paused;
 }
-@keyframes coin-turn {
-  0% {
-    transform: translateY(0) rotateZ(-10deg) rotateX(9deg) rotateY(-26deg);
-  }
-  24% {
-    transform: translateY(-4%) rotateZ(-4deg) rotateX(-6deg) rotateY(24deg);
-  }
-  45% {
-    transform: translateY(1%) rotateZ(7deg) rotateX(-9deg) rotateY(163deg);
-  }
-  65% {
-    transform: translateY(-5%) rotateZ(2deg) rotateX(6deg) rotateY(201deg);
-  }
+@keyframes vault-sway {
+  0%,
   100% {
-    transform: translateY(0) rotateZ(-10deg) rotateX(9deg) rotateY(334deg);
+    transform: rotateX(12deg) rotateY(-27deg) rotateZ(-5deg);
+  }
+  50% {
+    transform: translateY(-3%) rotateX(-5deg) rotateY(20deg) rotateZ(4deg);
+  }
+}
+@keyframes vault-index {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  24%,
+  32% {
+    transform: rotate(108deg);
+  }
+  57%,
+  64% {
+    transform: rotate(-36deg);
+  }
+  80% {
+    transform: rotate(36deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .live-visual .medal-control {
+  .live-visual .dial-control {
     display: none;
   }
-  .medal,
+  .dial-case,
+  .dial-scale svg,
   .digest-relief {
     animation: none;
   }
@@ -967,8 +1026,19 @@
     transition: none;
   }
 }
+@media (min-width: 801px) {
+  .live-grid > .live-controls:has(.live-toggle input:not(:checked)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    column-gap: 4%;
+    padding: 16px;
+  }
+  .live-grid > .live-controls > :not(.live-toggle, .live-safety) {
+    grid-column: 1 / -1;
+  }
+}
 .live-execution h3 {
-  font-size: clamp(35px, 4.7vw, 67px);
+  font-size: clamp(34px, 4.65vw, 67px);
   letter-spacing: -0.07em;
   line-height: 0.98;
   margin: 12px 0 17px;
@@ -1476,7 +1546,7 @@
     max-width: none;
   }
   .live-visual {
-    height: clamp(210px, 48vw, 290px);
+    height: clamp(285px, 53vw, 360px);
   }
   .live-intro > p:not(.dark-eyebrow) {
     max-width: none;
@@ -1591,7 +1661,7 @@
     min-height: 48px;
   }
   .live-visual {
-    height: clamp(205px, 59vw, 275px);
+    height: clamp(242px, 78vw, 310px);
   }
   .live-controls {
     padding: 12px;

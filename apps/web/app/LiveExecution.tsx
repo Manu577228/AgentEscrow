@@ -55,8 +55,10 @@ const fundingLabels = {
   confirmed: "Funding confirmed",
   failed: "Funding failed",
 };
-const rim = Array.from({ length: 13 }, (_, i) => i - 6);
-function CustodyMedal({
+const graduations = Array.from({ length: 100 }, (_, i) => i);
+const caseLayers = Array.from({ length: 15 }, (_, i) => i);
+
+function CustodyDial({
   funding,
 }: {
   funding?: FundingReceipt["fundingStatus"];
@@ -72,22 +74,40 @@ function CustodyMedal({
           : "lock";
   return (
     <div className="live-visual" data-funding={funding} data-paused={paused}>
-      <div className="medal-stage" aria-hidden="true">
-        <div className="medal-orbit" />
-        <div className="medal">
-          {rim.map((z) => (
+      <div className="dial-stage" aria-hidden="true">
+        <div className="dial-case">
+          {caseLayers.map((i) => (
             <div
-              className="medal-edge"
-              key={z}
-              style={{ transform: `translateZ(${z}px)` }}
+              className="dial-rim"
+              key={i}
+              style={{ transform: `translateZ(${-i * 1.5}px)` }}
             />
           ))}
-          <div className="medal-face medal-obverse">
+          <div className="dial-bezel" />
+          <div className="dial-scale">
+            <svg viewBox="-100 -100 200 200" aria-hidden="true">
+              {graduations.map((i) => (
+                <g key={i} transform={`rotate(${i * 3.6})`}>
+                  <path
+                    d={i % 5 === 0 ? "M0 -95v10" : "M0 -95v5"}
+                    stroke="currentColor"
+                    strokeWidth={i % 5 === 0 ? 1.6 : 0.65}
+                  />
+                  {i % 10 === 0 && (
+                    <text x="0" y="-72" fill="currentColor" textAnchor="middle">
+                      {String(i).padStart(2, "0")}
+                    </text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          </div>
+          <div className="dial-hub">
             <svg
               viewBox="-60 -60 120 120"
               fill="none"
               stroke="currentColor"
-              strokeWidth="7"
+              strokeWidth="7.5"
               aria-hidden="true"
             >
               <g transform="rotate(-28)">
@@ -95,19 +115,16 @@ function CustodyMedal({
               </g>
             </svg>
           </div>
-          <div className="medal-face medal-reverse">
-            <SiteIcon name={icon} />
-          </div>
         </div>
       </div>
-      <span>
+      <span className="dial-status">
         <SiteIcon name={icon} size={16} />
         {funding ? fundingLabels[funding] : "Conditional custody"}
       </span>
       <button
-        className="medal-control"
+        className="dial-control"
         type="button"
-        aria-label={paused ? "Play coin animation" : "Pause coin animation"}
+        aria-label={paused ? "Play vault animation" : "Pause vault animation"}
         onClick={() => setPaused(!paused)}
       >
         <SiteIcon name={paused ? "play" : "pause"} size={16} />
@@ -510,7 +527,6 @@ export default function LiveExecution({
     >
       <div className="live-grid">
         <div className="live-intro">
-          <CustodyMedal funding={receipt?.fundingStatus} />
           <p className="dark-eyebrow">
             <SiteIcon name="wallet" size={19} /> Optional Testnet execution
           </p>
@@ -520,9 +536,9 @@ export default function LiveExecution({
             <em>Real execution.</em>
           </h3>
           <p>
-            Fund an agreement against your exact artifact commitment, then
-            reopen it to prove, settle or recover expired funds. Every action
-            stays on Stellar Testnet.
+            Lock XLM on Stellar Testnet. The agent gets paid when the file
+            matches your commitment. If the deadline passes without payment, you
+            can claim a refund.
           </p>
           <a className="live-workspace-link" href="#escrow-lifecycle">
             <SiteIcon name="network" size={18} /> Open an existing agreement{" "}
@@ -539,6 +555,7 @@ export default function LiveExecution({
             </span>
           </div>
         </div>
+        <CustodyDial funding={receipt?.fundingStatus} />
         <div className="live-controls">
           <label className="live-toggle">
             <input
