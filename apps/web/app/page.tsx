@@ -32,6 +32,7 @@ import type { GateSession } from "./agentgate-session";
 import aiEvidence from "./ai-settlement-evidence.json";
 import CinematicMotion, { CinematicArtwork } from "./CinematicMotion";
 import EscrowPass from "./EscrowPass";
+import InstantDemo from "./InstantDemo";
 import lifecycleEvidence from "./lifecycle-evidence.json";
 import ProofToPayStudio from "./ProofToPayStudio";
 import SiteIcon, { type IconName } from "./SiteIcon";
@@ -545,6 +546,7 @@ export default function Home() {
         </a>
       </nav>
 
+      <InstantDemo />
       <ProofToPayStudio />
 
       <section
