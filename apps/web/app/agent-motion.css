@@ -489,75 +489,247 @@
 }
 .digest-matrix {
   width: 100%;
-  max-width: 340px;
-  border: 1px solid #77604b63;
-  border-radius: 12px;
-  padding: 13px;
-  margin-top: 27px;
-  background: #0e1011;
+  margin-top: 25px;
+  border: 1px solid #ffbd8045;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #110f0e;
+  --chip-copper: linear-gradient(
+    135deg,
+    #844425,
+    #ffc583 20%,
+    #ffe6be 29%,
+    #b86532 46%,
+    #fda567 64%,
+    #ffdbad 82%,
+    #9a4a22
+  );
+}
+.matrix-topline,
+.matrix-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  font: 11px / 1.35 var(--mono);
+  color: #dec9b8;
 }
 .matrix-topline {
-  display: flex;
   justify-content: space-between;
-  gap: 10px;
-  color: #b8a797;
-  font: 10px var(--mono);
-  padding-bottom: 11px;
-  border-bottom: 1px solid #b294752e;
+  border-bottom: 1px solid #ffbd8029;
+}
+.matrix-topline span:last-child {
+  color: #ffbd86;
 }
 .matrix-content {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
-  gap: 15px;
-  align-items: center;
-  padding-top: 12px;
+  place-items: center;
+  isolation: isolate;
+  container-type: inline-size;
+  height: clamp(218px, 19vw, 282px);
+  perspective: 790px;
+  background:
+    radial-gradient(ellipse at center, #b65d2b5c, transparent 70%), #100e0d;
+}
+.matrix-traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #cb824666;
+  mask-image: radial-gradient(ellipse, #000 45%, transparent 90%);
+}
+.matrix-pulse {
+  stroke: #ffad66;
+  filter: drop-shadow(0 0 3px #ff8631);
+  animation: trace-signal 3s linear infinite;
+}
+@keyframes trace-signal {
+  to {
+    stroke-dashoffset: -159;
+  }
+}
+.matrix-chip {
+  width: min(47cqw, 155px);
+  aspect-ratio: 1;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(46deg) rotateZ(-32deg);
+  transition: transform 0.85s cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.matrix-socket,
+.matrix-conductor,
+.matrix-die {
+  position: absolute;
+  inset: 0;
+  border-radius: 11%;
+  background: var(--chip-copper);
+  box-shadow:
+    inset 0 0 0 1px #ffe6c4,
+    -1px 2px #8b431d,
+    -2px 4px #5f2d19,
+    -3px 6px #321a0d;
+}
+.matrix-socket {
+  background: linear-gradient(125deg, #765440, #241c17 55%, #54331f);
+  box-shadow:
+    inset 0 0 0 2px #ba7950,
+    0 6px 0 #3e2419,
+    0 10px 22px #000;
+}
+.matrix-pins {
+  position: absolute;
+  width: 81%;
+  height: 11%;
+  top: -10%;
+  left: 9.5%;
+  transform-origin: 50% 545%;
+  background: repeating-linear-gradient(
+    90deg,
+    #7d3d20 0%,
+    #ffcb93 1.6%,
+    #e9914f 3%,
+    #64301a 4%,
+    transparent 4% 6.25%
+  );
+}
+.pins-east {
+  transform: rotate(90deg);
+}
+.pins-south {
+  transform: rotate(180deg);
+}
+.pins-west {
+  transform: rotate(270deg);
+}
+.matrix-conductor {
+  inset: 4%;
+  transform: translateZ(13px);
+  box-shadow:
+    0 0 16px #fa732eab,
+    inset 0 0 0 1px #ffdeb4,
+    0 3px 0 #8c4b23;
+}
+.matrix-die {
+  display: grid;
+  place-items: center;
+  inset: 8%;
+  transform: translateZ(24px);
+  background:
+    radial-gradient(ellipse at 30% 0%, #623c28, transparent 70%),
+    linear-gradient(155deg, #1e1b19, #0d0d0e 70%, #402616);
+  border: 2px solid #d68950;
+  box-shadow:
+    inset 0 0 0 1px #ffc18d70,
+    inset 0 0 10px #000,
+    0 3px #562f18,
+    0 5px #e69454,
+    0 8px 12px #190d08cc;
+}
+.chip-symbol {
+  width: 60%;
+  height: 60%;
+  color: #ffdaaa;
+  filter: drop-shadow(0 2px 0 #954714) drop-shadow(0 0 8px #fd8b44a6);
+}
+.digest-matrix:not(.digest-ready) .matrix-die {
+  animation: chip-lift 5s ease-in-out infinite;
+}
+.digest-matrix:not(.digest-ready) .matrix-conductor {
+  animation: conductor-lift 5s ease-in-out infinite;
+}
+@keyframes conductor-lift {
+  50% {
+    translate: 0 0 6px;
+  }
+}
+@keyframes chip-lift {
+  0%,
+  100% {
+    translate: 0 0 0;
+  }
+  50% {
+    translate: 0 0 13px;
+  }
+}
+.matrix-pause {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid #e0975f70;
+  color: #ffcc9b;
+  background: #201712;
+}
+.matrix-pause:hover {
+  background: #55321f;
+}
+.digest-matrix[data-paused="true"]:not(.digest-ready)
+  :is(.matrix-pulse, .matrix-die, .matrix-conductor) {
+  animation-play-state: paused;
+}
+.digest-ready .matrix-chip {
+  transform: rotateX(0) rotateZ(0) scale(1.16);
+}
+.digest-ready .matrix-pulse {
+  animation: none;
+  stroke: #d0844d;
 }
 .matrix-grid {
-  width: 100%;
-  max-width: 190px;
   display: block;
+  width: 93%;
+  height: 93%;
 }
 .matrix-zero {
-  fill: #292522;
+  fill: #422b20;
 }
 .matrix-one {
   fill: #ffb67e;
 }
-.digest-ready .matrix-zero {
-  fill: #422b20;
-}
 .matrix-info {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
+  border-top: 1px solid #ffbd8029;
 }
-.matrix-info .matrix-tag {
-  font: 10px var(--mono);
-  color: #b8aa9e;
+.matrix-info > span:only-child {
+  font: 12px / 1.4 var(--body);
+  color: #cab7a8;
+}
+.matrix-tag {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 }
 .matrix-tag i {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 2px;
   background: #ffb67e;
-  flex: none;
 }
 .matrix-tag:nth-child(2) i {
   background: #422b20;
+  border: 1px solid #835f49;
 }
 .matrix-info code {
-  color: #ffba85;
-  font: 13px var(--mono);
-  overflow-wrap: anywhere;
-  margin-top: 4px;
+  margin-left: auto;
+  color: #ffbd86;
+  font: 12px var(--mono);
 }
-.matrix-info small {
-  font: 10px var(--body);
-  color: #a79b8f;
-  line-height: 1.5;
+@media (prefers-reduced-motion: reduce) {
+  .digest-matrix:not(.digest-ready) :is(.matrix-die, .matrix-conductor),
+  .matrix-pulse {
+    animation: none;
+  }
+  .matrix-chip {
+    transition: none;
+  }
+  .matrix-pause {
+    display: none;
+  }
 }
 @media (max-width: 1000px) {
   .hero-content {
@@ -598,9 +770,6 @@
   .digest-matrix {
     max-width: 100%;
     margin-top: 22px;
-  }
-  .matrix-content {
-    grid-template-columns: minmax(0, 140px) 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
