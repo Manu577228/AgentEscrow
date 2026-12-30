@@ -68,7 +68,7 @@
   opacity: 0.6;
 }
 .judge-note {
-  color: #cbc2b7;
+  color: #beb9ce;
   font-size: 13px;
 }
 .judge-grid {
@@ -121,8 +121,8 @@
   border-color: #dcb8b4;
 }
 .judge-status[data-status="unavailable"] {
-  background: #f2e8dc;
-  color: #795128;
+  background: #eae6f7;
+  color: #3c2989;
 }
 .judge-check {
   display: grid;
